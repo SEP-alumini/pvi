@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The covariance matrix of multiple signals</TITLE>
+<META NAME="description" CONTENT="The covariance matrix of multiple signals">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node23.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">Bispectrum</A>
+<B> Up:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node23.html">Coherency</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00153000000000000000">
+The covariance matrix of multiple signals</A>
+</H2>
+A useful model of <EM>single</EM>-channel time-series analysis is that random
+numbers <I>x</I><SUB><I>t</I></SUB> enter a filter <I>f</I><SUB><I>t</I></SUB> and come out as a signal <I>y</I><SUB><I>t</I></SUB>.
+<P>
+A useful model of <EM>multiple</EM>-channel
+<B>time-series analysis</B>--with two channels, for example--is to
+start with independent random
+numbers in both the
+<I>x<SUB>1</SUB></I>(<I>t</I>) channel and the
+<I>x<SUB>2</SUB></I>(<I>t</I>) channel.
+Then we need <EM>four</EM> filters,
+<I>f<SUB>11</SUB></I>(<I>t</I>),
+<I>f<SUB>12</SUB></I>(<I>t</I>),
+<I>f<SUB>21</SUB></I>(<I>t</I>), and
+<I>f<SUB>22</SUB></I>(<I>t</I>),
+which produce two output signals defined by the <I>Z</I>-transforms
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="316" HEIGHT="45" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img129.gif"
+ ALT="\begin{eqnarray}
+Y_1(Z) &=& B_{11}(Z)X_1(Z) + B_{12}(Z)X_2(Z) \ Y_2(Z) &=& B_{21}(Z)X_1(Z) + B_{22}(Z)X_2(Z)\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(54)</TD></TR>
+</TABLE>
+These signals have realistic characteristics.
+Each has its own spectral color.
+Each has a partial relationship to the other
+which is characterized by a spectral amplitude and phase.
+Typically we begin by examining the <B>covariance matrix</B>.
+For example, consider two time series, <I>y<SUB>1</SUB></I>(<I>t</I>) and <I>y<SUB>2</SUB></I>(<I>t</I>).
+Their <I>Z</I>-transforms are <I>Y<SUB>1</SUB></I>(<I>Z</I>) and <I>Y<SUB>2</SUB></I>(<I>Z</I>).
+Their covariance matrix is
+<A NAME="eqn:covar">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:covar">&#160;</A><IMG WIDTH="636" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img130.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{cc}
+ \E[ \overline{Y_1}(1/Z) Y_1(Z)]...
+ ...egin{array}
+{cc}
+ Y_1(Z) & Y_2(Z)
+ \end{array} \right] 
+\right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(55)</TD></TR>
+</TABLE>
+Here <I>Z</I>-transforms represent the components of the matrix
+in the frequency domain.
+In the time domain, each of the four elements in the matrix
+of (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node24.html#eqn:covar">55</A>) becomes a <B>Toeplitz</B> matrix,
+a matrix of correlation functions
+(see page&nbsp;<A HREF="#_Toeplitz_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+<P><P>
+The expectations in equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node24.html#eqn:covar">55</A>)
+are specified by theoretical assertions
+or estimated by sample averages
+or some combination of the two.
+Analogously to spectral <B>factorization</B>,
+the covariance matrix can be factored into two parts,
+<IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img131.gif"
+ ALT="$\bold U'\bold U$">,where <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img132.gif"
+ ALT="$\bold U$"> is an upper triangular matrix.
+The factorization might be done by the well known <B>Cholesky</B> method.
+The factorization is a multichannel generalization
+of spectral factorization
+and raises interesting questions about minimum-phase
+that are partly addressed in FGDP.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node25.html">Bispectrum</A>
+<B> Up:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node21.html">CROSSCORRELATION AND COHERENCY</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node23.html">Coherency</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE JENSEN INEQUALITY</TITLE>
+<META NAME="description" CONTENT="THE JENSEN INEQUALITY">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html">Examples of Jensen inequalities</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">Entropy and Jensen inequality</A>
+<B> Previous:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">Entropy and Jensen inequality</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+THE JENSEN INEQUALITY</A>
+</H1>
+<P>
+Let <I>f</I> be a function with a positive second derivative.
+Such a function is called
+``convex&quot; and satisfies the <B>inequality</B>
+<A NAME="eqn:jensen2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensen2">&#160;</A><IMG WIDTH="278" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img1.gif"
+ ALT="\begin{displaymath}
+{f(a)\ +\ f(b)\over 2}\ -\ f\left( {a + b\over 2}\right)\quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensen2">1</A>) relates a function of an average to
+an average of the function.
+The average can be weighted, for example,
+<A NAME="eqn:jensen23">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensen23">&#160;</A><IMG WIDTH="326" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img2.gif"
+ ALT="\begin{displaymath}
+{ \frac{1}{3} \, f(a)\ +\ 
+ \frac{2}{3} \, f(b)}\ -\ f\left( {
+ \frac{1}{3} a +
+ \frac{2}{3} b}\right)
+\quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#fig:jen">1</A> is a graphical interpretation
+of equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensen23">2</A>)
+for the function <I>f</I>=<I>x<SUP>2</SUP></I>.<P><CENTER>
+<A NAME="fig:jen">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/Gif/jen.gif">jen</A>
+<BR>
+Figure 1</STRONG> 
+Sketch of <I>y</I>=<I>x<SUP>2</SUP></I> for interpreting
+equation&nbsp;((<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensen23">2</A>)).
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/Gif/jen.gif" width=225 ALT = "jen"></TD>
+</TABLE>
+ <A HREF="../Gif/jen_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+There is nothing special about <I>f</I>=<I>x<SUP>2</SUP></I>,
+except that it is convex.
+Given three numbers <I>a</I>, <I>b</I>, and <I>c</I>,
+the inequality&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensen23">2</A>) can first be applied to <I>a</I> and <I>b</I>,
+and then to <I>c</I> and the average of <I>a</I> and <I>b</I>.
+Thus, recursively,
+an inequality like (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensen23">2</A>)
+can be built for a weighted average of three or more numbers.
+Define weights <IMG WIDTH="46" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img3.gif"
+ ALT="$w_j \geq 0$"> that are normalized
+(<IMG WIDTH="68" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img4.gif"
+ ALT="$\textstyle {\sum_j} w_j = 1$">).
+The general result is
+<A NAME="eqn:jensenWN">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensenWN">&#160;</A><IMG WIDTH="386" HEIGHT="58"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img5.gif"
+ ALT="\begin{displaymath}
+S(p_j) \eq \sum_{j=1}^N w_j f(p_j)\ -\ f\left(
+ \sum_{j=1}^N w_j p_j \right) \quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+If all the <I>p</I><SUB><I>j</I></SUB> are the same,
+then both of the two terms in <I>S</I> are the same,
+and <I>S</I> vanishes.
+Hence, minimizing <I>S</I> is like urging all the <I>p</I><SUB><I>j</I></SUB> to be identical.
+Equilibrium is when <I>S</I> is reduced
+to the smallest possible value
+which satisfies any constraints that may be applicable.
+The function <I>S</I> defined by (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensenWN">3</A>)
+is like the
+<B>entropy</B>
+defined in
+<B>thermodynamics</B>.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html#SECTION00111000000000000000">
+Examples of Jensen inequalities</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node3.html">Examples of Jensen inequalities</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">Entropy and Jensen inequality</A>
+<B> Previous:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node1.html">Entropy and Jensen inequality</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

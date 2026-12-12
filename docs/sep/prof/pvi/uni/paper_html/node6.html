@@ -1,0 +1,221 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Failure of straightforward methods</TITLE>
+<META NAME="description" CONTENT="Failure of straightforward methods">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">Failure of independence assumption</A>
+<B> Up:</B> <A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">SEGREGATING P AND S</A>
+<B> Previous:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node5.html">The physics of crosstalk</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Failure of straightforward methods</A>
+</H2>
+<P><P>
+The conventional answer to the crosstalk question
+is to choose <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img9.gif"
+ ALT="$\alpha$"> so that
+<IMG WIDTH="81" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img12.gif"
+ ALT="$\bold p = \bold v - \alpha \bold h$"> has minimum power.
+The idea is that since adding one signal <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img1.gif"
+ ALT="$\bold p$">to an independent signal <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img2.gif"
+ ALT="$\bold s$">is likely to increase the power of <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img1.gif"
+ ALT="$\bold p$">,removing as much power as possible
+may be a way to separate the independent components.
+The theory proceeds as follows.
+Minimize the dot product
+<A NAME="eqn:energy">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:energy">&#160;</A><IMG WIDTH="353" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img13.gif"
+ ALT="\begin{displaymath}
+{\rm Energy} \eq \bold p \cdot \bold p \eq
+(\bold v - \alpha \bold h) \cdot (\bold v - \alpha \bold h)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+by differentiating the energy with respect
+to <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img9.gif"
+ ALT="$\alpha$">, and set the derivative to zero.
+This gives
+<A NAME="eqn:bestalpha">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:bestalpha">&#160;</A><IMG WIDTH="106" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img14.gif"
+ ALT="\begin{displaymath}
+\alpha \eq { \bold v \cdot \bold h \over \bold h \cdot \bold h }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Likewise, minimizing <IMG WIDTH="35" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img15.gif"
+ ALT="$(\bold s \cdot \bold s)$"> yields
+<IMG WIDTH="129" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img16.gif"
+ ALT="$\alpha ' = ( \bold h \cdot \bold v )/( \bold v \cdot \bold v )$">.<P><P>
+In equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html#eqn:energy">5</A>) the ``<B>fitting function</B>'' is <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img6.gif"
+ ALT="$\bold h$">,because various amounts of <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img6.gif"
+ ALT="$\bold h$"> can be subtracted to minimize
+the power in the residual <IMG WIDTH="59" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img17.gif"
+ ALT="$(\bold v-\alpha \bold h)$">.Let us verify the well-known fact that
+after the energy is minimized,
+the <B>residual</B> is <B>orthogonal</B> to the <B>fitting function</B>.
+Take the dot product of the fitting function <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img6.gif"
+ ALT="$\bold h$">and the residual <IMG WIDTH="59" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img17.gif"
+ ALT="$(\bold v-\alpha \bold h)$">,and insert the optimum value of <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img9.gif"
+ ALT="$\alpha$"> from equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html#eqn:bestalpha">6</A>):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="215" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img18.gif"
+ ALT="\begin{eqnarraystar}
+\bold h \cdot ( \bold v - \alpha \bold h ) &=&
+\bold h \cdot \bold v - \alpha \bold h \cdot \bold h \ &=& 0\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+Results for both
+<IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img1.gif"
+ ALT="$\bold p$"> and <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img2.gif"
+ ALT="$\bold s$">are shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html#fig:uniform">1</A>.<P><CENTER>
+<A NAME="fig:uniform">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/uniform.gif" width=450 ALT = "uniform"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/uniform.gif">uniform</A>
+<BR>
+Figure 1</STRONG> 
+	Left shows two panels, a ``Pressure Wave'' contaminated by
+	crosstalk from ``Shear'' and vice versa.
+	Right shows a least-squares attempt to remove the crosstalk.
+	It is disappointing to see that
+	the crosstalk has become worse.
+<P>
+<BR>
+ <A HREF="../Gif/uniform_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/uniform_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/uniform_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/uniform_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/uniform_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+At first it is hard to believe the result:
+the crosstalk is <EM>worse</EM> on the output than on the input.
+Our eyes are drawn to the weak signals in the open spaces,
+which are obviously unwanted new crosstalk.
+We do not
+immediately notice that the new crosstalk
+has a negative polarity.
+Negative polarity results when we try to extinguish
+the strong positive polarity of the main signal.
+Since the residual misfit is <EM>squared,</EM>
+our method tends to ignore small residuals
+and focus attention on big ones:
+hence the wide-scale growth of small residuals.
+<P><P>
+The least-squares method is easy to oversimplify,
+and it is not unusual to see it give disappointing results.
+Real-life data are generally more complicated than
+artificial data like the data used in these examples.
+It is always a good idea to test programs on such <B>synthetic data</B> since
+the success or failure of a least-squares method may not be apparent
+if the method is applied to real data without prior testing.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html#SECTION00121100000000000000">
+Failure of independence assumption</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">Failure of independence assumption</A>
+<B> Up:</B> <A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">SEGREGATING P AND S</A>
+<B> Previous:</B> <A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node5.html">The physics of crosstalk</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

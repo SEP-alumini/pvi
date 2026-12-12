@@ -1,0 +1,257 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Missing-data program</TITLE>
+<META NAME="description" CONTENT="Missing-data program">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Up:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">MISSING DATA IN ONE</A>
+<B> Previous:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">MISSING DATA IN ONE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Missing-data program</A>
+</H2>
+<P>
+There are two ways to code the missing-data estimation,
+one conceptually simple and the other leading to a concise program.
+Begin with a given filter <IMG WIDTH="7" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img3.gif"
+ ALT="$\bold f$">and create a shifted-column matrix <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$">,as in equation&nbsp;<A HREF="#conj_eqn:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+The problem is that <IMG WIDTH="50" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img5.gif"
+ ALT="$0\approx \bold F\bold d$"> where <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img6.gif"
+ ALT="$\bold d$"> is the data.
+The columns of <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$"> are of two types,
+those that multiply
+<EM>missing</EM>
+data values and those that multiply
+<EM>known</EM>
+data values.
+Suppose we reorganize <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$"> into two collections of columns:
+<IMG WIDTH="23" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img7.gif"
+ ALT="$\bold F_m$"> for the missing data values,
+and <IMG WIDTH="18" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img8.gif"
+ ALT="$\bold F_k$"> for the known data values.
+Now, instead of <IMG WIDTH="50" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img5.gif"
+ ALT="$0\approx \bold F\bold d$">, we have
+<IMG WIDTH="128" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img9.gif"
+ ALT="$0\approx \bold F_m \bold d_m + \bold F_k \bold d_k$">or
+<IMG WIDTH="113" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img10.gif"
+ ALT="$-\bold F_k \bold d_k \approx \bold F_m \bold d_m$">.Taking <IMG WIDTH="79" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img11.gif"
+ ALT="$-\bold F_k \bold d_k = \bold y$">,we have simply an overdetermined set of simultaneous equations
+like <IMG WIDTH="54" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img12.gif"
+ ALT="$\bold y \approx \bold A \bold x$">,which we solved with <TT>cgmeth()</TT> <A HREF="#_prog:cgmeth"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><P>
+The trouble with this approach is that it is awkward to program
+the partitioning of the operator into the known and missing parts,
+particularly if the application of the operator uses arcane techniques,
+such as those used by the fast Fourier transform operator
+or various numerical approximations to differential or partial
+differential operators that depend on regular data sampling.
+Even for the modest convolution operator,
+we already have a library of convolution programs
+that handle a variety of end effects,
+and it would be much nicer to use the library as it is
+rather than recode it for all possible geometrical arrangements
+of missing data values.
+Here I take the main goal to be the clarity of the code,
+not the efficiency or accuracy of the solution.
+(So, if your problem consumes too many resources,
+and if you have many more known points than missing ones,
+maybe you should
+solve <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img13.gif"
+ ALT="$\bold y \approx \bold F_m \bold x$">and ignore what I suggest below.)
+<P><P>
+How then can we mimic the erratically structured <IMG WIDTH="23" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img7.gif"
+ ALT="$\bold F_m$"> operator
+using the <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$"> operator?
+When we multiply any vector into <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$">, we must be sure that
+the vector has zero-valued components to hit the columns
+of <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img4.gif"
+ ALT="$\bold F$"> that correspond to missing data.
+When we look at the result of multiplying the adjoint <IMG WIDTH="15" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img14.gif"
+ ALT="$\bold F'$">into any vector,
+we must be sure to ignore the output at the rows
+corresponding to the missing data.
+As we will see, both of these criteria can be met using a single loop.
+<P><P>
+The missing-data program begins by loading the
+negative-filtered known data
+into a <B>residual</B>.
+Missing data should try to reduce this residual.
+The iterations proceed as in
+<TT>cgmeth()</TT> <A HREF="#_prog:cgmeth"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+<TT>invstack()</TT> <A HREF="#_prog:invstack"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+<TT>deghost()</TT> <A HREF="#_prog:deghost"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+<TT>shaper()</TT> <A HREF="#_prog:shaper"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>, and
+<TT>iner()</TT> <A HREF="#_prog:iner"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+The new ingredient in the missing-data subroutine
+<TT>miss1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node6.html#_prog:miss1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is the simple <B>constraint</B> that the known data cannot be changed.
+Thus, after the gradient is computed,
+the components that correspond to known data values are set to zero.<A NAME="_prog:miss1">&#160;</A> <FONT COLOR="#800080"><PRE>
+# fill in missing data on 1-axis by minimizing power out of a given filter.
+#
+subroutine miss1(     na, a, np, p, copy, niter)
+integer iter, ip, nr, na,    np,          niter
+real    p(np)           # in: known data with zeros for missing values.
+                        # out: known plus missing data.
+real    copy(np)        # in: copy(ip) vanishes where p(ip) is a missing value.
+real    a(na)           # in: roughening filter
+temporary real  dp(np),sp(np),  r(np+na-1),dr(np+na-1),sr(np+na-1)
+nr = np+na-1
+        call contran( 0, 0, na,a, np, p, r)     # r = a*p   convolution
+        call scaleit  (        -1., nr,    r)     # r = -r
+do iter= 0, niter {                             # niter= number missing or less
+        call contran( 1, 0, na,a, np,dp, r)     # dp(a,r)   correlation
+        do ip= 1, np
+                if( copy(ip) != 0.)             # missing data where copy(ip)==0
+                        dp(ip) = 0.             # can't change known data
+        call contran( 0, 0, na,a, np,dp, dr)    # dr=a*dp   convolution
+        call cgstep( iter, np,p,dp,sp, nr,r,dr,sr)      # p=p+dp; r=r-dr
+        }
+return; end
+</PRE></FONT>
+<P>
+That prevents changes to the known data by motion
+any distance along the <B>gradient</B>.
+Likewise, motion along previous steps cannot perturb the known data values.
+Hence, the CG method
+(finding the minimum power
+in the plane spanned by the gradient and the previous step)
+leads to minimum power while respecting the constraints.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html#fig:mlines">2</A>-<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html#fig:moscil">6</A>
+seem to extrapolate to vanishing signals at the side boundaries.
+Why is that so, and what could be done to leave the sides
+unconstrained in that way?
+<LI>
+Compare Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html#fig:mbest">7</A> to the interpolation values
+you expect for the filter (1,0,-.5).
+<LI>
+Indicate changes to <TT>miss1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node6.html#_prog:miss1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> for missing data in two dimensions.
+<LI>
+Suppose the call in <TT>miss1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node6.html#_prog:miss1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> was changed
+from <TT>contran()</TT> <A HREF="#_prog:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> to <TT>convin()</TT> <A HREF="#_prog:convin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Predict the changed appearance of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html#fig:mlines">2</A>.
+<LI>
+Suppose the call in <TT>miss1()</TT> was changed
+from <TT>contran()</TT> <A HREF="#_prog:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> to <TT>convin()</TT> <A HREF="#_prog:convin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+What other changes need to be made?
+<LI>
+Show that the interpolation curve in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html#fig:mparab">3</A> is not
+parabolic as it appears, but cubic.
+(<font size=-1><small>HINT</small></font>:  Show that <IMG WIDTH="92" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img15.gif"
+ ALT="$(\nabla^2)'\nabla^2 u = 0$">.)
+<LI>
+Verify by a program example that the number of iterations
+required with simple constraints is the number of free parameters.
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html105"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Up:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">MISSING DATA IN ONE</A>
+<B> Previous:</B> <A NAME="tex2html106"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">MISSING DATA IN ONE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

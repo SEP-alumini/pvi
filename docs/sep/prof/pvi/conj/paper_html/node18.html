@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Stack</TITLE>
+<META NAME="description" CONTENT="Stack">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html261"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">Pseudoinverse to nearest-neighbor NMO</A>
+<B> Up:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">Nearest-neighbor NMO</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+Stack</A>
+</H2>
+Typically, many receivers record every shot.
+Each seismogram can be transformed by NMO
+and the results all added.
+This is called ``<B>stack</B>ing'' or ``<B>NMO stack</B>ing.''
+The adjoint to this operation is to begin from
+a model that is identical to the near-offset trace
+and spray this trace to all offsets.
+There is no ``official'' definition
+of which operator of an operator pair is the operator itself
+and which is the adjoint.
+On the one hand, I like to think of the modeling operation itself
+as <EM>the</EM> operator.
+On the other hand,
+the industry machinery keeps churning away at many processes
+that have well-known names,
+so I often think of one of them as <EM>the</EM> operator.
+Industrial data-processing operators are typically <B>adjoint</B>s
+to modeling operators.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node18.html#fig:stack">6</A> illustrates the operator pair, consisting
+of spraying out a zero-offset trace (the model) to all offsets
+and the adjoint of the spraying,
+which is <B>stack</B>ing.
+The moveout and stack operations are in subroutine <TT>stack1()</TT>.
+<A NAME="_prog:stack1">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine stack1( adj, add, slow,     t0,dt, x0,dx, nt,nx, stack, gather)
+integer ix,        adj, add,                         nt,nx
+real     x,                  slow(nt), t0,dt, x0,dx,   stack(nt), gather(nt,nx)
+call adjnull(      adj, add,                           stack,nt,  gather,nt*nx)
+do ix= 1, nx {
+        x = x0 + dx * (ix-1)
+        call nmo1( adj, 1, slow, x, t0,dt, nt, stack, gather(1,ix))
+        }
+return; end
+</PRE></FONT>
+ Let <IMG WIDTH="8" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img70.gif"
+ ALT="$\bold S$"> denote NMO, and let the stack be
+defined by invoking <TT>stack1()</TT> with the <TT>conj=0</TT> argument.
+Then <IMG WIDTH="12" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img71.gif"
+ ALT="$\bold S'$"> is the modeling operation
+defined by invoking <TT>stack1()</TT> with the <TT>conj=1</TT> argument.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node18.html#fig:stack">6</A> illustrates both.<P><CENTER>
+<A NAME="fig:stack">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/Gif/stack.gif">stack</A>
+<BR>
+Figure 5</STRONG> 
+        Top is a model trace <IMG WIDTH="15" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img72.gif"
+ ALT="$\bold m$">.        Center shows the spraying to synthetic traces, <IMG WIDTH="28" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img73.gif"
+ ALT="$\bold S' \bold m$">.        Bottom is the stack of the synthetic data, <IMG WIDTH="38" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img74.gif"
+ ALT="${\bf S S' m}$">.<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/Gif/stack.gif" width=225 ALT = "stack"></TD>
+</TABLE>
+ <A HREF="../Gif/stack_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/stack_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/stack_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/stack_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/stack_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Notice the roughness on the waveforms caused by
+different numbers of points landing in one place.
+Notice also the increase of <B>AVO</B>
+as the waveform gets compressed into a smaller space.
+Finally, notice that the stack is a little rough,
+but the energy is all in the desired time window.
+<P><P>
+We notice a contradiction of aspirations.
+On the one hand,
+an operator has smooth outputs if it
+``loops over output space''
+and finds its input where-ever it may.
+On the other hand,
+it is nice to have modeling and processing
+be exact adjoints of each other.
+Unfortunately,
+we cannot have both.
+If you loop over the output space of an operator,
+then the adjoint operator has a loop over input space
+and a consequent roughness of its output.
+<P><P>
+Unfortunately,
+the adjoint operator <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img75.gif"
+ ALT="$\bold N'$"> defined by the subroutine <TT>nmo1()</TT> <A HREF="#_prog:nmo1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is not a good operator for seismogram modeling--notice
+the roughness of the synthetic seismograms
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node18.html#fig:stack">6</A>.
+This roughness is <EM>not</EM> an inevitable consequence
+of nearest-neighbor interpolation.
+It is a consequence of defining the NMO program as a loop
+over the output space <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img61.gif"
+ ALT="$\tau$">.Instead,
+we can define inverse NMO
+as a loop over <EM>its</EM> output space,
+which is not <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img61.gif"
+ ALT="$\tau$"> but <I>t</I>.
+This is done in <TT>imo1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node18.html#_prog:imo1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<A NAME="_prog:imo1">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine imo1( adj, add, xs, t0, dt, nt, zz,     tt )
+integer          adj, add,             nt,                              it, iz
+real                            t0, dt,    zz(nt), tt(nt),    t, xs, zsquared
+call adjnull(    adj, add,                 zz,nt,  tt,nt)
+do it= 1, nt {  t = t0 + dt*(it-1)
+        zsquared =  t * t - xs * xs
+        if ( zsquared &gt;= 0.) {  iz = 1.5 + (sqrt( zsquared) - t0) /dt
+                if ( iz &gt; 0 ) { if( adj == 0 )
+                                        tt(it) = tt(it) + zz(iz)
+                                else
+                                        zz(iz) = zz(iz) + tt(it)
+                                }
+                }
+        }
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:imospray">&#160;</A> <FONT COLOR="#800080"><PRE>
+# inverse moveout and spray into a gather.
+#
+subroutine imospray( adj, add, slow, x0,dx, t0,dt, nx,nt, stack, gather)
+integer ix,          adj, add,                     nx,nt
+real xs,                       slow, x0,dx, t0,dt,    stack(nt), gather( nt,nx)
+call adjnull(        adj, add,                        stack,nt,  gather, nt*nx)
+do ix= 1, nx {
+        xs = (x0 + dx * (ix-1)) * slow
+        call imo1( adj, 1, xs, t0, dt, nt,            stack,     gather(1,ix))
+        }
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html261"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">Pseudoinverse to nearest-neighbor NMO</A>
+<B> Up:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">Nearest-neighbor NMO</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

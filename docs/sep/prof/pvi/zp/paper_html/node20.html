@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Inverse filters</TITLE>
+<META NAME="description" CONTENT="Inverse filters">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">The unit circle</A>
+<B> Up:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Previous:</B> <A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html">Anticausality</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00152000000000000000">
+Inverse filters</A>
+</H2>
+Let  <I>b</I><SUB><I>t</I></SUB> denote a filter.
+Then  <I>a</I><SUB><I>t</I></SUB> is its ``<B>inverse filter</B>''
+if the convolution of  <I>a</I><SUB><I>t</I></SUB> with  <I>b</I><SUB><I>t</I></SUB> is an impulse function.
+Filters are said to be inverse to one another if their Fourier transforms
+are inverse to one another.
+So in terms of <I>Z</I>-transforms,
+the filter <I>A</I>(<I>Z</I>) is said to be inverse to the signal of <I>B</I>(<I>Z</I>)
+if <I>A</I>(<I>Z</I>)<I>B</I>(<I>Z</I>)=1.
+What we have seen so far is that the inverse filter can be stable
+or unstable depending on the location of its poles.
+Likewise, if <I>B</I>(<I>Z</I>) is a filter, then <I>A</I>(<I>Z</I>) is a usable filter
+inverse to <I>B</I>(<I>Z</I>), if <I>A</I>(<I>Z</I>)<I>B</I>(<I>Z</I>)=1 and if <I>A</I>(<I>Z</I>) does not have coefficients
+that tend to infinity.
+<P><P>
+Another approach to inverse filters lies in the Fourier domain.
+There a filter inverse to <I>b</I><SUB><I>t</I></SUB> is the <I>a</I><SUB><I>t</I></SUB> made by taking the
+inverse Fourier
+transform of <IMG WIDTH="74" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img114.gif"
+ ALT="$1/B(Z(\omega))$">.If <I>B</I>(<I>Z</I>) has its zeros outside the unit circle,
+then <I>a</I><SUB><I>t</I></SUB> will be causal; otherwise not.
+In the Fourier domain the only danger is dividing by a zero,
+which would be a pole on the unit circle.
+In the case of <I>Z</I>-transforms,
+zeros should not only be off the circle
+but also outside it.
+So the <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img25.gif"
+ ALT="$\omega$">-domain seems safer than the <I>Z</I>-domain.
+Why not always use the Fourier domain?
+The reasons we do not always inverse filter in the
+<IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img25.gif"
+ ALT="$\omega$">-domain, along with many illustrations,
+are given in chapter <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node21.html">The unit circle</A>
+<B> Up:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Previous:</B> <A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html">Anticausality</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

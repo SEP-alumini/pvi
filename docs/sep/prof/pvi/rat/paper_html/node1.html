@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>RATional FORtran == Ratfor</TITLE>
+<META NAME="description" CONTENT="RATional FORtran == Ratfor">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Up:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>RATional FORtran  ==  Ratfor</H1>
+<A NAME="_Ratfor_">&#160;</A>Bare-bones <B>Fortran</B> is our most universal computer language
+for computational physics.
+For general programming,
+however,
+it has been surpassed by <B>C</B>.
+``<B>Ratfor</B>&quot; is Fortran with C-like syntax.
+I believe Ratfor is the best available expository language
+for mathematical algorithms.
+Ratfor was invented by the people who invented C.
+Ratfor programs
+are converted to Fortran with the Ratfor <B>preprocessor</B>.
+Since the preprocessor is publicly available,
+Ratfor is practically as universal
+as Fortran.<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/footnode.html#215"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+<P><P>
+You will not really need the
+Ratfor preprocessor or any precise definitions
+if you already know Fortran or almost any other computer language, because
+then the Ratfor language will be easy to understand.
+Statements on a line may be separated by ``;.&quot;
+Statements may be grouped together with braces { }.
+Do loops do not require statement numbers because { } defines the range.
+Given that <TT>if( )</TT> is true,
+the statements in the following { } are done.
+<TT>else{ }</TT> does what you expect.
+We may <EM>not</EM> contract
+<TT>else if</TT> to <TT>elseif</TT>.
+We may always omit the braces { } when they contain only one statement.
+<TT>break</TT> will cause premature termination of the enclosing { }.
+<TT>break 2</TT> escapes from {{ }}.
+<TT>while( ) { }</TT> repeats the statements in { }
+while the condition ( ) is true.
+<TT>repeat { ... } until( )</TT> is a loop that tests at the bottom.
+A looping statement more general
+than <TT>do</TT> is
+<TT>for(</TT>initialize<TT>; </TT>condition<TT>; </TT>reinitialize<TT>) { }</TT>.
+<TT>next</TT> causes
+skipping to the end of any loop and a retrial of the test condition.
+<TT>next</TT> is rarely used,
+but when it is,
+we must beware of an inconsistancy
+between Fortran and C-language.
+Where Ratfor uses <TT>next</TT>, the C-language uses <TT>continue</TT>
+(which in Ratfor and Fortran is merely a place holder for labels).
+The Fortran relational operators
+<TT>.gt.</TT>, <TT>.ge.</TT>, <TT>.ne.</TT>, etc. may
+be written &gt;, &gt;=, !=, etc.
+The logical operators  <TT>.and.</TT> and  <TT>.or.</TT>  may be written
+&amp;&amp;  and  ||.
+Anything from a # to the end of the line  is a comment.
+Anything that does not make sense to the Ratfor preprocessor,
+such as Fortran input-output, is passed through without change.
+(Ratfor has a <TT>switch</TT> statement but we never use it
+because it conflicts with the <TT>implicit undefined</TT> declaration.
+Anybody want to help us fix the switch in public domain ratfor?)
+<P><P>
+Indentation in <TT>Ratfor</TT> is used for readability.
+It is not part of the <TT>Ratfor</TT> language.
+Choose your own style. I have overcondensed.
+There are two <B>pitfall</B>s associated with indentation.
+The beginner's pitfall is to assume that a <TT>do</TT> loop ends where
+the indentation ends.
+The loop ends after the first statement.
+A larger scope for the <TT>do</TT> loop is made by enclosing
+multiple statements in braces.
+The other pitfall arises
+in any construction like <TT>if() ... if() ... else</TT>.
+The <TT>else</TT> goes with the last <TT>if()</TT> regardless of indentation.
+If you want the <TT>else</TT> with the earlier <TT>if()</TT>,
+you must use braces like <TT>if() { if() ... } else ...</TT>.
+<P><P>
+<P><P>
+The most serious limitation of <B>Fortran</B>-77 is its lack of ability
+to allocate temporary memory.
+I have written a <B>preprocessor</B> to <B>Ratfor</B> or <B>Fortran</B> to overcome
+this memory-allocation limitation.
+This program, named <TT><B>sat</B></TT>,
+<A NAME="_sat_">&#160;</A>allows subroutines to include the declaration
+<TT>temporary real data(n1,n2)</TT>,
+so that memory is allocated
+during execution of the subroutine where the declaration is written.
+Fortran-77 forces us to accomplish something like this
+only with predetermined constants or parameters.
+If the <TT><B>sat</B></TT> preprocessor is not available on your system,
+you can modify the subroutines in this book by putting
+the appropriate numerical constants into the memory arrays being allocated,
+or adapt the programs here to Fortran 90
+(although students at Stanford seem to prefer the <TT><B>sat</B></TT> approach).
+<P><P>
+Below are simple Ratfor subroutines for erasing an array
+(<TT>zero()</TT>),
+(<TT>null()</TT>),
+for copying one array to another
+(<TT>copy()</TT>),
+for vector scaling
+(<TT>scaleit()</TT>),
+for the signum function <IMG WIDTH="99" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/img2.gif"
+ ALT="$\sgn(x) = x/\vert x\vert$">(<TT>signum()</TT>),
+for nearest-neighbor interpolation.
+In the interpolation programs the mathematical concept
+<IMG WIDTH="96" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/img3.gif"
+ ALT="$x=x_0+n\Delta x$"> is expressed as
+<TT>x = x0 +(ix-1)*dx</TT>.
+The idea of ``nearest neighbor'' arises when backsolving
+for the integer <TT>ix</TT>:
+a half is added to the floating-point
+value before rounding down to an integer, i.e.,
+<TT>ix = .5 + 1 + (x-x0)/dx</TT>.
+The file <TT>quantile()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node1.html#_prog:quantile"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> contains two quantile-finding utilities.
+The method is the well-known one developed by Hoare.
+<P><A NAME="_prog:zero">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine zero( n, xx)
+integer i, n;   real xx(n)
+do i= 1, n
+        xx(i) = 0.
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:null">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine null(     xx, n)
+integer i, n;   real xx( n)
+do i= 1, n
+        xx(i) = 0.
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:copy">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine copy( n, xx, yy)
+integer i, n;   real xx(n), yy(n)
+do i= 1, n
+        yy(i) = xx(i)
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:scaleit">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine scaleit( factor, n, data)
+integer i,                n
+real factor, data(n)
+do i= 1, n
+        data(i) = factor * data(i)
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:signum">&#160;</A> <FONT COLOR="#800080"><PRE>
+real function signum( x)
+real x
+        if      ( x &gt; 0 )  { signum =  1. }
+        else if ( x &lt; 0 )  { signum = -1. }
+        else               { signum =  0. }
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:quantile">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Two quantile utilities.  Changed since formally tested.
+#
+# value = value of bb(k) if bb(1...n) were sorted into increasing order.
+subroutine quantile( k, n, bb, value)
+        integer   i, k, n;      real bb(n), value
+        temporary real aa(n)
+        do i= 1, n
+                aa(i) = bb(i)
+        call quantinternal( k, n, aa)
+        value = aa(k)
+        return; end
+<P># value = value of abs(bb(k)) if abs(bb(1...n)) were sorted to increasing order.
+subroutine quantabs( k, n, bb, value)
+        integer   i, k, n;      real bb(n), value
+        temporary real aa(n)
+        do i= 1, n
+                aa(i) = abs( bb(i))
+        call quantinternal( k, n, aa)
+        value = aa(k)
+        return; end
+<P>
+subroutine quantinternal( k, n, a)
+integer k, n;                   real a(n)
+integer i, j, low, hi;          real ak, aa
+if( k&gt;n || k&lt;1)  call erexit(&quot;quant: inputs not in range  1 &lt;= k &lt;= n &quot;)
+low = 1;        hi = n
+while( low &lt; hi) {
+        ak = a(k);      i = low;        j = hi
+        repeat {
+                if( a(i) &lt; ak)
+                        i = i+1
+                else {
+                        while( a(j) &gt; ak)       j = j-1
+                        if( i &gt; j)  break 
+                        aa = a(i);      a(i) = a(j);    a(j) = aa
+                        i = i+1;        j = j-1
+                        if( i &gt; j)  break 
+                        }
+                }
+        if( j &lt; k)  low = i
+        if( k &lt; i)  hi = j
+        }
+return; end
+</PRE></FONT>
+<P><A NAME="_prog:rand01">&#160;</A> <FONT COLOR="#800080"><PRE>
+real function rand01( iseed)
+integer ia, im,       iseed
+parameter(ia = 727,im = 524287)
+iseed = mod(iseed*ia,im)
+rand01 =(float(iseed) - 0.5)/float(im - 1)
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rat/paper_html/node2.html">Seplib and SEP software</A>
+<B> Up:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

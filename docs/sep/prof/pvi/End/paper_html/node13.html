@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Burg spectra</TITLE>
+<META NAME="description" CONTENT="Burg spectra">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node10.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node14.html">References</A>
+<B> Up:</B> <A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node10.html">THE SCREEN</A>
+<B> Previous:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node12.html">The seismic data plane</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00313000000000000000">
+Burg spectra</A>
+</H2>
+The <B>Burg</B> spectral method is described in FGDP.
+A theoretical description is not repeated in this book.
+The main feature of the Burg spectrum is its insensitivity
+to the edges of the data window of estimation.
+<P><P>
+In building the <TT>Zplane</TT> program,
+several interesting practical aspects arose.
+First, the program allows us to put a box on the data,
+and the Burg spectrum of the data in that box is computed and displayed.
+Thus the Burg computation of the reflection coefficients
+is a ratio of a numerator to a denominator,
+each of which is averaged in your selected box.
+Second, some traditional literature suggests that
+the only parameter you choose with the Burg spectrum
+is the filter length.
+After experimenting a while,
+I decided to keep the filter length at a constant 25,
+and instead let the variable be the corners of the estimation box
+that we draw on the data plane.
+Third, I found it necessary to bias the reflection coefficients
+downward as the lag approaches the data length.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node14.html">References</A>
+<B> Up:</B> <A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node10.html">THE SCREEN</A>
+<B> Previous:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node12.html">The seismic data plane</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

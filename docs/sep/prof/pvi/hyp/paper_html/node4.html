@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Rho filter</TITLE>
+<META NAME="description" CONTENT="Rho filter">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Up:</B> <A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">PIXEL-PRECISE VELOCITY SCANNING</A>
+<B> Previous:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">Smoothing in velocity</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Rho filter</A>
+</H2>
+<P><P>
+Notice the dark <B>halo</B>
+around the reconstruction in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:vspray1">3</A>.
+It was suppressed in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html#fig:vspray4">5</A> by the subroutine <TT>halfdifa()</TT>.
+Recall that slant-stack 
+inversion (see IEI for an example)
+requires an <IMG WIDTH="16" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img13.gif"
+ ALT="$\vert\omega\vert$"> filter.
+Without doing any formal analysis I guessed that the same filter
+would be helpful here
+because the dark halo has a strong spectral component at <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img14.gif"
+ ALT="$\omega=0$">which would be extinguished by an <IMG WIDTH="16" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img13.gif"
+ ALT="$\vert\omega\vert$"> filter.
+The <IMG WIDTH="16" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img13.gif"
+ ALT="$\vert\omega\vert$"> filter is sometimes called a ``<B>rho filter</B>.''
+<P>
+Because of the close relation of slant-stack inversion
+to wave propagation and
+<B>causality</B>,
+I found it appealing to factor <IMG WIDTH="16" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img13.gif"
+ ALT="$\vert\omega\vert$"> into a causal
+<IMG WIDTH="41" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img15.gif"
+ ALT="$\sqrt{-i\omega}$"> part and an anticausal
+<IMG WIDTH="28" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img16.gif"
+ ALT="$\sqrt{ i\omega}$"> part.
+I applied a causal <IMG WIDTH="41" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img15.gif"
+ ALT="$\sqrt{-i\omega}$"> after generating
+the (<I>t</I>,<I>x</I>)-space and an anticausal <IMG WIDTH="28" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img16.gif"
+ ALT="$\sqrt{ i\omega}$">before making the <IMG WIDTH="49" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img17.gif"
+ ALT="$(\tau,v^{-2})$">-space.
+I implemented the causality by taking
+the square root of a Fourier domain representation
+of causal <B>differentiation</B>,
+namely, <IMG WIDTH="52" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img18.gif"
+ ALT="$\sqrt{1-Z}$">.I show this in subroutine <TT>halfdifa()</TT>.<A NAME="_prog:halfdifa">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Half order causal derivative.  OK to equiv(xx,yy)
+#
+subroutine halfdifa( adj, add, n, xx,    yy  )
+integer n2, i,       adj, add, n
+real omega,                       xx(n), yy(n)
+complex cz, cv(4096)
+n2=1; while(n2&lt;n) n2=2*n2;         if( n2 &gt; 4096) call erexit('halfdif memory')
+do i= 1, n2 {             cv(i) = 0.}
+do i= 1, n
+        if( adj == 0)   { cv(i) = xx(i)}
+        else            { cv(i) = yy(i)}
+call adjnull(       adj, add,    xx,n,  yy,n)
+call ftu( +1., n2, cv)
+                        do i= 1, n2 {
+                                omega = (i-1.) * 2.*3.14159265 / n2
+                                cz = csqrt( 1. - cexp( cmplx( 0., omega)))
+                                if( adj != 0)   cz = conjg( cz)
+                                cv(i) = cv(i) * cz
+                                }
+call ftu( -1., n2, cv)
+do i= 1, n
+        if( adj == 0)   { yy(i) = yy(i) + cv(i)}
+        else            { xx(i) = xx(i) + cv(i)}
+return; end
+<P></PRE></FONT>
+<P><P>
+Notice also that <TT>vspray()</TT> includes a scaling variable
+named <TT>scale</TT>.
+I have not developed a theory for this scale factor,
+but if you omit it, amplitudes in the reconstructions
+will be far out of amplitude balance with the input.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Up:</B> <A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">PIXEL-PRECISE VELOCITY SCANNING</A>
+<B> Previous:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">Smoothing in velocity</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

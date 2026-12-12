@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>GEOMETRY-BASED DECON</TITLE>
+<META NAME="description" CONTENT="GEOMETRY-BASED DECON">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">A model with both</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node4.html">Rho filter</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+GEOMETRY-BASED DECON</A>
+</H1>
+In chapter <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> 
+<B>deconvolution</B> was considered
+<P>
+to be a one-dimensional problem.
+We ignored spatial issues.
+The one-dimensional approach seems valid for waves
+from a source and to a receiver in the same location,
+but an obvious correction is required for shot-to-receiver
+<EM>spatial offset</EM>.
+A first approach is to apply normal-moveout correction
+to the data before deconvolution.
+Previous figures have applied a <I>t<SUP>2</SUP></I> amplitude correction
+to the deconvolution <EM>input</EM>.
+(Simple theory suggests that the amplitude correction should be <I>t</I>,
+not <I>t<SUP>2</SUP></I>, but experimental work, summarized
+along with more complicated theory
+in IEI, suggests <I>t<SUP>2</SUP></I>.)
+Looking back to Figure&nbsp;<A HREF="#tsa-wz27"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>, we see
+that the quality of the deconvolution deteriorated with offset.
+To test the idea that deconvolution would work better after
+normal moveout, I prepared Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html#fig:wz27nmo">6</A>.<P><CENTER>
+<A NAME="fig:wz27nmo">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/wz27nmo.gif" width=450 ALT = "wz27nmo"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/wz27nmo.gif">wz27nmo</A>
+<BR>
+Figure 6</STRONG> 
+	Data from Yilmaz and Cumro dataset 27 after <I>t<SUP>2</SUP></I> gain
+	illustrates deconvolution working better after NMO.
+<P>
+<BR>
+ <A HREF="../Gif/wz27nmo_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Looking in the region of
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html#fig:wz27nmo">6</A>
+outlined by a rectangle,
+we can conclude that NMO should
+be done before deconvolution.
+The trouble with this conclusion is that
+data comes in many flavors.
+On the wider offsets of any data (such as Figure&nbsp;<A HREF="#conj-stretch"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+it can be seen that NMO destroys the wavelet.
+A source of confusion is that the convolutional model can occur
+in two different forms
+from two separate physical causes,
+as we will see next.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html#SECTION00121000000000000000">
+A model with both signature and reverberation</A>
+<UL>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node7.html#SECTION00121100000000000000">
+Reverberation</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html#SECTION00121200000000000000">
+Signature</A>
+</UL>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node9.html#SECTION00122000000000000000">
+Regressing simultaneously before and after NMO</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html#SECTION00123000000000000000">
+A model for convolution both before and after NMO</A>
+<LI><A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node11.html#SECTION00124000000000000000">
+Heavy artillery</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">A model with both</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node4.html">Rho filter</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

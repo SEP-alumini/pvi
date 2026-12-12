@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Butterworth-filter finding program</TITLE>
+<META NAME="description" CONTENT="Butterworth-filter finding program">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">Examples of Butterworth filters</A>
+<B> Up:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<B> Previous:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00131000000000000000">
+Butterworth-filter finding program</A>
+</H2>
+To express equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butz">23</A>) in the Fourier domain,
+multiply every parenthesized factor by <IMG WIDTH="24" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img87.gif"
+ ALT="$\sqrt{Z}$"> and recall that
+<IMG WIDTH="176" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img88.gif"
+ ALT="$\sqrt{Z}+1/\sqrt{Z} = 2\cos(\omega/2)$">.Thus,
+<A NAME="eqn:butprog">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:butprog">&#160;</A><IMG WIDTH="390" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img89.gif"
+ ALT="\begin{displaymath}
+\overline{B(\omega)} B(\omega) \eq {
+ (2\, \cos\,\omega/2)^{...
+ ...\omega/2)^{2n} \ +\ 
+({4\over \omega_0}\ \sin\,\omega/2)^{2n} }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+An analogous equation holds for high-pass filters.
+Subroutine <TT>butter()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html#_prog:butter"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> does both equations.
+First, the denominator of equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html#eqn:butprog">25</A>)
+is set up as a spectrum and factored.
+The numerator could be found in the same way,
+but the result is already apparent from the numerator of
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butz">23</A>),
+i.e.,&nbsp;we need the coefficients of (1+<I>Z</I>)<SUP><I>n</I></SUP>.
+In subroutine <TT>butter()</TT>
+they are simply obtained by Fourier transformation.
+The occurrence of a tangent in the program
+arises from equation&nbsp;(<A HREF="#zp.tan"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).<A NAME="_prog:butter">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Find the numerator and denominator Z-transforms of the Butterworth filter.
+#   hilo={1.,-1.} for {low,high}-pass filter
+#   cutoff in Nyquist units, i.e. cutoff=1 for (1,-1,1,-1...)
+#
+subroutine butter( hilo, cutoff, npoly, num, den)
+integer npoly, nn, nw, i
+real hilo, cutoff, num(npoly), den(npoly), arg, tancut, pi
+complex cx(2048)
+pi = 3.14159265;        nw=2048;        nn = npoly - 1
+tancut = 2. * tan( cutoff*pi/2. )
+do i= 1, nw {
+        arg = (2. * pi * (i-1.) / nw) / 2.
+        if( hilo &gt; 0. )                                 # low-pass filter
+                cx(i) = (2.*cos(arg)             ) **(2*nn) +
+                        (2.*sin(arg) * 2./tancut ) **(2*nn)
+        else                                            # high-pass filter
+                cx(i) = (2.*sin(arg)             ) **(2*nn) +
+                        (2.*cos(arg) * tancut/2. ) **(2*nn)
+        }
+call kolmogoroff( nw, cx)       # spectral factorization
+do i= 1, npoly
+        den(i) = cx(i)
+do i= 1, nw                     # numerator
+        cx(i) = (1. + hilo * cexp( cmplx(0., 2.*pi*(i-1.)/nw))) ** nn
+call ftu( -1., nw, cx)
+do i= 1, npoly
+        num(i) = cx(i)
+return; end
+<P></PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html">Examples of Butterworth filters</A>
+<B> Up:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<B> Previous:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

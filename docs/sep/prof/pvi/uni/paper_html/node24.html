@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>A self-fulfilling prophecy?</TITLE>
+<META NAME="description" CONTENT="A self-fulfilling prophecy?">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">NONSTATIONARITY</A>
+<B> Up:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">Explicit model for noise</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00146000000000000000">
+A self-fulfilling prophecy?</A>
+</H2>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>) and its surrounding theory
+are easily misunderstood and misused.
+I would like to show you a <B>pitfall</B>.
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>) expresses the answer
+to the deconvolution problem,
+but does so in terms of the unknowns
+<IMG WIDTH="19" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img67.gif"
+ ALT="$\sigma_N^2$"> and 
+<IMG WIDTH="19" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img72.gif"
+ ALT="$\sigma_X^2$">.Given an initial estimate
+of <IMG WIDTH="48" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img73.gif"
+ ALT="$\sigma_N^2/\sigma_X^2$">,we see that
+equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>) gives us <I>X</I> and
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:model">19</A>) gives <I>N</I>,
+so that we can compute
+<IMG WIDTH="19" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img67.gif"
+ ALT="$\sigma_N^2$"> and 
+<IMG WIDTH="19" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img72.gif"
+ ALT="$\sigma_X^2$">.Presumably these computed values are better than our initial guesses.
+In statistics,
+the variances in equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>)
+are called ``priors,&quot;
+and it makes sense to check them,
+and even more sense to correct them.
+From the corrected values we should be able to iterate,
+further improving the corrections.
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>) applies for each of the <EM>many</EM> frequencies,
+and there is only a <EM>single</EM> unknown,
+the ratio <IMG WIDTH="48" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img73.gif"
+ ALT="$\sigma_N^2/\sigma_X^2$">.Hence it seems as if we have plenty of information,
+and the bootstrapping procedure might work.
+A pessimist might call this bootstrapping
+a self-fulfilling prophecy, but we will see.
+What do you think?
+<P><P>
+Truth is stranger than fiction.
+I tried bootstrapping the variances.
+With my first starting value for
+the ratio <IMG WIDTH="48" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img73.gif"
+ ALT="$\sigma_N^2/\sigma_X^2$">,iterating led to the ratio being infinite.
+Another starting value led to the ratio being zero.
+All starting values led to zero or infinity.
+Eventually I deduced that there must be a <B>metastable</B> starting value.
+Perhaps the metastable value is the appropriate one,
+but I lack a rationale to assert it.
+It seems we cannot bootstrap the variances
+because the solutions produced do not tend to the correct variance,
+nor is the variance ratio correct.
+Philosophically, we can be thankful
+that these results failed to converge,
+since this outcome prevents us
+from placing a false confidence in the bootstrapping procedure.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+The variance of the solution to a least-squares problem
+	is not usable to bootstrap to a better solution.
+</TD>
+</TABLE>
+</P>
+<P><P>
+I conclude that <B>linear-estimation</B> theory,
+while it appears
+to be a universal guide to practice,
+is actually incomplete.
+Its incompleteness grows even more significant in later chapters,
+when we apply least squares to multivariate problems where
+the scalar <IMG WIDTH="15" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img74.gif"
+ ALT="$\sigma_x^2$"> becomes a matrix.
+We continue our search for ``universal truth'' by studying more examples.
+<H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Using the chain rule for differentiation,
+verify that <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img53.gif"
+ ALT="$\partial Q/\partial u=0$"> and <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img54.gif"
+ ALT="$\partial Q/\partial v=0$">is equivalent to <IMG WIDTH="46" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img75.gif"
+ ALT="$\partial Q/\partial \bar x$">, where <I>x</I>=<I>u</I>+<I>iv</I>.
+<LI>
+Write code to verify
+the instability in estimating the variance ratio.
+1
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">NONSTATIONARITY</A>
+<B> Up:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">Explicit model for noise</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>HILBERT TRANSFORM</TITLE>
+<META NAME="description" CONTENT="HILBERT TRANSFORM">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">A Z-transform view of</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+HILBERT TRANSFORM</A>
+</H1>
+Chapter <A HREF="#dft_paper:dft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> explains that many plots in this book
+have various interpretations.
+Superficially,
+the plot pairs represent cosine transforms of real even functions.
+But since the functions are even, their negative halves are not shown.
+An alternate interpretation of the plot pairs
+is that one signal is real and <B>causal</B>.
+This is illustrated in full detail in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html#fig:intro">1</A>.<P><CENTER>
+<A NAME="fig:intro">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/intro.gif">intro</A>
+<BR>
+Figure 1</STRONG> 
+	Both positive and negative times and frequencies
+	of a real causal response (top) and real (mid) and
+	imaginary (bottom)  parts of its FT.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/intro.gif" width=225 ALT = "intro"></TD>
+</TABLE>
+ <A HREF="../Gif/intro_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Half of the values in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html#fig:intro">1</A> convey no information:
+these are the zero values at negative time,
+and the negative frequencies of the FT.
+In other words, the right half of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html#fig:intro">1</A> is redundant,
+and is generally not shown.
+Likewise, the bottom plot, which is the imaginary part,
+is generally not shown,
+because it is derivable in a simple way from given information.
+Computation of the unseen imaginary part is called
+``<B>Hilbert transform</B>.''
+Here we will investigate details and applications of the Hilbert transform.
+These are surprisingly many, including
+<IMG WIDTH="21" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img1.gif"
+ ALT="$90^{\circ}$"> phase-shift filtering, envelope functions,
+the instantaneous frequency function,
+and
+relating amplitude spectra to phase spectra.
+<P><P>
+Ordinarily a function is specified entirely in the time domain
+or entirely in the frequency domain.
+The Fourier transform then specifies the function in the other domain.
+The <B>Hilbert transform</B> arises when half the information
+is in the time domain and the other half is in the frequency domain.
+(Algebraically speaking,
+any fractional part could be given in either domain.)
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html#SECTION00111000000000000000">
+A Z-transform view of Hilbert transformation</A>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node4.html#SECTION00112000000000000000">
+The quadrature filter</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html#SECTION00113000000000000000">
+The analytic signal</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node6.html#SECTION00114000000000000000">
+Instantaneous envelope</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node7.html#SECTION00115000000000000000">
+Instantaneous frequency</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">A Z-transform view of</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

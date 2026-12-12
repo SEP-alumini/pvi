@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Regressing simultaneously before and after NMO</TITLE>
+<META NAME="description" CONTENT="Regressing simultaneously before and after NMO">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">A model for convolution</A>
+<B> Up:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html">Signature</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Regressing simultaneously before and after NMO</A>
+</H2>
+<P>
+Before launching into a complicated theory for suppressing both
+reverberation and signature, let us make some guesses.
+Let <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img19.gif"
+ ALT="$\bold d$"> denote an original data panel like the left sides
+of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html#fig:deep">7</A> and <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html#fig:shallow">8</A>,
+and let <IMG WIDTH="9" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img20.gif"
+ ALT="$\bar \bold d$"> be moved out like the right sides
+of those figures.
+If we had only <EM>signature</EM> to contend with,
+we might formulate the problem
+as <IMG WIDTH="82" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img21.gif"
+ ALT="$\bold d \approx \sum_i \alpha_i \bold x_i$">, where
+the <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img22.gif"
+ ALT="$\bold x_i$"> are delayed versions of the data,
+containing <IMG WIDTH="51" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img23.gif"
+ ALT="$\bold d(t-i)$">,and where the <IMG WIDTH="13" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img24.gif"
+ ALT="$\alpha_i$">are the scaling coefficients to be found.
+If we had only <EM>reverberation</EM> to contend with,
+we might formulate the problem
+as <IMG WIDTH="82" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img25.gif"
+ ALT="$\bar \bold d \approx \sum_i \bar \alpha_i \bar \bold x_i$">, where
+the <IMG WIDTH="14" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img26.gif"
+ ALT="$ \bar \bold x_i$"> are delayed versions of the <EM>moved-out</EM> data,
+and the <IMG WIDTH="13" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img27.gif"
+ ALT="$\bar\alpha_i$"> are more unknowns.
+<P>
+To suppress both signature and reverberation simultaneously,
+we need to express both ``statements of wishes'' in the same domain,
+either moved out or not.
+Letting <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img28.gif"
+ ALT="$\bold N$"> be the moveout operator,
+and choosing the moved-out domain, we write the
+statement of wishes as
+<A NAME="eqn:simwish">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:simwish">&#160;</A><IMG WIDTH="234" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+\bar \bold d \quad \approx\quad
+\sum_i \bar \alpha_i \bar \bold x_i \ + \ 
+\sum_i \alpha_i \bold N \bold x_i\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+<P><P>
+Why not estimate the filters sequentially
+instead of simultaneously?
+What fails if we
+first process raw data by blind deconvolution for the source signature,
+then do NMO,
+and finally do blind deconvolution again for reverberation?
+<P><P>
+At vertical incidence, both filters are convolutional,
+and they are indistinguishable.
+At vertical incidence, doing a stage of deconvolution for each process
+leads to nonsensical answers.
+Whichever stage is applied first will absorb all the color in the data,
+leaving nothing for the second stage.
+The color will not be properly distributed between the stages.
+In principle, at nonzero offset the information is present to
+distinguish between the stages, but the first stage will always tend
+to absorb the color attributable to both.
+A simpler expression of the same concept arises
+when we are regressing two theoretical signals against some data.
+If the regressors are orthogonal, such as a mean value and a sinusoid,
+then we tend to get the same result regardless of the order in which
+we subtract them from the signal.
+If the regressors resemble one another,
+as a mean can resemble a trend,
+then they must be estimated simultaneously.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">A model for convolution</A>
+<B> Up:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Previous:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node8.html">Signature</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

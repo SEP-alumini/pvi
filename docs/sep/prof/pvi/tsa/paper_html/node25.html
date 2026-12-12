@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Blind all-pass deconvolution</TITLE>
+<META NAME="description" CONTENT="Blind all-pass deconvolution">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node26.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html297"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node26.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<B> Previous:</B> <A NAME="tex2html298"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00171000000000000000">
+Blind all-pass deconvolution</A>
+</H2>
+A well-established theoretical concept
+that leads to unwarranted pessimism is the idea
+that <B>blind deconvolution</B> cannot find an <B>all-pass filter</B>.
+<P>
+If we carefully examine the analysis leading to that conclusion,
+we will find lurking the assumption that the weighting function
+used in the least-squares estimation is uniform.
+And when this assumption is wrong,
+so is our conclusion,
+as Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html#fig:dallpass">14</A> shows.<P><CENTER>
+<A NAME="fig:dallpass">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/dallpass.gif" width=450 ALT = "dallpass"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/dallpass.gif">dallpass</A>
+<BR>
+Figure 14</STRONG> 
+	Four independent trials of
+	deconvolution of sparse noise into an all-pass filter.
+	Alternate lines are input and output.
+<P>
+<BR>
+ <A HREF="../Gif/dallpass_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Recall that the inverse to an all-pass filter is its time reverse.
+The reversed shape of the filter
+is seen on the inputs where there happen to be isolated spikes.
+<P><P>
+Let us see what theory predicts cannot be done,
+and then I will tell you how I did it.
+If you examine the unweighted least-squares error-filter programs,
+you will notice that the first calculation
+is the convolution operator and then its transpose.
+This takes the autocorrelation of the input
+and uses it as a gradient search direction.
+Take a white input and pass it through a phase-shift filter;
+the output autocorrelation is an impulse function.
+This function vanishes everywhere except for the impulse itself,
+which is constrained against rescaling.
+Thus the effective gradient is zero.
+The solution, an impulse filter, is already at hand,
+so a phase-shift filter seems unfindable.
+<P><P>
+On the other hand, if the signal strength of the input varies,
+we should be balancing its expectation by weighting functions.
+This is what I did in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html#fig:dallpass">14</A>.
+I chose a weighting function equal to the inverse of the absolute value
+of the output of the filter plus an <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img3.gif"
+ ALT="$\epsilon$">.Since the weighting function depends on the output,
+the process is iterative.
+The value of <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img3.gif"
+ ALT="$\epsilon$"> chosen was 20% of the maximum signal value.
+<P><P>
+Since the iteration is a <B>nonlinear</B> procedure,
+it might not always work.
+A well-established body of theory says
+it will not work with <B>Gaussian</B> signals,
+and Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html#fig:dgauss">15</A>
+is consistent with that theory.<P><CENTER>
+<A NAME="fig:dgauss">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/dgauss.gif" width=450 ALT = "dgauss"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/dgauss.gif">dgauss</A>
+<BR>
+Figure 15</STRONG> 
+	Failure of blind all-pass deconvolution
+	for Gaussian signals.
+	The top signal is based on Gaussian random numbers.
+	Lower signals are based on successive integer powers
+	of Gaussian signals.
+	Filters (on the right) fail for the Gaussian case,
+	but improve as signals become sparser.
+<P>
+<BR>
+ <A HREF="../Gif/dgauss_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html#fig:wz33ie">13</A>,
+I used weighting functions roughly inverse to the envelope
+of the signal, taking a floor for the envelope
+at 20% of the signal maximum.
+Since weighting functions were used, the filters
+need not have turned out to be symmetrical about their centers,
+but the resulting asymmetry seems to be small.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html297"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node26.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<B> Previous:</B> <A NAME="tex2html298"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

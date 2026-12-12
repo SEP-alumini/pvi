@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Polynomial division</TITLE>
+<META NAME="description" CONTENT="Polynomial division">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">Spectrum of a pole</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">DAMPED OSCILLATION</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html">Narrow-band filters</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Polynomial division</A>
+</H2>
+Convolution with the coefficients <I>b</I><SUB><I>t</I></SUB> of <I>B</I>(<I>Z</I>)=1/<I>A</I>(<I>Z</I>)
+is a narrow-banded filtering operation.
+If the pole is chosen very close to the unit circle,
+the filter bandpass becomes very narrow,
+and the coefficients of <I>B</I>(<I>Z</I>) drop off very slowly.
+A method exists of narrow-band filtering
+that is much quicker than convolution with <I>b</I><SUB><I>t</I></SUB>.
+This is <B>polynomial division</B> by <I>A</I>(<I>Z</I>).
+We have for the output <I>Y</I>(<I>Z</I>):
+<A NAME="eqn:2-5-4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2-5-4">&#160;</A><IMG WIDTH="291" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img82.gif"
+ ALT="\begin{displaymath}
+Y(Z) \eq B(Z) \ X(Z) \eq {X(Z) \over A(Z)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+Multiply both sides of (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node15.html#eqn:2-5-4">30</A>) by <I>A</I>(<I>Z</I>):
+<A NAME="eqn:2-5-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2-5-5">&#160;</A><IMG WIDTH="185" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img83.gif"
+ ALT="\begin{displaymath}
+X(Z) \eq Y(Z) \ A(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+For definiteness,
+let us suppose that the <I>x</I><SUB><I>t</I></SUB> and <I>y</I><SUB><I>t</I></SUB>
+vanish before <I>t</I> = 0.
+Now identify coefficients of successive powers of <I>Z</I> to get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=6 ALIGN="CENTER" NOWRAP><A NAME="eqn:2-5-6">&#160;</A><A NAME="eqn:2-5-6">&#160;</A><A NAME="eqn:2-5-6">&#160;</A><IMG WIDTH="202" HEIGHT="139" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img84.gif"
+ ALT="\begin{eqnarray}
+x_0 &=& y_0 a_0 \nonumber \ x_1 &=& y_1 a_0 + y_0 a_1 \nonumbe...
+ ...2 \nonumber \  &=& \cdots\cdots\cdots\cdots\cdots\cdots \nonumber\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(32)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+Let <I>N</I><SUB><I>a</I></SUB> be the highest power of <I>Z</I> in <I>A</I>(<I>Z</I>).
+The <I>k</I>-th equation (where <I>k</I>&gt;<I>N</I><SUB><I>a</I></SUB>) is
+<A NAME="eqn:2-5-7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2-5-7">&#160;</A><IMG WIDTH="215" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img85.gif"
+ ALT="\begin{displaymath}
+y_k a_0 \ + \ {\sum\limits^{N_a}_{i = 1} y_{k - i} a_i \eq x_k}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+Solving for <I>y</I><SUB><I>k</I></SUB>, we get
+<A NAME="eqn:ykeqsum">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:ykeqsum">&#160;</A><IMG WIDTH="187" HEIGHT="62"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img86.gif"
+ ALT="\begin{displaymath}
+y_k \eq {x_k -\sum\limits^{N_a}_{i = 1} y_{k - i} a_i \over a_0}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node15.html#eqn:ykeqsum">34</A>) may be used to solve for
+<I>y</I><SUB><I>k</I></SUB> once <IMG WIDTH="93" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img87.gif"
+ ALT="$y_{k-1}, y_{k-2}, \cdots$"> are known.
+Thus the solution is <B>recursive</B>.
+The value of <I>N</I><SUB><I>a</I></SUB> is only 2,
+whereas <I>N</I><SUB><I>b</I></SUB> is technically infinite
+and would in practice need to be approximated by a large value.
+So the <B>feedback</B> operation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node15.html#eqn:ykeqsum">34</A>) is much quicker
+than convolving with the filter <I>B</I>(<I>Z</I>)=1/<I>A</I>(<I>Z</I>).
+A program for the task is given below.
+Data lengths such as <TT>na</TT> in the program <TT>polydiv()</TT>
+include coefficients of all <I>N</I><SUB><I>a</I></SUB> powers of <I>Z</I>
+as well as 1=<I>Z<SUP>0</SUP></I>, so <TT>na</TT> = <I>N</I><SUB><I>a</I></SUB>+1.<A NAME="_prog:polydiv">&#160;</A> <FONT COLOR="#800080"><PRE>
+#       polynomial division feedback filter:    Y(Z) = X(Z) / A(Z)
+#
+subroutine polydiv( na, aa, nx, xx, ny, yy )
+integer na      # number of coefficients of denominator
+integer nx      # length of the input function
+integer ny      # length of the output function
+real    aa(na)  # denominator recursive filter
+real    xx(nx)  # input trace
+real    yy(ny)  # output trace, as long as input trace.
+<P>
+integer ia, iy
+        do iy= 1, ny
+                if( iy &lt;= nx)
+                        yy(iy) = xx(iy)
+                else
+                        yy(iy) = 0.
+        do iy= 1, na-1  {                                       # lead-in terms
+                do ia= 2, iy 
+                        yy(iy) = yy(iy) - aa(ia) * yy(iy-ia+1)
+                yy(iy) = yy(iy) / aa(1)
+                }
+        do iy= na, ny {                                         # steady state
+                do ia= 2, na
+                        yy(iy) = yy(iy) - aa(ia) * yy(iy-ia+1)
+                yy(iy) = yy(iy) / aa(1)
+                }
+        return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html213"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">Spectrum of a pole</A>
+<B> Up:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">DAMPED OSCILLATION</A>
+<B> Previous:</B> <A NAME="tex2html214"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html">Narrow-band filters</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

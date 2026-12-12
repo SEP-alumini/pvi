@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Meet the Toeplitz matrix</TITLE>
+<META NAME="description" CONTENT="Meet the Toeplitz matrix">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">Setting up any weighted</A>
+<B> Up:</B> <A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">WEIGHTED ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html">Gain before or after</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00153000000000000000">
+Meet the Toeplitz matrix</A>
+</H2>
+The solution to any least-squares problem
+proceeds explicitly or implicitly
+by finding the inverse to a <B>covariance matrix</B>.
+Recall the basic filtering equation (<A HREF="#conj.contran2"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="284" HEIGHT="153"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img49.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ y_1 \  
+ y_2 \  
+ y_3 \  
+ y_4...
+ ...
+\begin{array}
+{c}
+ f_1 \  
+ f_2 \  
+ f_3 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+which we can abbreviate by <IMG WIDTH="52" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img50.gif"
+ ALT="$\bold y = \bold X \bold f$">.To gain some understanding of your cultural heritage in time-series analysis,
+form the <B>covariance matrix</B> <IMG WIDTH="31" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img51.gif"
+ ALT="$\bold X' \bold X$">,<A NAME="eqn:toeplitz">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:toeplitz">&#160;</A><IMG WIDTH="203" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+\bold X' \bold X \eq
+\left[ 
+\begin{array}
+{ccc}
+ s_0 & s_1 ...
+ ...2 \  s_1 & s_0 & s_1 \  s_2 & s_1 & s_0 
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+where the elements <I>s</I><SUB><I>t</I></SUB>
+are lags of the <B>autocorrelation</B> of <I>x</I><SUB><I>t</I></SUB>.
+This <B>covariance matrix</B>
+is an example of a <B>Toeplitz</B> matrix.
+<A NAME="_Toeplitz_">&#160;</A>When an application is formulated in the frequency domain,
+you may encounter a spectrum as a divisor.
+When the same application is formulated in the time domain,
+you will see an autocorrelation matrix that needs inversion.
+<P><P>
+The Toeplitz matrix is highly structured.
+Whereas an <IMG WIDTH="38" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img53.gif"
+ ALT="$n\times n$"> matrix could contain <I>n<SUP>2</SUP></I> different elements,
+the Toeplitz matrix contains only <I>n</I> elements
+that are different from each other.
+When computers had limited memory,
+this memory savings was important.
+Also, there are techniques for solving least-squares problems
+with Toeplitz covariance matrices that are much faster
+than those for solving problems with arbitrary matrices.
+The effort for arbitrary matrices is proportional to <I>n<SUP>3</SUP></I>,
+whereas
+for Toeplitz matrices it is <I>n<SUP>2</SUP></I>.
+These advantages of Toeplitz matrices were once overwhelming,
+although now they are rarely significant.
+But because old methods linger on,
+we need to decide if they are warranted.
+Recall that we wrote three convolution programs,
+<TT>contran()</TT> <A HREF="#_prog:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+<TT>contrunc()</TT> <A HREF="#_prog:contrunc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>, and
+<TT>convin()</TT> <A HREF="#_prog:convin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+You can verify that a Toeplitz matrix arises only in the first of these.
+The other two represent different ways of handling boundaries.
+Let <IMG WIDTH="18" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img54.gif"
+ ALT="$\bold W$"> be a diagonal matrix of weighting functions.
+You can also verify that the covariance matrix <IMG WIDTH="48" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img55.gif"
+ ALT="$\bold B' \bold W \bold B$">is not Toeplitz.
+Thus,
+Toeplitz matrices only arise with
+uniform weighting and transient boundary conditions.
+If the only tool you have is a hammer,
+then everything you see starts to look like a nail.
+In earlier days, and by inertia even today, convolution applications
+tend to be formulated as uniformly weighted with transient boundaries.
+This is a <B>pitfall</B>.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+Toeplitz matrices are associated with elegant mathematics
+	and rapid numerical solutions.
+	Applications that are solvable by standard methods
+	have historically
+	been cast in Toeplitz form by imposing simplifying assumptions.
+	This is risky.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+The approximation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:kludge">19</A>) becomes reasonable
+when the weights are slowly variable, i.e.,
+when <I>w</I><SUB><I>t</I></SUB> is a slowly variable
+function of <I>t</I>.
+In practice, I think the approximation is often justified
+for slow <I>t<SUP>2</SUP></I> gain
+but questionable for automatic gains that are faster.
+Compared to Toeplitz methods of solving equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:kludge">19</A>),
+the CG method of solving&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:weighted">18</A>) is slower.
+Here we are going to see how to solve the problem correctly.
+If you want to solve the correct problem rapidly,
+perhaps you can do so by solving the approximate problem
+first by a quasi-analytic method
+and then doing a few steps of CG.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">Setting up any weighted</A>
+<B> Up:</B> <A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">WEIGHTED ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html">Gain before or after</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

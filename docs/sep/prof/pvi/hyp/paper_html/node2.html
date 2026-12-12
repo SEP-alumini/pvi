@@ -1,0 +1,326 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>PIXEL-PRECISE VELOCITY SCANNING</TITLE>
+<META NAME="description" CONTENT="PIXEL-PRECISE VELOCITY SCANNING">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">Smoothing in velocity</A>
+<B> Up:</B> <A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<B> Previous:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+PIXEL-PRECISE VELOCITY SCANNING</A>
+</H1>
+<P>
+Traditionally, velocity scanning is done
+by the loop structure given in chapter
+<A HREF="#conj_paper:conj"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+in which the concept of a velocity transform
+was introduced.
+<P>
+This structure is
+<P><P>
+<PRE>
+   do v
+       do tau
+           do x
+               t = sqrt( tau**2 + (x/v)**2 )
+               velo( tau, v) = velo( tau, v)  +  data( t, x)
+</PRE>
+<P><P>
+These loops transform source-receiver offset <I>x</I> to velocity <I>v</I>
+in much the same way as Fourier analysis transforms time to frequency.
+Here we will investigate a new alternative
+that gives conceptually the same result but differs
+in practical ways.
+It is to transform with the following
+<A NAME="_vspray_">&#160;</A>loop structure:
+<P><P>
+<PRE>
+do tau
+    do t = tau, tmax
+        do x
+            v = sqrt( x**2  / ( t**2 - tau**2 ))
+            velo( tau, v) = velo( tau, v)  +  data( t, x)
+</PRE>
+<P><P>
+Notice that <IMG WIDTH="121" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img1.gif"
+ ALT="$t = \sqrt{\tau^2+(x/v)^2}$"> in the conventional code
+is algebraically equivalent to <IMG WIDTH="108" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img2.gif"
+ ALT="$v=x/\sqrt{t^2-\tau^2}$"> in the new code.
+The traditional method finds one value for each point
+in <EM>output</EM> space,
+whereas the new method uses each point
+of the <EM>input</EM> space exactly once.
+<P><P>
+The new method, which I have chosen to call the
+``<B>pixel-precise</B> method,''
+<P>
+differs from the traditional one
+in cost, smoothing, accuracy, and truncation.
+The cost of traditional velocity scanning is proportional to the product
+<I>N</I><SUB><I>t</I></SUB> <I>N</I><SUB><I>x</I></SUB> <I>N</I><SUB><I>v</I></SUB> of the lengths of the axes of time, offset, and velocity.
+The cost of the new method is proportional to the product
+<I>N</I><SUB><I>t</I></SUB><SUP>2</SUP> <I>N</I><SUB><I>x</I></SUB>/2.
+Normally <I>N</I><SUB><I>t</I></SUB>/2 &gt; <I>N</I><SUB><I>v</I></SUB>, so the new method is somewhat more costly
+than the traditional one,
+but not immensely so,
+and in return we can have all the (numerical) resolution
+we wish in velocity space at no extra cost.
+The verdict is not in yet
+on whether the new method is better
+than the old one in routine practice,
+but the reasoning behind the new method teaches many lessons.
+Not examined here is the smooth envelope (page&nbsp;<A HREF="#_envelope_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+that is a postprocess to conventional velocity scanning.
+<P><P><CENTER>
+<A NAME="fig:lineint">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/lineint.gif">lineint</A>
+<BR>
+Figure 1</STRONG> 
+	A typical hyperbola crossing a typical mesh.
+	Notice that the curve is represented by multiple time points
+	for each <I>x</I>.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/lineint.gif" width=225 ALT = "lineint"></TD>
+</TABLE>
+ <A HREF="../Gif/lineint_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Certain facts about aliasing must be borne in mind as one defines
+any velocity scan.
+A first concern arises because
+typical hyperbolas crossing a typical <B>mesh</B>
+encounter multiple points on the time axis for each point on the space axis.
+This is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:lineint">1</A>.
+An aliasing problem will be experienced by
+any program that selects only one signal value for each <I>x</I> instead
+of the multiple points that are shown.
+The extra boxes complicate traditional velocity scanning.
+Many programs ignore it without embarrassment only because
+low-velocity events contain only shallow information about the earth.
+(A cynical view is that field operations
+tend to oversample in offset space
+because of this limitation in some velocity programs.)
+A significant improvement is made by summing all the points in boxes.
+A still more elaborate analysis (which we will not pursue here)
+is to lay down a hyperbola on a mesh and interpolate a line integral
+from the traces on either side of the line.
+<P><P>
+A second concern arises from the sampling in velocity space.
+Traditionally people question whether to sample velocity uniformly in
+velocity, slowness, or slowness squared.
+Difficulty arises first on the widest-offset trace.
+When jumping from one velocity to the next,
+the time on the wide-offset trace
+should not jump so far that it leaves a gap,
+as shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:deltavel">2</A>.<P><CENTER>
+<A NAME="fig:deltavel">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/deltavel.gif">deltavel</A>
+<BR>
+Figure 2</STRONG> 
+	Too large an interval in velocity will leave a gap
+	between the hyperbolic scans.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/deltavel.gif" width=225 ALT = "deltavel"></TD>
+</TABLE>
+ <A HREF="../Gif/deltavel_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+With the new method
+there is no chance of missing a point on the wide-offset trace.
+For each depth <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img3.gif"
+ ALT="$\tau$">,every point below <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img3.gif"
+ ALT="$\tau$"> in the input-data space
+(including the wide-offset trace)
+is summed exactly once into velocity space
+(whether that space is discretized uniformly in velocity or slowness).
+Also, the inner trace enters <EM>only</EM> once.
+<P><P>
+The new method also makes
+many old interpolation issues irrelevant.
+New questions arise, however.
+The (<I>t</I>,<I>x</I>)-position of the input data is exact, as is <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img3.gif"
+ ALT="$\tau$">.Interpolation becomes a question only on <I>v</I>.
+Since velocity scanning in this way
+is independent of the number of points in velocity,
+we could sample densely and use nearest-neighbor interpolation
+(or any other form of interpolation).
+A disadvantage is that some points in <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img4.gif"
+ ALT="$(\tau,v)$">-space
+may happen to get <EM>no</EM> input data,
+especially if we refine <I>v</I> too much.
+<P><P>
+The result of the new velocity transformation 
+is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:vspray1">3</A>.
+The figure includes some scaling that will be described later.<P><CENTER>
+<A NAME="fig:vspray1">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/vspray1.gif" width=450 ALT = "vspray1"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/vspray1.gif">vspray1</A>
+<BR>
+Figure 3</STRONG> 
+	Offset to slowness squared and back to offset.
+<P>
+<BR>
+ <A HREF="../Gif/vspray1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+The code that generated Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:vspray1">3</A>
+is just like the pseudocode above
+except that it parameterizes velocity
+in uniform samples of inverse velocity squared, <I>s</I>=<I>v<SUP>-2</SUP></I>.
+A small advantage of using <I>s</I>-space instead of <I>v</I>-space is that
+the trajectories we see in <IMG WIDTH="31" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img5.gif"
+ ALT="$(\tau,s)$">-space
+are readily recognized as parabolas, namely <IMG WIDTH="92" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img6.gif"
+ ALT="$\tau^2= t^2 - x^2 s$">,where each parabola comes from a particular point in (<I>t</I>,<I>x</I>).
+<P><P>
+To exhibit all the artifacts as clearly as possible, I changed
+all signal values to their signed square roots before plotting brightness.
+This has the effect of making the plots look noisier than they really are.
+I also chose <IMG WIDTH="19" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img7.gif"
+ ALT="$\Delta t$"> to be unrealistically large
+to enable you to see each point.
+The synthetic input data was made with nearest-neighbor NMO.
+Notice that resulting timing irregularities in the input
+are also present in the reconstruction.
+This shows a remarkable precision.
+<P><P>
+Balancing the pleasing result of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:vspray1">3</A>
+is the poor result from the same program shown
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node2.html#fig:vspray2">4</A>.
+The new figure shows that points in velocity space
+map to bits of hyperbolas in offset space--not to entire hyperbolas.
+It also shows that <EM>small</EM>-offset points
+become <EM>sparsely</EM> dotted lines in velocity space.
+<P><P><CENTER>
+<A NAME="fig:vspray2">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/vspray2.gif" width=450 ALT = "vspray2"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/vspray2.gif">vspray2</A>
+<BR>
+Figure 4</STRONG> 
+	Slowness squared to offset and back to slowness squared.
+<P>
+<BR>
+ <A HREF="../Gif/vspray2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The problem of hyperbolas being present only discontinuously
+is solvable by smearing over any axis,
+<I>t</I>, <I>x</I>, <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img3.gif"
+ ALT="$\tau$">, or <I>v</I>,
+but we would prefer intelligent smoothing over the appropriate axis.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html#SECTION00111000000000000000">
+Smoothing in velocity</A>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node4.html#SECTION00112000000000000000">
+Rho filter</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node3.html">Smoothing in velocity</A>
+<B> Up:</B> <A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<B> Previous:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node1.html">Hyperbola tricks</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

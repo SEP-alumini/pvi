@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Adjoint derivative</TITLE>
+<META NAME="description" CONTENT="Adjoint derivative">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html">CAUSAL INTEGRATION RECURSION</A>
+<B> Up:</B> <A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<B> Previous:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Adjoint derivative</A>
+</H2>
+Given a sampled signal,
+its time derivative can be estimated
+by convolution with the filter <IMG WIDTH="72" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img83.gif"
+ ALT="$(1,-1)/\Delta t$">.This could be done with any convolution program.
+For example
+if we choose to ignore end effects we might select <TT>convin()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html#_prog:convin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+This example arises so frequently that I display the matrix multiply below:
+<P><A NAME="eqn:ruff1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:ruff1">&#160;</A><IMG WIDTH="402" HEIGHT="124"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img84.gif"
+ ALT="\begin{displaymath}
+\left[ \begin{array}
+{c}
+ y_1 \  y_2 \  y_3 \  y_4 \  y_...
+ ..._1 \  x_2 \  x_3 \  x_4 \  x_5 \  x_6
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+<P>
+The filter impulse response is seen in any column
+in the middle of the matrix, namely (1,-1). 
+In the transposed matrix the filter impulse response
+is time reversed to (-1,1).
+So, mathematically,
+we can say that the adjoint of the time derivative operation
+is the negative time derivative.
+This corresponds also to the fact that
+the complex conjugate of <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img85.gif"
+ ALT="$-i\omega$"> is <IMG WIDTH="14" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img86.gif"
+ ALT="$i\omega$">.We can also speak of the adjoint of the boundary conditions:
+we might say the adjoint of ``no boundary condition''
+is ``specified value'' boundary conditions.
+<P><P>
+Banded matrices like in 
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html#eqn:bidiag">21</A>) and (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node23.html#eqn:ruff1">22</A>)
+arise commonly,
+and subroutines like <TT>convin()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html#_prog:convin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> are awkward and over-general
+because they sum with a <TT>do</TT> loop
+where a mere statement of the two terms is enough.
+This is illustrated in subroutine <TT>ruffen1()</TT>.
+Notice the adjoint calculation resembles that in <TT>spot1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html#_prog:spot1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<A NAME="_prog:ruffen1">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine ruffen1( adj,    n, xx, yy     )
+integer i,          adj,       n
+real                        xx(n), yy( n-1)
+call adjnull(       adj, 0, xx,n,  yy, n-1)
+do i= 1, n-1 {
+        if( adj == 0 )
+                yy(i) = yy(i) + xx(i+1) - xx(i)
+        else {
+                xx(i+1) = xx(i+1) + yy(i)
+                xx(i  ) = xx(i  ) - yy(i)
+                }
+        }
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html">CAUSAL INTEGRATION RECURSION</A>
+<B> Up:</B> <A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<B> Previous:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

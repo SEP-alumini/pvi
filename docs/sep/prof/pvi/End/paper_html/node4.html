@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FILTERS, SIGNALS, AND THEIR TRANSFORMS</TITLE>
+<META NAME="description" CONTENT="FILTERS, SIGNALS, AND THEIR TRANSFORMS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">MATRICES AND VECTORS</A>
+<B> Up:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">Notation</A>
+<B> Previous:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node3.html">SCALARS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+FILTERS, SIGNALS, AND THEIR TRANSFORMS</A>
+</H1>
+The example <I>x</I>(<I>t</I>), <I>x</I><SUB><I>t</I></SUB>, <I>X</I><SUB><I>k</I></SUB>, <I>X</I>(<I>Z</I>), <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img17.gif"
+ ALT="$X(\omega )$">can be understood as follows.
+A lower-case letter with a function argument (<I>t</I>)
+denotes a continuous time function (rare).
+Lower case with a subscript denotes a signal or filter
+as a function of  discrete time (common).
+Upper case with subscript denotes a discrete Fourier transform.
+<I>Z</I>-transforms are denoted by the function argument (<I>Z</I>).
+Where a function argument <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img18.gif"
+ ALT="$\omega $"> is occasionally seen,
+such as in <IMG WIDTH="34" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img19.gif"
+ ALT="$A(\omega )$">,it is generally a shorthand for <IMG WIDTH="77" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img20.gif"
+ ALT="$A(Z=e^{i\omega})$">.For a definition of the complex conjugate of filters,
+see page&nbsp;<A HREF="#_cs.conj_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<PRE><TT>
+		 <I>aA</I> 		feedback filter (autoregression)
+		 <I>bB</I> 		convolution filter
+		 <I>cC</I> 		causal filter; reflected wave; cross-spectrum
+		 <I>dD</I> 		downgoing wave
+		 <I>E</I> 		escaping wave
+		 <I>fF</I> 		component of layer matrix; force; generic function
+		 <I>gG</I> 		component of layer matrix; analytic signal; causal garbage filter
+		 <I>hH</I> 		admittance
+		 <I>I</I> 		causal integration operator
+		 <I>JKLMO</I> 		unused
+		 <I>N</I> 		noise
+		 <I>pP</I> 		phase shift; pressure; all-pass filter; generic input space
+		 <I>qQ</I> 		quadrature filter; generic output space
+		 <I>rR</I> 		impedance; reflection seismogram
+		 <I>sS</I> 		<I>S</I> is spectrum; <I>s</I><SUB><I>t</I></SUB> is autocorrelation
+		 <I>T</I> 		transmitted wave
+		 <I>uU</I> 		upcoming wave; logarithm of <I>S</I>
+		 <I>vV</I> 		velocity
+		 <I>W</I> 		weighting function; vertical component of flow
+		 <I>xX</I> 		generic input signal
+		 <I>yY</I> 		generic output signal
+		 <IMG WIDTH="18" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img21.gif"
+ ALT="$\phi \Phi$"> 		phase
+</TT></PRE><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node5.html">MATRICES AND VECTORS</A>
+<B> Up:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">Notation</A>
+<B> Previous:</B> <A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node3.html">SCALARS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

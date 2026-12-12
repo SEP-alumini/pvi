@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Damped solution</TITLE>
+<META NAME="description" CONTENT="Damped solution">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">Example of deconvolution with</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">Dividing by zero smoothly</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Damped solution</A>
+</H2>
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>) is the solution to an optimization problem
+that arises in many applications.
+Now that we know the solution, let us formally define the problem.
+First, we will solve a simpler problem with real values:
+we will choose to minimize the quadratic function of <I>x</I>:
+<A NAME="eqn:z2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:z2">&#160;</A><IMG WIDTH="220" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img47.gif"
+ ALT="\begin{displaymath}
+Q(x) \eq (f x-y)^2 + \epsilon^2 x^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+The second term is called a ``<B>damping</B> factor&quot;
+because it prevents <I>x</I> from going to <IMG WIDTH="26" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img48.gif"
+ ALT="$\pm \infty$"> when <IMG WIDTH="40" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img49.gif"
+ ALT="$f\rightarrow 0$">.Set <I>dQ</I>/<I>dx</I>=0, which gives
+<A NAME="eqn:z3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:z3">&#160;</A><IMG WIDTH="187" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img50.gif"
+ ALT="\begin{displaymath}
+0 \eq f(f x-y) + \epsilon^2 x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+This yields the earlier answer <IMG WIDTH="115" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img51.gif"
+ ALT="$x=fy/(f^2+\epsilon^2)$">.<P><P>
+With Fourier transforms,
+the signal <I>X</I> is a complex number at each frequency <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img31.gif"
+ ALT="$\omega$">.So we generalize equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node20.html#eqn:z2">14</A>) to
+<A NAME="eqn:z4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:z4">&#160;</A><IMG WIDTH="593" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+Q(\bar X, X) \eq
+(\overline{FX-Y}) (FX-Y) + \epsilon^2 \bar X X \eq
+(\bar X \bar F - \bar Y) (FX-Y) + \epsilon^2 \bar X X\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+To minimize <I>Q</I> we could use a real-values approach,
+where we express
+<I>X</I>=<I>u</I>+<I>iv</I> in terms of two real values <I>u</I> and <I>v</I>
+and then set <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img53.gif"
+ ALT="$\partial Q/\partial u=0$"> and <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img54.gif"
+ ALT="$\partial Q/\partial v=0$">.The approach we will take, however,
+is to use complex values,
+where we set
+<IMG WIDTH="81" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img55.gif"
+ ALT="$\partial Q/\partial X=0$"> and <IMG WIDTH="81" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img56.gif"
+ ALT="$\partial Q/\partial \bar X=0$">.Let us examine <IMG WIDTH="52" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img57.gif"
+ ALT="$\partial Q/\partial \bar X$">:<A NAME="eqn:z5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:z5">&#160;</A><IMG WIDTH="348" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img58.gif"
+ ALT="\begin{displaymath}
+{\partial Q(\bar X, X)\over \partial \bar X} \eq
+\bar F (FX-Y) + \epsilon^2 X \eq 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+The derivative <IMG WIDTH="52" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img59.gif"
+ ALT="$\partial Q/\partial X$"> is
+the complex conjugate of <IMG WIDTH="52" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img57.gif"
+ ALT="$\partial Q/\partial \bar X$">.So if either is zero, the other is too.
+Thus we do not need to specify both
+<IMG WIDTH="81" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img55.gif"
+ ALT="$\partial Q/\partial X=0$"> and <IMG WIDTH="81" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img56.gif"
+ ALT="$\partial Q/\partial \bar X=0$">.I usually set
+<IMG WIDTH="52" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img57.gif"
+ ALT="$\partial Q/\partial \bar X$"> equal to zero.
+Solving equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node20.html#eqn:z5">17</A>) for <I>X</I>
+gives equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">Example of deconvolution with</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">Dividing by zero smoothly</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Plot interpretation</TITLE>
+<META NAME="description" CONTENT="Plot interpretation">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">Convolution in the frequency</A>
+<B> Up:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">SYMMETRIES</A>
+<B> Previous:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">SYMMETRIES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00131000000000000000">
+Plot interpretation</A>
+</H2>
+<P><P>
+Now we will get away from the ends and think about what is in the middle
+of signals.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#fig:even">7</A> shows even functions in both
+time and frequency domains.
+This figure was computed with the matrix equations
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node2.html#eqn:3-3">3</A>) and
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node2.html#eqn:3-5">4</A>).
+Displaying both the left and right halves of each function
+wastes half the paper; equivalently, for a fixed
+amount of paper, it wastes half the resolution.
+Typically, only the left half of each function is displayed.
+Accepting this form of display, we receive a bonus:
+each figure can be interpreted in two more ways.
+<P><P>
+<A NAME="_plot_format_">&#160;</A>
+<P><P>
+Since imaginary parts are not shown, they are arbitrary.
+If you see only half of an axis, you cannot tell whether the function
+is even or odd or neither.
+A frequently occurring function is the ``<B>causal</B>'' function,
+i.e.,&nbsp;the function that vanishes for <I>t</I>&lt;0.
+Its even part cancels its odd part on <I>t</I>&lt;0.
+The ro transforms to an IO, which, being imaginary,
+is not shown.
+<P><P>
+The third interpretation of these displays
+is that the frequency function is one-sided,
+and the time signal is complex.
+Such signals are called ``<B>analytic signal</B>s.''
+For analytic signals, RE extinguishes RO at negative <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img2.gif"
+ ALT="$\omega$">,and the imaginary even part, ie, is not displayed.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+ In summary, plots that show only half the axes can be correctly
+	interpreted in three ways:
+	<PRE><TT>
+ 		<B>left side</B> 		 <B>right side</B>
+		even<IMG WIDTH="43" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img59.gif"
+ ALT="$[\Re f(t)]$"> even<IMG WIDTH="50" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img60.gif"
+ ALT="$[\Re F(\omega)]$">		<IMG WIDTH="12" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img61.gif"
+ ALT="$\Re$"> causal(<I>t</I>) <IMG WIDTH="45" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img62.gif"
+ ALT="$\Re F(\omega)$">		<IMG WIDTH="38" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img63.gif"
+ ALT="$\Re f(t)$"> <IMG WIDTH="12" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img61.gif"
+ ALT="$\Re$"> OneSided<IMG WIDTH="20" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img64.gif"
+ ALT="$(\omega)$"></TT></PRE>
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+How can we compute these invisible imaginary parts?
+Their computation is called ``<B>Hilbert transform</B>.''
+Briefly, the Hilbert transform takes a <EM>cosinusoidal</EM> signal
+(like the real part of the FT of a delayed impulse,
+i.e.,&nbsp;<IMG WIDTH="39" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img65.gif"
+ ALT="$\Re e^{i\omega t_0}$">) and converts it to a <EM>sinusoidal</EM> signal
+of the same amplitude
+(like the imaginary part of a delayed impulse,
+<IMG WIDTH="38" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img66.gif"
+ ALT="$\Im e^{i\omega t_0}$">).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html166"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html">Convolution in the frequency</A>
+<B> Up:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">SYMMETRIES</A>
+<B> Previous:</B> <A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html">SYMMETRIES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

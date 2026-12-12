@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Objections to interpolation error</TITLE>
+<META NAME="description" CONTENT="Objections to interpolation error">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">Packing both missing data</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00131000000000000000">
+Objections to interpolation error</A>
+</H2>
+<P><P>
+In any data interpolation or extrapolation,
+we want the extended data to behave like the original data.
+And, in regions where there is no observed data,
+the extrapolated data should drop away in a fashion
+consistent with its <B>spectrum</B> determined from the known region.
+We will see that a filter like (<I>a<SUB>-2</SUB></I>, <I>a<SUB>-1</SUB></I>, 1, <I>a<SUB>1</SUB></I>, <I>a<SUB>2</SUB></I>)
+fails to do the job.
+We need to keep an <EM>end</EM> value constrained to ``1,''
+not the middle value.
+<P><P>
+In chapter <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> we learned about the <B>interpolation-error filter</B>
+(IE filter),
+a filter constrained to be ``+1'' near the middle
+and consisting of other coefficients chosen to minimize the power out.
+The basic fact about the IE filter is that the spectrum out
+tends to the inverse of the spectrum in,
+so the spectrum of the IE filter tends to the inverse <EM>squared</EM>
+of the spectrum in.
+The IE filter is thus not a good weighting function for a minimization,
+compared to the prediction-error (PE) filter,
+whose spectrum is inverse to the input.
+To confirm these concepts,
+I prepared synthetic data consisting of a fragment of a damped exponential,
+and off to one side of it an impulse function.
+Most of the energy is in the damped exponential.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:exp">10</A> shows that the spectrum and the extended data
+are about what we would expect.
+From the extrapolated data,
+it is impossible to see where the given data ends.
+<P><P><CENTER>
+<A NAME="fig:exp">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/exp.gif">exp</A>
+<BR>
+Figure 10</STRONG> 
+	Top is synthetic data with missing data represented by zeros.
+	Middle includes the interpolated values.
+	Bottom is the filter,
+	a prediction-error filter
+	which may look symmetric but is not quite.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/exp.gif" width=240 ALT = "exp"></TD>
+</TABLE>
+ <A HREF="../Gif/exp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/exp_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/exp_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/exp_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/exp_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+For comparison, I prepared
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:center">11</A>.
+It is the same as
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:exp">10</A>,
+except that the filter is constrained in the middle.
+Notice that the extended data does <EM>not</EM> have the spectrum
+of the given data--the wavelength is much shorter.
+The boundary between real data and extended data
+is not nearly as well hidden as in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:exp">10</A>.
+<P><P><CENTER>
+<A NAME="fig:center">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/center.gif">center</A>
+<BR>
+Figure 11</STRONG> 
+	Top is synthetic data with missing data represented by zeros.
+	Middle includes the interpolated values.
+	Bottom is the filter,
+	an interpolation-error filter.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/center.gif" width=240 ALT = "center"></TD>
+</TABLE>
+ <A HREF="../Gif/center_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/center_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/center_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/center_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/center_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+Next I will pursue some esoteric aspects of one-dimensional
+missing-data problems.
+You might prefer to jump forward
+to section&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html#2dinterp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+where we tackle two-dimensional analysis.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html">Packing both missing data</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

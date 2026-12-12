@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Why steepest descent is so slow</TITLE>
+<META NAME="description" CONTENT="Why steepest descent is so slow">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">Conjugate gradient</A>
+<B> Up:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Previous:</B> <A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">Conditioning the gradient</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00123000000000000000">
+Why steepest descent is so slow</A>
+</H2>
+Before we can understand why the <B>conjugate-gradient method</B> is so fast,
+we need to see why the
+<B>steepest-descent method</B>
+is so slow.
+The process of selecting <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img81.gif"
+ ALT="$\alpha$"> is called ``<B>line search</B>,&quot;
+but for a linear problem like the one we have chosen here,
+we hardly recognize choosing <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img81.gif"
+ ALT="$\alpha$"> as searching a line.
+A more graphic understanding of the whole process is possible
+in a two-dimensional space where the vector of unknowns <I>x</I>
+has just two components, <I>x<SUB>1</SUB></I> and <I>x<SUB>2</SUB></I>.
+Then the size of the residual vector <IMG WIDTH="36" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img98.gif"
+ ALT="$R \cdot R$"> can be
+displayed with a contour plot in the plane of (<I>x<SUB>1</SUB></I>,<I>x<SUB>2</SUB></I>).
+Visualize a contour map of a mountainous terrain.
+The gradient is perpendicular to the contours.
+Contours and gradients are <EM>curved lines</EM>.
+In the steepest-descent method we start at a point
+and compute the gradient direction at that point.
+Then we begin a <EM>straight-line </EM> descent in that direction.
+The gradient direction curves away from our direction of travel,
+but we continue on our straight line
+until we have stopped descending and are about to ascend.
+There we stop, compute another gradient vector,
+turn in that direction, and descend along a new straight line.
+The process repeats until we get to the bottom,
+or until we get tired.
+<P><P>
+What could be wrong with such a direct strategy?
+The difficulty is at the stopping locations.
+These occur where the descent direction
+becomes <EM>parallel </EM> to the contour lines.
+(There the path becomes horizontal.)
+So after each stop, we turn 90<IMG WIDTH="6" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img109.gif"
+ ALT="$^\circ$">,from parallel to perpendicular to the local contour line
+for the next descent.
+What if the final goal is at a 45<IMG WIDTH="6" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img109.gif"
+ ALT="$^\circ$"> angle to our path?
+A 45<IMG WIDTH="6" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img109.gif"
+ ALT="$^\circ$"> turn cannot be made.
+Instead of moving like a rain drop down the centerline of a rain gutter,
+we move along a fine-toothed zigzag path,
+crossing and recrossing the centerline.
+The gentler the slope of the rain gutter,
+the finer the teeth on the zigzag path.
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html">Conjugate gradient</A>
+<B> Up:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Previous:</B> <A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">Conditioning the gradient</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

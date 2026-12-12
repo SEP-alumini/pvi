@@ -1,0 +1,339 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Paradox: large n vs. the ensemble average</TITLE>
+<META NAME="description" CONTENT="Paradox: large n vs. the ensemble average">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">An example of the</A>
+<B> Up:</B> <A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Paradox: large n vs. the ensemble average</A>
+</H2>
+<P><P>
+Now for the paradox.
+Imagine <IMG WIDTH="49" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img92.gif"
+ ALT="$n \rightarrow \infty$"> in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html#fig:auto">8</A>.
+Will we see the same limit as results from the ensemble average?
+Here are two contradictory points of view:
+<UL>
+<LI>
+For increasing <I>n</I>,
+the fluctuations on the nonzero autocorrelation lags get smaller,
+so the autocorrelation should tend to an impulse function.
+Its Fourier transform, the spectrum, should tend to a constant.
+<LI>
+On the other hand, for increasing <I>n</I>,
+as in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html#fig:nrand">3</A>,
+the spectrum does not get any smoother,
+because the FTs should still look like random noise.
+</UL>
+We will see that the first idea contains a false assumption.
+The autocorrelation does tend to an impulse,
+but the fuzz around the sides cannot be ignored--although
+the fuzz tends to zero amplitude,
+it also tends to infinite extent,
+and the product of zero with infinity here
+tends to have the same energy as the central impulse.
+<P><P>
+To examine this issue further,
+let us discover how these autocorrelations decrease
+to zero with <I>n</I> (the number of samples).
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node18.html#fig:fluct">9</A> shows the autocorrelation samples as a function of <I>n</I>
+in steps of <I>n</I> increasing by factors of four.
+Thus <IMG WIDTH="22" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img1.gif"
+ ALT="$\sqrt{n}$"> increases by factors of two.<P><CENTER>
+<A NAME="fig:fluct">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/Gif/fluct.gif" width=450 ALT = "fluct"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/Gif/fluct.gif">fluct</A>
+<BR>
+Figure 9</STRONG> 
+	Autocorrelation as a function of number of data points.
+	The random-noise-series (even) lengths are
+	60, 240, 960.
+<P>
+<BR>
+ <A HREF="../Gif/fluct_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Each autocorrelation in the figure was normalized at zero lag.
+We see the sample variance for nonzero lags of the autocorrelation
+dropping off as <IMG WIDTH="22" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img1.gif"
+ ALT="$\sqrt{n}$">.We also observe that the ratios between the values for the first nonzero
+lags and the value at lag zero roughly fit <IMG WIDTH="38" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img2.gif"
+ ALT="$1/\sqrt{n}$">.Notice also that the fluctuations drop off with lag.
+The drop-off goes to zero at a lag equal to the sample length,
+because the number of terms in the autocorrelation
+diminishes to zero at that lag.
+A first impression is that the autocorrelation fits a triangular envelope.
+More careful inspection, however, shows
+that the triangle bulges upward at wide offsets,
+or large values of <I>k</I>
+(this is slightly clearer in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html#fig:auto">8</A>).
+<P>
+Let us explain all these observations.
+Each lag of the autocorrelation is defined as
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="150" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img93.gif"
+ ALT="\begin{displaymath}
+s_k \eq \sum_{t=1}^{n-k}x_tx_{t+k} \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(36)</TD></TR>
+</TABLE>
+where (<I>x</I><SUB><I>t</I></SUB>) is a sequence of zero-mean
+<EM>independent</EM> random variables.
+Thus, the expectations of the autocorrelations can be easily computed:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="422" HEIGHT="104" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img94.gif"
+ ALT="\begin{eqnarray}
+\E(s_0) &\eq& \sum_1^n\E(x_t^2) \eq n\sigma^2_x \ \E(s_k) &\eq...
+ ...{n-k}\E(x_t)\E(x_{t+k}) \eq 0 \mbox{\hspace{0.5cm}(for $k\geq 1$)}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(37)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(38)</TD></TR>
+</TABLE>
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node18.html#fig:fluct">9</A>,
+the value at lag zero is more or less <IMG WIDTH="26" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img95.gif"
+ ALT="$n\sigma^2_x$">(before normalization),
+the deviation being more or less the standard deviation
+(square root of the variance) of <I>s<SUB>0</SUB></I>.
+On the other hand, 
+for <IMG WIDTH="36" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img96.gif"
+ ALT="$k\geq 1$">,as <IMG WIDTH="66" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img97.gif"
+ ALT="$\E(s_k)=0$">, the value of the autocorrelation is directly 
+the deviation of <I>s</I><SUB><I>k</I></SUB>,
+i.e., &nbsp;something close to its standard deviation.
+<P>
+We now have to compute the variances of the <I>s</I><SUB><I>k</I></SUB>.
+Let us write
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="357" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img98.gif"
+ ALT="\begin{displaymath}
+s_k \eq
+\sum_{t=1}^{n-k}y_k(t)
+\mbox{\hspace{1.0cm}(where $y_k(t) = x_tx_{t+k}$)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(39)</TD></TR>
+</TABLE>
+So: <IMG WIDTH="111" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img99.gif"
+ ALT="$s_k=(n-k){\hat m_{y_k}}$">, where <IMG WIDTH="25" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img100.gif"
+ ALT="${\hat m_{y_k}}$"> is the sample mean
+of <I>y</I><SUB><I>k</I></SUB> with <I>n</I>-<I>k</I> terms. If <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img101.gif"
+ ALT="$k\neq 0$">, <IMG WIDTH="67" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img102.gif"
+ ALT="$\E(y_k)=0$">, and we apply 
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node16.html#eqn:vsm">33</A>) to <IMG WIDTH="25" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img100.gif"
+ ALT="${\hat m_{y_k}}$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="157" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img103.gif"
+ ALT="\begin{displaymath}
+\E ({\hat m_{y_k}}^2) \eq {\sigma^2_{y_k} \over n-k}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(40)</TD></TR>
+</TABLE>
+The computation of <IMG WIDTH="19" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img104.gif"
+ ALT="$\sigma^2_{y_k}$"> is straightforward:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="405" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img105.gif"
+ ALT="\begin{displaymath}
+\sigma^2_{y_k} \eq \E(x^2_tx^2_{t+k}) \eq
+\E(x_t^2)\E(x_{t+k}^2) \eq
+\sigma^4_x \;, \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(41)</TD></TR>
+</TABLE>
+Thus, for the autocorrelation <I>s</I><SUB><I>k</I></SUB>:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="476" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img106.gif"
+ ALT="\begin{displaymath}
+\E(s_k^2) \eq
+(n-k)\sigma^2_{y_k} \eq
+(n-k)\sigma^4_x \eq
+{n-k\over n^2}(\E(s_0))^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(42)</TD></TR>
+</TABLE>
+Finally, as <IMG WIDTH="66" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img97.gif"
+ ALT="$\E(s_k)=0$">, we get
+<A NAME="eqn:vsvcor">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:vsvcor">&#160;</A><IMG WIDTH="307" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img107.gif"
+ ALT="\begin{displaymath}
+\sigma_{s_k} \eq \sqrt{E(s_k^2)} \eq \E(s_0) \ {\sqrt{n-k} \over n}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+This result explains the properties observed in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node18.html#fig:fluct">9</A>.
+As <IMG WIDTH="49" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img92.gif"
+ ALT="$n \rightarrow \infty$">,all the nonzero lags tend to zero compared to the zero lag,
+since <IMG WIDTH="67" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img108.gif"
+ ALT="$\sqrt{n-k}/n$"> tends to zero.
+Then, the first lags 
+(<I>k</I>&lt;&lt;<I>n</I>) yield the ratio
+<IMG WIDTH="38" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img2.gif"
+ ALT="$1/\sqrt{n}$"> between the autocorrelations and the 
+value at lag zero.
+Finally, the autocorrelations do not decrease linearly with <I>k</I>,
+because of <IMG WIDTH="50" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img109.gif"
+ ALT="$\sqrt{n-k}$">.<P><P>
+We can now explain the paradox.
+The energy of the nonzero lags will be
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="532" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img110.gif"
+ ALT="\begin{displaymath}
+{\cal E} \eq
+\sum_{k\neq 0}\E(s_k^2) \eq
+{(\E(s_0))^2\over n^2}\sum_{k=1}^n(n-k) \eq
+(\E(s_0))^2{n(n-1)\over n^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(44)</TD></TR>
+</TABLE>
+Hence there is a conflict between the decrease to
+zero of the autocorrelations
+and the increasing number of nonzero lags,
+which themselves prevent
+the energy from decreasing to zero.
+The autocorrelation does not <EM>globally</EM> tend to an impulse function.
+<P>
+In the frequency domain, the spectrum <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img111.gif"
+ ALT="$S(\omega)$"> is now
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="343" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img112.gif"
+ ALT="\begin{displaymath}
+S(\omega ) \eq {1\over n}(s_0 +s_1 \cos\omega + s_2 \cos 2 \omega + \cdots)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(45)</TD></TR>
+</TABLE>
+So <IMG WIDTH="183" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img113.gif"
+ ALT="$\E[S(\omega)]=(1/n)\E[s_0]=\sigma_x^2$">,and the <EM>average</EM> spectrum is a constant,
+independent of the frequency.
+However, as the <I>s</I><SUB><I>k</I></SUB> fluctuate
+more or less like <IMG WIDTH="65" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img114.gif"
+ ALT="$\E[s_0]/\sqrt{n}$">,and as their count in <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img111.gif"
+ ALT="$S(\omega)$"> 
+is increasing with <I>n</I>,
+we will observe that <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img111.gif"
+ ALT="$S(\omega)$"> will also fluctuate, 
+and indeed,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="335" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img115.gif"
+ ALT="\begin{displaymath}
+S(\omega ) \eq {1\over n}\E[s_0] \pm {1\over n}\E[s_0]
+ \eq \sigma^2_x\pm\sigma^2_x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(46)</TD></TR>
+</TABLE>
+This explains why the spectrum remains fuzzy:
+the fluctuation is independent of the number of samples,
+whereas the autocorrelation seems to tend to an impulse.
+In conclusion,
+the expectation (ensemble average) of the spectrum
+is not properly estimated by letting <IMG WIDTH="49" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img92.gif"
+ ALT="$n \rightarrow \infty$"> in a sample.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node19.html">An example of the</A>
+<B> Up:</B> <A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<B> Previous:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node17.html">SPECTRAL FLUCTUATIONS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

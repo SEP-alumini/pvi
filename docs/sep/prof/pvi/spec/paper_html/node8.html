@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SPECTRAL FACTORIZATION</TITLE>
+<META NAME="description" CONTENT="SPECTRAL FACTORIZATION">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">The exponential of a</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node7.html">Instantaneous frequency</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+SPECTRAL FACTORIZATION</A>
+</H1>
+The ``spectral factorization&quot;
+problem arises in a variety of physical contexts.
+It is this:
+given a spectrum, find a minimum-phase wavelet that has that spectrum.
+We will see how to make this wavelet,
+and we will recognize
+that it is unique.
+(It is unique except for a trivial aspect.
+The negative of any wavelet has the same spectrum as the wavelet,
+and, more generally, any wavelet can be multiplied by any
+complex number of unit magnitude, such as <IMG WIDTH="16" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img46.gif"
+ ALT="$\pm i$">, etc.)
+<P><P>
+First consider the simpler problem in which the wavelet need not be causal.
+We can easily find a symmetric wavelet with any spectrum
+(which by definition is an energy or power).
+We simply take the square root of the spectrum--this is the
+<B>amplitude spectrum</B>.
+We then inverse transform the amplitude spectrum
+to the time domain,
+and we have a symmetric wavelet with the desired spectrum.
+<P><P>
+The <B>prediction-error filter</B> discussed in chapter&nbsp;<A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is theoretically
+obtainable by spectral factorization of an inverse spectrum.
+The <B>Kolmogoroff</B> method of spectral factorization,
+which we will be looking at here,
+is much faster than the time-domain, least-squares methods
+considered in
+chapter&nbsp;<A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> and the least-squares methods given in FGDP.
+Its speed motivates its widespread practical use.<P><CENTER>
+<A NAME="fig:mpsamples">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/mpsamples.gif" width=450 ALT = "mpsamples"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/mpsamples.gif">mpsamples</A>
+<BR>
+Figure 8</STRONG> 
+	Left are given wavelets, and right are minimum-phase equivalents.
+<P>
+<BR>
+ <A HREF="../Gif/mpsamples_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Some simple examples of spectral factorization are given
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html#fig:mpsamples">8</A>.
+For all but the fourth signal,
+the spectrum of the minimum-phase wavelet
+clearly matches that of the input.
+Wavelets are shifted to <I>t</I>=0 and turned backwards.
+In the fourth case, the waveshape changes into a big pulse at zero lag.
+As the <B>Robinson</B> theorem introduced
+on page&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node26.html#_Robinson_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> suggests,
+minimum-phase wavelets tend to decay rapidly after a strong onset.
+I imagined that hand-drawn wavelets with a strong onset
+would rarely turn out to be perfectly minimum-phase,
+but when I tried it, I was surprised
+at how easy it seemed to be to draw a minimum-phase wavelet.
+This is shown on the bottom of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html#fig:mpsamples">8</A>.
+<P><P>
+To begin understanding spectral factorization,
+notice that the polar form of any complex number puts
+the phase into the exponential, i.e.,
+<IMG WIDTH="173" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img47.gif"
+ ALT="$x+iy = \vert r\vert e^{i \phi} = e^{\ln \vert r\vert + i \phi}$">.So we look first into the behavior of exponentials
+and logarithms of Fourier transforms.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html#SECTION00121000000000000000">
+The exponential of a causal is causal.</A>
+<LI><A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#SECTION00122000000000000000">
+Finding a causal wavelet from a prescribed spectrum</A>
+<LI><A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html#SECTION00123000000000000000">
+Why the causal wavelet is minimum-phase</A>
+<LI><A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html#SECTION00124000000000000000">
+Pathological examples</A>
+<LI><A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html#SECTION00125000000000000000">
+Relation of amplitude to phase</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">The exponential of a</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node7.html">Instantaneous frequency</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

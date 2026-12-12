@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>NONSTATIONARITY</TITLE>
+<META NAME="description" CONTENT="NONSTATIONARITY">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html318"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<B> Up:</B> <A NAME="tex2html319"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">Univariate problems</A>
+<B> Previous:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">A self-fulfilling prophecy?</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+NONSTATIONARITY</A>
+</H1>
+<P><P>
+Frequencies decrease with time; velocities increase with depth.
+Reverberation periods change with offset;
+dips change with location.
+Still, we often find it convenient to presume that the 
+relevant statistical aspects of data remain constant
+over a large domain.
+In mathematical statistics this is called a
+``stationarity&quot; assumption.
+To assume stationarity is to enjoy a simplicity in
+analysis that has limited applicability in the real world.
+To avoid seduction by the <B>stationarity</B> assumption
+we will solve here a problem in which stationarity is obviously
+an unacceptable presumption.
+We will gain skill in and feel comfortable with
+the computer techniques of estimation in moving windows.
+The first requirement is to learn reliable ways of limiting
+the potentially destructive effects of the edges of windows.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+The way to cope with spatial (or temporal) variation
+	in unknown parameters is to estimate them in moving windows.
+	Formulating the estimation might require special shrewdness
+	so that window edges do not strongly affect the result.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+To illustrate computation technique in a nonstationary environment,
+I have chosen the problem of <B>dip</B> estimation.
+Before we take up this problem, however,
+we will examine a generic program
+for moving a window around on a wall of data.
+The window-moving operation is so cluttered
+that the first example of it
+simply counts the number of windows that hit each point of the wall.
+Inspecting subroutine <TT>nonstat()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#_prog:nonstat"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+we first notice that the 1-axis is handled identically with the 2-axis.
+(<TT>Ratfor</TT> makes this more obvious than <TT>Fortran</TT> could.)
+Notice the bottom of the loops where variables
+<TT>(e1,e2)</TT>
+which will be the ends of the windows are
+jumped along in steps of <TT>(j1,j2)</TT>.
+Then notice the tops of the loops where processing terminates
+when the ends of the windows pass the ends of the wall.
+Also at the tops of the loops,
+the window count <TT>(k1,k2)</TT> is incremented,
+and the starting points of each window are defined
+as the window ends <TT>(e1,e2)</TT>
+minus their widths <TT>(w1,w2)</TT>.
+<A NAME="_prog:nonstat">&#160;</A> <FONT COLOR="#800080"><PRE>
+# slide a window around on a wall of data.  Count times each data point used.
+#
+subroutine nonstat( n1,n2, w1,w2, j1,j2, count)
+integer n1,n2           # size of data wall
+integer w1,w2           # size of window
+integer j1,j2           # increments for jumping along the wall
+integer s1,s2, e1,e2    # starting and ending points of window on wall
+integer k1,k2           # output math size of array of windows
+integer i1,i2
+real       count( n1,n2)
+call null( count, n1*n2)
+k2=0; e2=w2; while( e2&lt;=n2) {  k2=k2+1; s2=e2-w2+1
+k1=0; e1=w1; while( e1&lt;=n1) {  k1=k1+1; s1=e1-w1+1
+        do i1= s1, e1 {
+        do i2= s2, e2 {
+                count(i1,i2) =  count(i1,i2) + 1.
+                }}
+        e1=e1+j1            }
+        e2=e2+j2            }
+return; end
+</PRE></FONT>
+<P><P>
+A sample result is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#fig:nonstat">7</A>.
+Since window widths do not match window jumps,
+the count is not a constant function of space.
+We see ridges where the rectangles overlapped a little.
+Likewise, since the windows were not fitted to the wall,
+some data values near the end of each axis
+failed to be used in any window.
+<P><CENTER>
+<A NAME="fig:nonstat">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/nonstat.gif">nonstat</A>
+<BR>
+Figure 5</STRONG> 
+	Sample output of <TT>nonstat()</TT> with
+	n1=100, w1=20, j1=15, n2=50, w2=20, j2=8.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/nonstat.gif" width=225 ALT = "nonstat"></TD>
+</TABLE>
+ <A HREF="../Gif/nonstat_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/nonstat_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/nonstat_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/nonstat_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/nonstat_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Next we address the problem of splicing together
+data processing outputs derived in each window.
+This could be done with rectangle weights derived from
+<TT>count</TT> in subroutine <TT>nonstat()</TT>
+but it is not much more difficult to patch together
+triangle weighting functions as shown in subroutine <TT>nonstat2()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#_prog:nonstat2"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<A NAME="_prog:nonstat2">&#160;</A> <FONT COLOR="#800080"><PRE>
+# slide a window around on a wall of data.  Triangle weighting.
+#
+subroutine nonstat2( n1,n2, w1,w2, j1,j2, data, output, weight)
+integer              n1,n2, w1,w2, j1,j2,          s1,s2, e1,e2, k1,k2, i1,i2
+real    data(n1,n2), output(n1,n2), weight(n1,n2),  triangle1, triangle2, shape
+temporary real window(w1,w2), winout(w1,w2)
+call null( weight, n1*n2)
+call null( output, n1*n2)
+k2=0; e2=w2; while( e2&lt;=n2) {  k2=k2+1;  s2=e2-w2+1
+k1=0; e1=w1; while( e1&lt;=n1) {  k1=k1+1;  s1=e1-w1+1
+        do i1= 1, w1 {
+        do i2= 1, w2 {  window(i1,i2) = data(s1+i1-1,s2+i2-1)
+                        }}
+        do i1= 1, w1 {                          # Trivial data processing
+        do i2= 1, w2 {  winout(i1,i2) = window(i1,i2)
+                        }}
+        do i1= s1, e1 { triangle1= amax1(0., 1. - abs(i1-.5*(e1+s1)) / (.5*w1))
+        do i2= s2, e2 { triangle2= amax1(0., 1. - abs(i2-.5*(e2+s2)) / (.5*w2))
+                shape = triangle1 * triangle2
+                output(i1,i2) = output(i1,i2) + shape * winout(i1-s1+1,i2-s2+1)
+                weight(i1,i2) = weight(i1,i2) + shape
+                }}
+        e1=e1+j1            }
+        e2=e2+j2            }
+do i1= 1, n1 {
+do i2= 1, n2 {  if( weight(i1,i2) &gt; 0. )
+                        output(i1,i2) = output(i1,i2) / weight(i1,i2)
+        }}
+return; end
+<P></PRE></FONT>
+<P>
+Triangles allow for a more gradual transition from one window to another.
+In <TT>nonstat2()</TT>, data is first pulled from the wall to the window.
+Next should be the application-specific operation on the data
+that processes the data window into an output window.
+(This output is often a residual image of a least squares procedure).
+To avoid getting into many application-specific details,
+here we simply copy the input data window to the output window.
+Next we devise some triangular weighting functions.
+These are used to weight the output window as it is copied
+onto the wall of accumulating weighted outputs.
+Simultaneously, at each point on the wall,
+the sum of all applied weights is accumulated.
+Finally, the effect of weight shape and window overlap is compensated for
+by dividing the value at each point on the wall of outputs
+by the sum of weights at that point.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#fig:nonstat">7</A> applies <TT>nonstat2()</TT> to constant data.
+As expected, the output is also constant,
+except at edges where it is zero because no windows overlap the input data.
+The flattness of the output means that in practice we may allow
+window overlap greater or less than the triangle half width.
+Notice that five ridges in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#fig:nonstat">7</A>
+correspond to five valleys in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#fig:nstri">8</A>.
+<P><P><CENTER>
+<A NAME="fig:nstri">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/nstri.gif" width=450 height=150 ALT = "nstri"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/Gif/nstri.gif">nstri</A>
+<BR>
+Figure 6</STRONG> 
+	Sample output of <TT>nonstat2()</TT> with
+	same parameters as Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#fig:nonstat">7</A>.
+	Left is <TT>weight(n1,n2)</TT> and right
+	is <TT>output(n1,n2)</TT> for constant data.
+	The flattness of the output means that in practice we may allow
+	window overlap greater or less than the triangle half width.
+<P>
+<BR>
+ <A HREF="../Gif/nstri_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/nstri_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/nstri_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/nstri_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/nstri_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+In a typical application, there is one more complication.
+The filter outputs in each window are shorter than the input data
+because the filters themselves may not run over the edges
+else there would be truncation transients.
+Thus some of the values of the output in
+each window are undefined.
+The application-specific filter program may leave these values
+undefined or it may set them to zero.
+If they come out zeros,
+it is safe to add them in to the wall of outputs,
+but care must be taken that the window weight
+that is normally accumulated on the wall of weights is omitted.
+There is one final complication for those of you who
+plan to be really meticulous.
+The triangles designed in <TT>nonstat2()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html#_prog:nonstat2"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+taper to zero just beyond the ends of the window of <EM>data</EM>.
+They should taper to zero
+just beyond the ends of the window of <EM>outputs</EM>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html318"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html312"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<B> Up:</B> <A NAME="tex2html319"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">Univariate problems</A>
+<B> Previous:</B> <A NAME="tex2html313"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">A self-fulfilling prophecy?</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

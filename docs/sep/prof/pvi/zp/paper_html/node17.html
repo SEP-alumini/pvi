@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Rational filters</TITLE>
+<META NAME="description" CONTENT="Rational filters">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">DAMPED OSCILLATION</A>
+<B> Previous:</B> <A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">Spectrum of a pole</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00144000000000000000">
+Rational filters</A>
+</H2>
+A general model for filtering includes both convolution
+(numerator <I>Z</I>-transforms) and feedback filtering
+(denominator <I>Z</I>-transforms):
+<A NAME="eqn:rat">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:rat">&#160;</A><IMG WIDTH="190" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img109.gif"
+ ALT="\begin{displaymath}
+Y(Z) \eq {B(Z) \over A(Z)} \ X(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(40)</TD></TR>
+</TABLE>
+There are a variety of ways
+to implement equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node17.html#eqn:rat">40</A>) in a computer.
+We could do the polynomial division <I>X</I>(<I>Z</I>)/<I>A</I>(<I>Z</I>) first
+and then multiply (convolve) with <I>B</I>(<I>Z</I>),
+or we could do the multiplication first and the division later.
+Alternately, we could do them simultaneously
+if we identified coefficients of <I>A</I>(<I>Z</I>)<I>Y</I>(<I>Z</I>)=<I>B</I>(<I>Z</I>)<I>X</I>(<I>Z</I>)
+and solved for recursive equations, as we did for (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node15.html#eqn:ykeqsum">34</A>).
+<P><P>
+The <B>rational filter</B> is more powerful than either a purely numerator
+<P>
+filter or a purely denominator filter because,
+like its numerator part, the rational filter
+can easily destroy any frequency totally,
+and, like its denominator part,
+it can easily enhance any frequency without limit.
+Finite-difference solutions of differential equations
+often appear as rational filters.
+<H2 align=left>EXERCISES:</H2>
+<OL>
+<LI> Consider equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node17.html#eqn:rat">40</A>).
+What time-domain recurrence (analogous to equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node15.html#eqn:ykeqsum">34</A>)) is implied?
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">DAMPED OSCILLATION</A>
+<B> Previous:</B> <A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node16.html">Spectrum of a pole</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

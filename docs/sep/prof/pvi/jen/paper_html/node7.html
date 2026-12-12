@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Additivity of envelope entropy to spectral entropy</TITLE>
+<META NAME="description" CONTENT="Additivity of envelope entropy to spectral entropy">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node8.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Previous:</B> <A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html">Jensen average</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00123000000000000000">
+Additivity of envelope entropy to spectral entropy</A>
+</H2>
+<P>
+In some of my efforts to fill in missing data with <B>entropy</B> criteria,
+I have often based the entropy on the <B>spectrum</B>
+and then found that the <B>envelope</B> would misbehave.
+I have come to believe that the definition of entropy
+should involve both the spectrum and the envelope.
+To get started,
+let us assume that the power of a seismic signal is the product
+of an envelope function times a spectral function,
+say
+<A NAME="eqn:jensenprod">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensenprod">&#160;</A><IMG WIDTH="168" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img32.gif"
+ ALT="\begin{displaymath}
+u(\omega, t) \eq p(\omega) e(t)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Notice that this separability assumption resembles the
+<B>stationarity</B> concept.
+I am not defending the assumption (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html#eqn:jensenprod">20</A>),
+only suggesting that it is an improvement over
+each term separately.
+Let us examine some of the algebraic consequences.
+First evaluate the intensive entropy:
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=5 ALIGN="CENTER" NOWRAP><IMG WIDTH="548" HEIGHT="218" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img33.gif"
+ ALT="\begin{eqnarray}
+S'_{\rm intensive}\ 
+&=&\ {\sum_t \sum_\omega u \ln u
+ \over \s...
+ ...\ -\ \ln {1\over N} \sum e \right) 
+ \ &=&\ S(p)\ +\ S(e) \geq\ 0\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(22)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(23)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(24)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+<P>
+It is remarkable that all the cross terms have disappeared
+and that the resulting entropy is the sum of the two parts.
+<P>
+Now we will tackle the same calculation with the geometric inequality:
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=5 ALIGN="CENTER" NOWRAP><IMG WIDTH="492" HEIGHT="217" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img34.gif"
+ ALT="\begin{eqnarray}
+G 
+&=&\ \ln {1\over N^2}\sum\sum u\ -\ 
+ {1\over N^2}\sum\sum \...
+ ...omega \ln p\ -\ {1\over N} \sum_t \ln e \ &=&\ G(t)\ +\ G(\omega)\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(27)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(28)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(29)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+<P>
+Again all the cross terms disappear,
+and the resulting entropy is the sum of the two parts.
+I wonder if this result applies for the other Jensen inequalities.
+<P><P>
+In conclusion,
+although this book is dominated by model building using
+the method of least squares,
+Jensen inequalities suggest many interesting alternatives.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node8.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Previous:</B> <A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html">Jensen average</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

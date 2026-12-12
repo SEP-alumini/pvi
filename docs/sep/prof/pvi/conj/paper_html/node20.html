@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Null space and inconsistency</TITLE>
+<META NAME="description" CONTENT="Null space and inconsistency">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">NMO with linear interpolation</A>
+<B> Up:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">Pseudoinverse to nearest-neighbor NMO</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00137000000000000000">
+Null space and inconsistency</A>
+</H2>
+The normal-moveout transformation is a textbook example
+of some of the pathologies of simultaneous equation solving.
+Reexamine equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html#eqn:NMOarray">17</A>), thinking of it
+as a set of simultaneous equations for <I>x</I><SUB><I>i</I></SUB> given <I>y</I><SUB><I>i</I></SUB>.
+First,
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html#eqn:NMOarray">17</A>)
+shows that there may exist a set of <I>y</I><SUB><I>i</I></SUB> for which
+no solution <I>x</I><SUB><I>i</I></SUB> is possible--any
+set containing <IMG WIDTH="49" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img79.gif"
+ ALT="$y_{10} \neq 0$">, for example.
+This is an example of <B>inconsistency</B> in simultaneous equations.
+Second, there are <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> vectors
+that satisfy <IMG WIDTH="53" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img80.gif"
+ ALT="$\bold N \bold x = \bold 0$">,so any number of such vectors
+can be added into any solution and it remains a solution.
+These solutions are called the ``<B>null space</B>.&quot;
+Here these solutions are the arbitrary values of
+<I>x<SUB>1</SUB></I>, <I>x<SUB>2</SUB></I>, <I>x<SUB>3</SUB></I>, <I>x<SUB>4</SUB></I>, and <I>x<SUB>5</SUB></I>
+that obviously leave <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$"> unaffected.
+Typical matrices disguise their inconsistencies
+and null spaces better than does the NMO transformation.
+To make such a transformation, we could
+start from the NMO transformation and
+apply any coordinate transformation to the vectors <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> and <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$">.<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+A succession of normal-moveout operators is called ``<B>cascaded NMO</B>.''
+<P>
+Consider NMO from time <I>t</I>'' to traveltime depth <I>t</I>' by
+<I>t</I>''<SUP>2</SUP>= <I>t</I>'<SUP>2</SUP> + <I>x<SUP>2</SUP></I>/<I>v<SUB>2</SUB></I><SUP>2</SUP>, followed by another NMO transform
+which uses the transformation equation
+<I>t</I>'<SUP>2</SUP>= <I>t<SUP>2</SUP></I> + <I>x<SUP>2</SUP></I>/<I>v<SUB>1</SUB></I><SUP>2</SUP>.
+Show that the overall transformation is another NMO transformation.
+What is its velocity?
+Notice that cascaded NMO can be used to correct an NMO velocity.
+Thus it can be called residual velocity analysis
+or residual normal moveout.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html">NMO with linear interpolation</A>
+<B> Up:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html">Pseudoinverse to nearest-neighbor NMO</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

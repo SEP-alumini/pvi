@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Proof that PE filter output is white</TITLE>
+<META NAME="description" CONTENT="Proof that PE filter output is white">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">Nonwhiteness of gapped PE-filter</A>
+<B> Up:</B> <A NAME="tex2html186"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html">Prediction-error filter output is</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Proof that PE filter output is white</A>
+</H2>
+<A NAME="_white_proof_">&#160;</A>
+<P>
+<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/footnode.html#522"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+The basic idea of least-squares fitting
+is that the residual is orthogonal to the fitting functions.
+Applied to the PE filter, this idea means
+that the output of a PE filter is orthogonal to lagged inputs.
+The orthogonality applies only for lags in the past because
+prediction knows only the past while it aims to the future.
+What we want to show is different,
+namely, that the output is uncorrelated with <EM>itself</EM>
+(as opposed to the input) for lags in <EM>both</EM> directions;
+hence the output spectrum is <B>white</B>.
+<P><P>
+We are given a signal <I>y</I><SUB><I>t</I></SUB> and
+filter it by
+<A NAME="eqn:pefdef">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:pefdef">&#160;</A><IMG WIDTH="185" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img26.gif"
+ ALT="\begin{displaymath}
+x_t \eq y_t - \sum_{\tau\gt} a_\tau y_{t-\tau}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+We found <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img27.gif"
+ ALT="$a_\tau$"> by setting to zero
+<IMG WIDTH="84" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img28.gif"
+ ALT="$d (\sum x_t^2)/da_\tau$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="261" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+\sum_t x_t y_{t-\tau} \eq 0 \quad\quad\quad {\rm for~} \tau \gt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+We interpret this to mean that the residual is orthogonal
+to the fitting function,
+or the present PE filter output is orthogonal to its past inputs,
+or one side of the crosscorrelation vanishes.
+Taking an unlimited number of time lags and filter coefficients,
+the crosscorrelation vanishes not only for <IMG WIDTH="37" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img30.gif"
+ ALT="$\tau\gt$">but for larger values, say <IMG WIDTH="35" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img31.gif"
+ ALT="$\tau+s$"> where <IMG WIDTH="37" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img32.gif"
+ ALT="$\tau\ge 0$"> and <I>s</I>&gt;0.
+In other words,
+the future PE filter outputs are orthogonal to present and past inputs:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="358" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img33.gif"
+ ALT="\begin{displaymath}
+\sum_t x_{t+s} y_{t-\tau} \eq 0
+\quad\quad\quad {\rm for~} \tau \ge 0 {\rm ~and~} s\gt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Recall that if
+<IMG WIDTH="57" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img34.gif"
+ ALT="$\bold r \cdot \bold u = 0$"> and
+<IMG WIDTH="57" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img35.gif"
+ ALT="$\bold r \cdot \bold v = 0$">, then
+<IMG WIDTH="130" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img36.gif"
+ ALT="$\bold r \cdot ( a_1 \bold u \pm a_2 \bold v) = 0$">for any <I>a<SUB>1</SUB></I> and <I>a<SUB>2</SUB></I>.
+So for any <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img27.gif"
+ ALT="$a_\tau$"> we have
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="424" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+\sum_t x_{t+s} (y_t \pm a_\tau y_{t-\tau}) \eq 0
+\quad\quad\quad {\rm for~} \tau \ge 0 {\rm ~and~} s\gt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+and for any linear combination we have
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="452" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+\sum_t x_{t+s} (y_t - \sum_{\tau\gt} a_\tau y_{t-\tau}) \eq 0
+\quad\quad\quad {\rm for~} \tau \ge 0 {\rm ~and~} s\gt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Therefore, substituting from&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html#eqn:pefdef">11</A>), we get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="259" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+\sum_t x_{t+s} x_t
+\eq 0 \quad\quad\quad {\rm for~} s\gt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+which is an <B>autocorrelation</B> function
+and must be symmetric.  Thus,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="259" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img40.gif"
+ ALT="\begin{displaymath}
+\sum_t x_{t+s} x_t
+\eq 0 \quad\quad\quad {\rm for~} s \ne 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Since the autocorrelation of the prediction-error output
+is an impulse, its spectrum is <B>white</B>.
+This has many interesting philosophical implications,
+as we will see next.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">Nonwhiteness of gapped PE-filter</A>
+<B> Up:</B> <A NAME="tex2html186"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html">Prediction-error filter output is</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

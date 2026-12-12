@@ -1,0 +1,247 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MARINE DEGHOSTING</TITLE>
+<META NAME="description" CONTENT="MARINE DEGHOSTING">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">Synthetics</A>
+<B> Up:</B> <A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">INVERSE NMO STACK</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+MARINE DEGHOSTING</A>
+</H1>
+The marine <B>ghost</B> presents a problem that is essentially insoluble;
+but because it is always with us,
+we need to understand how to do the best we can with it.
+Even if an <B>airgun</B> could emit a perfect impulse,
+the impulse would reflect from the nearby water surface,
+thereby giving a second pulse of opposite <B>polarity</B>.
+The energy going down into the earth is therefore
+a doublet when we would prefer a single pulse.
+Likewise, <B>hydrophone</B>s see
+the upcoming wave once coming up,
+and an instant later they see the wave
+with opposite polarity reflecting from the water surface.
+Thus the combined system is effectively a second derivative
+wavelet (1,-2,1) that is convolved with signals of interest.
+Our problem is to remove this wavelet by <B>deconvolution</B>.
+It is an omnipresent problem
+and is cleanly exposed on marine data
+where the water bottom is hard and deep.
+<P><P>
+Theoretically, a double integration of the second derivative
+gives the desired pulse.
+A representation in the discrete time domain is
+the product of (1-<I>Z</I>)<SUP>2</SUP> with
+<IMG WIDTH="222" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img138.gif"
+ ALT="$1+2Z+ 3Z^2+ 4Z^3+ 5Z^4+ \cdots $">, which is 1.
+Double integration
+amounts to spectral division
+by <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img139.gif"
+ ALT="$-\omega^2$">.Mathematically the problem is that <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img139.gif"
+ ALT="$-\omega^2$"> vanishes at <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img140.gif"
+ ALT="$\omega=0$">.In practice the problem is that dividing by <IMG WIDTH="17" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img141.gif"
+ ALT="$\omega^2$"> where it is small
+amplifies noises at those low frequencies.
+(Inversion theorists are even more frustrated
+because they are trying to create something like
+a velocity profile, roughly a step function,
+and they need to do something like a third integration.)
+Old nuts like this illustrate
+the dichotomy between theory and practice.
+<P><P>
+Chapter <A HREF="#uni_paper:uni"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> provides a theoretical solution to this problem
+in the Fourier domain.
+Here we will express the same concepts in the time domain.
+Define as follows:
+<PRE><TT>
+		<I>y</I><SUB><I>t</I></SUB> 		 Given data.
+		<I>b</I><SUB><I>t</I></SUB> 		 Known filter.
+		<I>x</I><SUB><I>t</I></SUB> 		 Excitation (to be found).
+		<IMG WIDTH="112" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img142.gif"
+ ALT="$n_t = y_t \ -\ x_t {\rm *} b_t$"> Noise: data minus filtered excitation.
+</TT></PRE>
+With <I>Z</I>-transforms the problem is given by <I>Y</I>(<I>Z</I>)=<I>B</I>(<I>Z</I>)<I>X</I>(<I>Z</I>)+<I>N</I>(<I>Z</I>).
+Our primary wish is <IMG WIDTH="43" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img143.gif"
+ ALT="$N\approx 0$">.Our secondary wish is that <I>X</I> not be infinity as <I>X</I>=<I>Y</I>/<I>B</I> threatens.
+This second wish is expressed as <IMG WIDTH="48" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img144.gif"
+ ALT="$\epsilon X \approx 0$">and is called ``stabilizing&quot; or ``<B>damping</B>.&quot;
+In the Fourier domain the wishes are
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="89" HEIGHT="39" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img145.gif"
+ ALT="\begin{eqnarray}
+Y & \approx & B X \ 0 & \approx & \epsilon X\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(50)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+The formal expression of the <B>regression</B> is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><IMG WIDTH="232" HEIGHT="27" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img146.gif"
+ ALT="\begin{eqnarray}
+\min_X \ \ ( \ \vert\vert Y-BX \vert\vert \ +\ \epsilon^2 \vert\vert X \vert\vert \ )\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+In the time domain the regression is much more explicit:
+<P><A NAME="eqn:deghost">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:deghost">&#160;</A><IMG WIDTH="433" HEIGHT="297"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img147.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ y_0 \  
+ y_1 \  
+ y_2 \  
+ y_3...
+ ...x_2 \  
+ x_3 \  
+ x_4 \  
+ x_5 \  
+ x_6 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+</TABLE>
+where ``<IMG WIDTH="2" HEIGHT="2" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img148.gif"
+ ALT="$\cdot$">'' denotes a zero.
+Since it is common to add <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img149.gif"
+ ALT="$\epsilon \bold I$"> to an operator
+to stabilize it,
+I prepared subroutine <TT>ident()</TT> for this purpose.
+It is used so frequently that I coded it in a special way
+to allow the input and output to overlie one another.
+<A NAME="_prog:ident">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine ident( adj, add, epsilon, n, pp,    qq   )
+integer i,        adj, add,          n
+real                        epsilon,    pp(n), qq(n)  # equivalence (pp,qq) OK
+if( adj == 0 ) {
+        if( add == 0 ) { do i=1,n {  qq(i) =         epsilon * pp(i) } }
+        else           { do i=1,n {  qq(i) = qq(i) + epsilon * pp(i) } }
+        }
+else {  if( add == 0 ) { do i=1,n {  pp(i) =         epsilon * qq(i) } }
+        else           { do i=1,n {  pp(i) = pp(i) + epsilon * qq(i) } }
+        }
+return; end
+</PRE></FONT>
+<P><P>
+We can use any convolution routine we like,
+but for simplicity, I selected <TT>contrunc()</TT> so the output
+would be the same length as the input.
+The two operators <TT>ident()</TT> and <TT>contrunc()</TT>
+could be built into a new operator.
+I found it easier to simply cascade them
+in the deghosting subroutine <TT>deghost()</TT> below.<A NAME="_prog:deghost">&#160;</A> <FONT COLOR="#800080"><PRE>
+# deghost:                   min       |rrtop|  =  | y - bb (contrunc) xx |
+#                             x        |rrbot|     | 0 - epsilon  I    xx |
+subroutine deghost( eps, nb,bb, n, yy, xx, rr, niter)
+integer iter,            nb,    n,             niter
+real    bb(nb), yy(n), eps              # inputs.  typically bb=(1,-2,1)
+real    xx(n), rr(n+n)                  # outputs.
+temporary real dx(n), sx(n), dr(n+n), sr(n+n)
+call zero( n, xx)
+call copy( n, yy, rr(1  ))        # top half of residual
+call zero( n    , rr(1+n))        # bottom   of residual
+do iter= 0, niter {
+        call contrunc(1,0,1,nb,bb, n,dx,n,rr); call ident(1,1,eps, n,dx,rr(1+n))
+        call contrunc(0,0,1,nb,bb, n,dx,n,dr); call ident(0,0,eps, n,dx,dr(1+n))
+        call cgstep( iter,  n,xx,dx,sx, _
+                          n+n,rr,dr,sr)
+        }
+return; end
+</PRE></FONT>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html#SECTION00141000000000000000">
+Synthetics</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">Synthetics</A>
+<B> Up:</B> <A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">INVERSE NMO STACK</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

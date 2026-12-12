@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>A BUTTERWORTH-FILTER COOKBOOK</TITLE>
+<META NAME="description" CONTENT="A BUTTERWORTH-FILTER COOKBOOK">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html">Butterworth-filter finding program</A>
+<B> Up:</B> <A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">Relation of amplitude to</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+A BUTTERWORTH-FILTER COOKBOOK</A>
+</H1>
+<P>
+An ideal bandpass filter passes some range of frequencies without distortion
+and suppresses all other frequencies.
+Further thought shows that what we think of as
+the ideal bandpass filter,
+a rectangle function of frequency,
+is instead far from ideal, because its time-domain representation
+<IMG WIDTH="100" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img76.gif"
+ ALT="$(\sin\,\omega_0 t)/(\omega_0 t)$">is noncausal and decays much too slowly with time for many practical uses.
+The appropriate bandpass filter is one
+whose time decay can be chosen to be reasonable
+(in combination with a reasonable
+necessary compromise on the shape of the rectangle).
+<B>Butterworth filter</B>s fulfill these needs.
+<P>
+They are causal and of various orders,
+the lowest order being best (shortest) in the time domain,
+and the higher orders being better in the frequency domain.
+Well-engineered projects often include Butterworth filters.
+Unfortunately they are less often used in experimental work
+because of a complicated setting-up issue
+that I am going to solve for you here.
+I will give some examples and discuss
+<B>pitfall</B>s
+as well.
+<P><P>
+The main problem is that there is no simple mathematical expression
+for the filter coefficients as a function of order and cutoff frequency.
+<P><P>
+Analysis starts from an equation
+that for large-order <I>n</I> is the equation of a box:
+<A NAME="eqn:butw">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:butw">&#160;</A><IMG WIDTH="223" HEIGHT="56"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img77.gif"
+ ALT="\begin{displaymath}
+\overline{B(\omega)} B(\omega) \eq
+{1 \over 1 + \left( {\omega\, \over \omega_0} \right)^{2n}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+When <IMG WIDTH="55" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img78.gif"
+ ALT="$\vert\omega\vert<\omega_0$">, this Butterworth low-pass spectrum
+is about unity.
+When <IMG WIDTH="63" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img79.gif"
+ ALT="$\vert\omega\vert\gt\vert\omega_0\vert$">, the spectrum drops rapidly to zero.
+The magnitude <IMG WIDTH="41" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img80.gif"
+ ALT="$\vert B(\omega)\vert$">(with some truncation effects to be described later)
+is plotted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#fig:butf">14</A>
+for various values of <I>n</I>.<P><CENTER>
+<A NAME="fig:butf">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/butf.gif" width=450 ALT = "butf"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/butf.gif">butf</A>
+<BR>
+Figure 14</STRONG> 
+	Spectra of Butterworth filters of various-order <I>n</I>.
+<P>
+<BR>
+ <A HREF="../Gif/butf_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Conceptually, the easiest form of Butterworth filtering
+is to take data to the frequency domain and multiply by equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butw">21</A>),
+where you have selected some value of <I>n</I> to compromise between
+the demands of the frequency domain (sharp cutoff) and the time domain
+(rapid decay).
+Of course, the time-domain representation of equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butw">21</A>)
+is noncausal.
+If you prefer a causal filter, you could take the Butterworth spectrum
+into a spectral-factorization program such as <TT>kolmogoroff()</TT>.
+<P><P>
+The time-domain response of the Butterworth filter is infinitely long,
+although a Butterworth filter of degree <I>n</I>
+can be well approximated by a ratio of <IMG WIDTH="22" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img81.gif"
+ ALT="$n^{\rm th}$">-order polynomials.
+Since, as we will see,
+<I>n</I> is typically in the range 2-5,
+time-domain filtering is quicker than FT.
+To proceed, we need to express <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$"> in terms of <I>Z</I>,
+where <IMG WIDTH="65" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img82.gif"
+ ALT="$Z=e^{i\omega \Delta t}$">.This is done in an approximate way that is valid for frequencies
+far from the Nyquist frequency.
+Intuitively we know that time differentiation is implied by <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img12.gif"
+ ALT="$-i\omega$">.We saw that in sampled time,
+differentiation is generally represented by the bilinear transform,
+equation&nbsp;(<A HREF="#zp.bilin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>):
+<IMG WIDTH="186" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img83.gif"
+ ALT="$-i\hat\omega\Delta t = 2(1-Z)/(1+Z)$">.Thus a sampled-time representation
+of <IMG WIDTH="106" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img84.gif"
+ ALT="$\omega^2= (i\omega) (-i\omega) $"> is
+<A NAME="eqn:butw2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:butw2">&#160;</A><IMG WIDTH="208" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img85.gif"
+ ALT="\begin{displaymath}
+\omega^2 \eq 4 \ 
+{{1-Z^{-1}} \over {1+Z^{-1}}} \ 
+{{1-Z} \over {1+Z}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Substituting equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butw2">22</A>) into
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butw">21</A>) we find
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:butz">&#160;</A><A NAME="eqn:butz2">&#160;</A><A NAME="eqn:butz">&#160;</A><A NAME="eqn:butz2">&#160;</A><A NAME="eqn:butz2">&#160;</A><A NAME="eqn:butz">&#160;</A><IMG WIDTH="506" HEIGHT="102" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img86.gif"
+ ALT="\begin{eqnarray}
+B \left( {1 \over Z} \right) B(Z)
+&=&
+{[ (1+Z^{-1})(1+Z)]^n \ov...
+ ... {1 \over Z} \right) B(Z)
+&=&
+{N(Z^{-1})N(Z) \over D(Z^{-1}) D(Z)}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+where the desired, causal, Butterworth, discrete-domain filter
+is <I>B</I>(<I>Z</I>)=<I>N</I>(<I>Z</I>)/<I>D</I>(<I>Z</I>).
+You will be able to appreciate the enormity of the task
+represented by these equations
+when you realize that the denominator in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butz">23</A>)
+must be factored into the product
+of a function of <I>Z</I> times the same function of <I>Z<SUP>-1</SUP></I>
+to get equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html#eqn:butz2">24</A>).
+Since the function is positive,
+it can be considered to be a spectrum,
+and factorization must be possible.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html#SECTION00131000000000000000">
+Butterworth-filter finding program</A>
+<LI><A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node16.html#SECTION00132000000000000000">
+Examples of Butterworth filters</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node15.html">Butterworth-filter finding program</A>
+<B> Up:</B> <A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node1.html">Spectrum and phase</A>
+<B> Previous:</B> <A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">Relation of amplitude to</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

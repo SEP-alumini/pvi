@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The hope method</TITLE>
+<META NAME="description" CONTENT="The hope method">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">An alternative principle for</A>
+<B> Up:</B> <A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<B> Previous:</B> <A NAME="tex2html263"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+The hope method</A>
+</H2>
+<P><P>
+We have examined the two-stage linear method of
+missing-data restoration, which calls for
+solving for a filter, interlacing it, and then solving for
+the missing data.
+I believe that method, with its interlacing, is unsuitable
+for data with a narrow spectral signal-to-noise ratio,
+such as we often encounter in practice.
+It would indeed be nice to be able to work with such data.
+<P><P>
+Recall equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html#eqn:prior">4</A>):
+
+<P ALIGN="CENTER"><IMG WIDTH="318" HEIGHT="27"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+\min_{P,A} \ \ (\vert\vert P A \vert\vert 
+\ +\ \lambda_9 \v...
+ ... A \vert\vert
+\ +\ \lambda_{10} \vert\vert P A_0 \vert\vert \ )\end{displaymath}"></P>
+Now we hope to solve the trace-interlace problem directly from
+this optimization.
+Without the training data <I>P<SUB>0</SUB></I> and the high-pass filter <I>A<SUB>0</SUB></I>,
+however,
+the trace-interlace problem is highly <B>nonlinear</B>,
+and, as in the case of the one-dimensional problem,
+I found I was unable to descend to a satisfactory solution.
+Therefore, we must think about what the training data
+and prior filter might be.
+Our first guess might be that <I>P<SUB>0</SUB></I> is a low-pass dip filter
+and <I>A<SUB>0</SUB></I> is a high-pass dip filter.
+Several representations for low- and high-pass dip filters
+are described in IEI.
+I performed a few tests with them but was not satisfied
+with the results.
+<P><P>
+Another possibility is that <I>P<SUB>0</SUB></I> should be the solution
+as found by the interlacing method.
+Time did not allow me to investigate this promising idea.
+<P><P>
+Still another possibility is that these problems are so easy to solve
+(requiring workstation compute times of a few seconds only)
+that we should
+abandon traditional optimization methods and use
+<B>simulated annealing</B> (<B>Rothman</B>, 1985).
+<P><P>
+All the above ideas are hopeful.
+A goal of this study is to define and characterize
+the kinds of problems that we think should be solvable.
+A simple example of a dataset
+that I believe should be amenable to interpolation,
+even with substantial noise, is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html#fig:alias">22</A>.
+I have not worked with this case yet.<P><CENTER>
+<A NAME="fig:alias">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/alias.gif">alias</A>
+<BR>
+Figure 22</STRONG> 
+	Narrow-banded data that
+	skilled humans
+	can readily interpolate.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/alias.gif" width=165 ALT = "alias"></TD>
+</TABLE>
+ <A HREF="../Gif/alias_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/alias_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/alias_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/alias_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/alias_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+To prepare the way,
+and to perform my preliminary (but unsatisfactory) tests,
+I prepared subroutine <TT>hope()</TT>,
+the two-dimensional counterpart to
+<TT>missif()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node9.html#_prog:missif"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> and
+<TT>misfip()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html#_prog:misfip"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.<A NAME="_prog:hope">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine hope( gap, h1,h2,hh, t1,t2,tt, a1,a2,aa, p1,p2,pp, known, niter)
+integer         h1,h2,h12,  t1,t2,t12,  a1,a2,a12,  p1,p2,p12
+integer         i, gap, iter, niter, midpt, nx,nr, px,ax,  qr,tr,hr
+real            hh(h1,h2), tt(t1,t2), aa(a1,a2), pp(p1*p2), known(p1*p2), dot
+temporary real  x( p1*p2 +a1*a2),  rr( p1*p2 +p1*p2 +t1*t2)
+temporary real  g( p1*p2 +a1*a2),  gg( p1*p2 +p1*p2 +t1*t2)
+temporary real  s( p1*p2 +a1*a2),  ss( p1*p2 +p1*p2 +t1*t2)
+p12 = p1*p2;    a12 = a1*a2;    t12 = t1*t2;    h12= h1*h2;
+nx  = p12 + a12;          px= 1;        ax= 1+p12
+nr  = p12 + p12 + t12;    qr= 1;        hr= 1+p12;      tr= 1+p12+p12
+call zero( a12, aa);    midpt= a1/2;    aa( midpt, 1 ) = sqrt( dot( p12,pp,pp))
+call zero( nx, x);      call zero( nr, rr);     call copy( p12, pp, x(px))
+call zero( nx, g);      call zero( nr, gg);     call copy( a12, aa, x(ax))
+do iter= 0, niter {
+        call cinloi( 0, 0, midpt,1, a1,a2,aa, p1,p2,pp,    rr(qr))
+        call cinloi( 0, 0, midpt,1, h1,h2,hh, p1,p2,pp,    rr(hr))
+        call cinloi( 0, 0, midpt,1, a1,a2,aa, t1,t2,tt,    rr(tr))
+        call scaleit (                     -1., nr,          rr    )
+        call cinloi( 1, 0, midpt,1, a1,a2,aa, p1,p2,g(px), rr(qr))
+        call cinlof( 1, 0, midpt,1, p1,p2,pp, a1,a2,g(ax), rr(qr))
+        call cinloi( 1, 1, midpt,1, h1,h2,hh, p1,p2,g(px), rr(hr))
+        call cinlof( 1, 1, midpt,1, t1,t2,tt, a1,a2,g(ax), rr(tr))
+        do i= 1, p12       { if( known(i) != 0.)    g( i + (px-1)) = 0.}
+        do i= 1, midpt+gap {                        g( i + (ax-1)) = 0.}
+        call cinloi( 0, 0, midpt,1, a1,a2,aa, p1,p2,g(px), gg(qr))
+        call cinlof( 0, 1, midpt,1, p1,p2,pp, a1,a2,g(ax), gg(qr))
+        call cinloi( 0, 0, midpt,1, h1,h2,hh, p1,p2,g(px), gg(hr))
+        call cinlof( 0, 0, midpt,1, t1,t2,tt, a1,a2,g(ax), gg(tr))
+        call cgstep( iter, nx,  x, g, s, _
+                           nr, rr,gg,ss )
+        call copy( p12, x(px), pp)
+        call copy( a12, x(ax), aa)
+        }
+return; end
+</PRE></FONT>
+<P>
+I found the jump-and-interlace 2-D convolution <TT>cinjof()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#_prog:cinjof"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+unsuitable here because it does not align its output consistently
+with the aligning convolution <TT>cinloi()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#_prog:cinloi"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+So I wrote an aligning convolution identical with
+<TT>cinloi()</TT> except that the <EM>filter</EM> is the adjoint.
+It is called <TT>cinlof()</TT>.<A NAME="_prog:cinlof">&#160;</A> <FONT COLOR="#800080"><PRE>
+# CINLOF -- Convolution INternal with Lags.  Output is adjoint to FILTER.
+#
+subroutine cinlof( adj, add, lag1,lag2,  n1,n2,xx,  nb1,nb2,bb,  yy)
+integer            adj, add, lag1,lag2,  n1,n2,     nb1,nb2
+real                                      xx(n1,n2), bb(nb1,nb2), yy(n1,n2)
+integer y1,y2, x1,x2, b1, b2
+call adjnull(      adj, add,                         bb,nb1*nb2,  yy,n1*n2)
+if( adj == 0 )
+        do b2=1,nb2 { do y2= 1+nb2-lag2, n2-lag2+1 {  x2= y2 - b2 + lag2
+        do b1=1,nb1 { do y1= 1+nb1-lag1, n1-lag1+1 {  x1= y1 - b1 + lag1
+                                yy(y1,y2) = yy(y1,y2) + bb(b1,b2) * xx(x1,x2)
+                                }} }}
+else
+        do b2=1,nb2 { do y2= 1+nb2-lag2, n2-lag2+1 {  x2= y2 - b2 + lag2
+        do b1=1,nb1 { do y1= 1+nb1-lag1, n1-lag1+1 {  x1= y1 - b1 + lag1
+                                bb(b1,b2) = bb(b1,b2) + yy(y1,y2) * xx(x1,x2)
+                                }} }}
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html">An alternative principle for</A>
+<B> Up:</B> <A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<B> Previous:</B> <A NAME="tex2html263"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

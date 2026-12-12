@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>PRECISION EXHAUSTION</TITLE>
+<META NAME="description" CONTENT="PRECISION EXHAUSTION">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html383"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html381"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html375"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">MY FAVORITE WAVELET</A>
+<B> Up:</B> <A NAME="tex2html382"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html376"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html">Notch filter</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00180000000000000000">
+PRECISION EXHAUSTION</A>
+</H1>
+As we reach the end of this chapter on poles and feedback filtering,
+we might be inclined to conclude that
+all is well if poles are outside the unit circle
+and that they may even come close to the circle.
+Further, if we accept anticausal filtering,
+poles can be inside the unit circle as well.
+<P><P>
+Reality is more difficult.
+Big trouble can arise from just a modest clustering of poles
+at a moderate distance from the unit circle.
+This is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html#fig:path">16</A>,
+where the result is completely wrong.<P><CENTER>
+<A NAME="fig:path">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/path.gif" width=450 ALT = "path"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/path.gif">path</A>
+<BR>
+Figure 16</STRONG> 
+	A pathological failure when poles cluster too much.
+	This situation requires more than single-word precision.
+<P>
+<BR>
+ <A HREF="../Gif/path_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+The spectrum should look like the spectrum in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node14.html#fig:dsinus">8</A>
+multiplied by itself about six or seven times,
+once for each pole.
+The effect of such repetitive multiplication
+is to make the small spectral values become very small.
+When I added the last pole to
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html#fig:path">16</A>, however,
+the spectrum suddenly became rough.
+The time response now looks almost divergent.
+Moving poles slightly creates very different plots.
+I once had a computer that crashed whenever I included
+one too many poles.
+<P><P>
+To understand this, 
+notice that the peak spectral values in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html#fig:path">16</A>
+come from the
+<EM>minimum</EM>
+values of the denominator.
+The denominator will not go to a properly small value
+if the <B>precision</B> of its terms is not adequate
+to allow them to extinguish one another.
+Repetitive multiplication has caused
+the dynamic range
+(the range between the largest and smallest amplitudes
+as a function of frequency)
+of single-precision arithmetic,
+about 10<SUP>6</SUP>.
+<P><P>
+When single-word precision becomes a noticeable problem,
+the obvious path is to choose double precision.
+But considering that most geophysical data has a precision of
+less than one part in a hundred, and only rarely do we
+see precision of one part in a thousand, we can conclude that
+the failure of single-word precision arithmetic,
+about one part in 10<SUP>-6</SUP>,
+is more a sign of conceptual failure
+than of numerical precision inadequacy.
+<P><P>
+If an application arises for which you really need an operator that
+raises a polynomial to a high degree,
+you may be able to accomplish your goal by applying
+the operator in stages.
+Say, for example, you need the all-pass filter
+(.2-<I>Z</I>)<SUP>100</SUP>/(1-.2<I>Z</I>)<SUP>100</SUP>.
+You should be able to apply this filter in a hundred stages of
+(.2-<I>Z</I>)/(1-.2<I>Z</I>),
+or maybe in ten stages of (.2-<I>Z</I>)<SUP>10</SUP>/(1-.2<I>Z</I>)<SUP>10</SUP>.
+<P><P>
+Other ways around this precision problem
+are suggested by reflection-coefficient modeling in a layered earth,
+described in FGDP.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html383"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html381"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html375"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html">MY FAVORITE WAVELET</A>
+<B> Up:</B> <A NAME="tex2html382"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html376"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html">Notch filter</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

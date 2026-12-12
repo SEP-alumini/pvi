@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Programming languages and this book</TITLE>
+<META NAME="description" CONTENT="Programming languages and this book">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">References</A>
+<B> Up:</B> <A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">CG METHODOLOGY</A>
+<B> Previous:</B> <A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">CG METHODOLOGY</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+Programming languages and this book</A>
+</H2>
+<P><P>
+A valuable goal is to isolate the CG solving program from
+all physical aspects of the linear operator.
+We wish to abstract the CG solver,
+to put it in a compiled subroutine library
+where we can feed it inputs and get back the outputs,
+and never again to see the internals of how it works
+(like the fast Fourier transform).
+Unfortunately, the primitive nature of the <B>Fortran</B>-<B>Ratfor</B> language
+does not appear to allow this abstraction.
+The reason is that the CG program needs to call
+your linear operator routine and,
+to do this, it needs to know not only the name of your routine but
+how to supply its arguments.
+(I recall from years ago a <B>Fortran</B> where subroutines could have several
+entry points.  This might help.)
+Thus, everywhere in this book where I solve a model-fitting problem,
+we must see some of the inner workings of CG.
+To keep this from becoming too objectionable,
+I found the nonstandard CG method we have been using
+and coupled it with Bill <B>Harlan</B>'s idea of isolating
+its inner workings into <TT>cgstep()</TT>.
+Because of this we can see complete code for many examples,
+and the code is not awfully cluttered.
+Unfortunately, my CG is not Hestenes' CG.
+<P><P>
+In many of the <B>Fortran</B> codes you see in this book
+it is assumed that the abstract vector input and vector output
+correspond to physical one-dimensional arrays.
+In real life, these abstract vectors are often matrices,
+or matrices in special forms,
+such as windows on a wall of data
+(nonpacked arrays),
+and they may contain complex numbers.
+Examining equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node19.html#eqn:deghost">53</A>), we notice that the space
+of residuals for a damped problem is composed of two parts,
+the residual of the original problem
+and a part <IMG WIDTH="14" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img160.gif"
+ ALT="$\epsilon \bold x$"> the size of the unknowns.
+These two parts are packed, somewhat uncomfortably,
+into the abstract residual vector.
+<P><P>
+A linear operator really consists of (at least) four subroutines,
+one for applying the operator, one for its adjoint,
+one for a dot product in the space of inputs,
+and one for a dot product in the space of outputs.
+Modern programming theory uses the terms ``data abstraction''
+and ``<B>object-oriented programming</B> (<B>OOP</B>)''
+to describe methods and languages that are well suited
+to the problems we are facing here.
+The linear-operator object is what the CG solver needs to be handed,
+along with an instance of the input abstract vector
+and a pointer to space for the output vector.
+(The linear-operator object, after it is created,
+could also be handed to a universal dot-product test routine.
+With <B>Fortran</B> I write a separate dot-product test program
+for each operator.)
+<P><P>
+Another abstraction that <B>Fortran</B> cannot cope with is this:
+the CG program must allocate space for the gradient and past-steps vectors.
+But the detailed form of these abstract vectors
+should not be known to the CG program.
+So the linear-operator object requires four more routines
+(called ``methods&quot; in OOP)
+that the CG routine uses to allocate and free memory
+(to <EM>create</EM> and <EM>destroy</EM>
+<EM>objects</EM> from the physical space of inputs and outputs).
+In this way OOP allows us to isolate concepts,
+so that each concept need only be expressed once.
+A single version of a concept can thus be reused without being replicated
+in a form blended with other concepts.
+<P><P>
+As I am going along generating examples for this book,
+and as the examples get more complicated, I am wondering
+just where I will drop the idea of exhibiting complete codes.
+Obviously, if I switched from <B>Fortran</B> to a more modern language,
+such as <B>C++</B>, I could get further.
+The disadvantages of C++ are that I am not experienced in it,
+few of my readers will know it,
+and its looping statements are cluttered and
+do not resemble mathematics.
+Instead of <TT>do i=1,n</TT>,
+C and C++ use <TT>for( i=0; i&lt;=n; i++)</TT>.
+It would be fun to do the coding in a better way,
+but for now,
+I am having more fun identifying new problems to solve.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">References</A>
+<B> Up:</B> <A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">CG METHODOLOGY</A>
+<B> Previous:</B> <A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html">CG METHODOLOGY</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

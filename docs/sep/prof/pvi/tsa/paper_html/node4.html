@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Shaping a ghost to a spike</TITLE>
+<META NAME="description" CONTENT="Shaping a ghost to a spike">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">SYNTHETIC DATA FROM FILTERED</A>
+<B> Up:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node2.html">SHAPING FILTER</A>
+<B> Previous:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html">Source waveform and multiple</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Shaping a ghost to a spike</A>
+</H2>
+An exasperating problem in seismology is the ``<B>ghost</B>'' problem,
+in which a waveform is replicated a moment after it occurs
+because of a strong nearby reflection.
+In marine seismology the nearby reflector is the sea surface.
+Because the sea surface is near both the <B>airgun</B> and the <B>hydrophone</B>s,
+it creates two ghosts.
+Upgoing and downgoing waves at the sea surface
+have opposite polarity because their pressures combine
+to zero at the surface.
+Thus waves seen in the hydrophone encounter
+the ghost operator <IMG WIDTH="138" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img12.gif"
+ ALT="$g_t=(1,0,0, \cdots ,-1)$"> twice,
+once for the surface near the source and once for
+the surface near the hydrophone.
+The number of zeros is typically small,
+depending on the depth of the device.
+The sound receivers can be kept away from surface-water wave noise
+by positioning them deeper,
+but that extends the ghost delay;
+and as we will see, this particular ghost is
+very hard to eliminate by processing.
+For simplicity, let us analyze just one of the two ghosts.
+Take it to be <I>G</I>(<I>Z</I>)=1-<I>Z<SUP>2</SUP></I>.
+Theoretically, the inverse is of infinite duration,
+namely, <IMG WIDTH="163" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img13.gif"
+ ALT="$(1,0,1,0,1,0,1,0,1, \cdots)$">.<P><P>
+Since an infinitely long operator is not satisfactory,
+I used the program <TT>shaper()</TT> above
+to solve a least-squares problem for an antighost operator of finite duration.
+Since we know that the least-<EM>squares</EM> method abhors large errors
+and thus tends to equalize them,
+we should be able to guess the result.
+<P><P>
+The filter
+(.9, .0, .8, .0,.7 ,.0, .6, .0, .5, .0, .4, .0, .3, .0, .2, .0, .1),
+when convolved with (1,0,-1), produces
+the desired <B>spike</B> (impulse) along with
+equal squared errors
+of .01 at each output time.
+Thus, the least-squares filter has the same problem as the analytical one--it
+is very long.
+This disappointment can be described in the Fourier domain
+by the many zeros in the spectrum of (1,0,-1).
+Since we cannot divide by zero, we should not try to divide
+by 1-<I>Z</I><SUP><I>n</I></SUP>, which has zeros uniformly distributed on the unit circle.
+The method of least squares prevents disaster, but it cannot perform miracles.
+<P><P>
+I consider ghosts to be a problem in search of a different solution.
+Ghosts also arise when seismograms are
+recorded in a shallow borehole.
+As mentioned,
+the total problem generally includes many waveforms
+propagating in more than one direction;
+thus it is not as one-dimensional
+as it may appear in Figures&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html#fig:wz30">3</A>
+and <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html#fig:wz24">1</A>, in which I did not display the wide-offset signals.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+What inputs to subroutine <TT>shaper()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html#_prog:shaper"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> give
+the filter 
+<IMG WIDTH="96" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img14.gif"
+ ALT="$(.9,0,.8, \cdots .1)$">mentioned above?
+<LI>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html#fig:wz24">1</A> shows many seismograms that resemble each other
+but differ in the <I>x</I> location of the receiver.
+Sketch the overdetermined simultaneous equations
+that can be used to find the best-fitting source function <I>S</I>(<I>Z</I>),
+where <IMG WIDTH="152" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img15.gif"
+ ALT="$M_x(Z) S(Z) \approx P_x(Z)^2$"> for various <I>x</I>.
+<LI>
+Continue solving the previous problem by
+defining a <TT>contranx()</TT> subroutine
+that includes several signals going through the same filter.
+In order to substitute your
+<TT>contranx()</TT> into
+<TT>shaper()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html#_prog:shaper"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> to replace <TT>contran()</TT> <A HREF="#_prog:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+you will need to be sure that the output and the <EM>filter</EM> are adjoint
+(not the output and the <EM>input</EM>).
+Suggestion: define <TT>real xx(nt,nx)</TT>, etc.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">SYNTHETIC DATA FROM FILTERED</A>
+<B> Up:</B> <A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node2.html">SHAPING FILTER</A>
+<B> Previous:</B> <A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node3.html">Source waveform and multiple</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

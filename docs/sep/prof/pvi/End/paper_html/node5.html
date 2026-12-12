@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MATRICES AND VECTORS</TITLE>
+<META NAME="description" CONTENT="MATRICES AND VECTORS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">CHANGES FROM FGDP</A>
+<B> Up:</B> <A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">Notation</A>
+<B> Previous:</B> <A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node4.html">FILTERS, SIGNALS, AND THEIR</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+MATRICES AND VECTORS</A>
+</H1>
+Matrices are universally denoted by upper-case boldface.
+Vectors are lower-case boldface everywhere
+except in the conjugate-gradient section of chapter
+<A HREF="#conj_paper:conj"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+where vectors are capitalized when in transform space.
+<PRE><TT>
+		<IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img22.gif"
+ ALT="${\bf x}$"> 		generic model space, often unknown
+		<IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img23.gif"
+ ALT="${\bf y}$"> 		generic data space
+		<IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img24.gif"
+ ALT="${\bf d}$"> 		data, given
+		<IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img25.gif"
+ ALT="${\bf A}$"> 		generic matrix
+		<IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img26.gif"
+ ALT="${\bf B}$"> 		generic matrix
+		<IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img27.gif"
+ ALT="${\bf B'}$"> 		conjugate transpose of generic matrix
+		<IMG WIDTH="7" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img28.gif"
+ ALT="${\bf I}$"> 		identity matrix
+		<IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img29.gif"
+ ALT="${\bf U}$"> 		unitary or pseudounitary matrix
+		<IMG WIDTH="18" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img30.gif"
+ ALT="${\bf W}$"> 		weighting diagonal matrix
+		<IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img31.gif"
+ ALT="${\bf D}$"> 		diagonal matrix
+		<IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img32.gif"
+ ALT="${\bf N}$"> 		NMO (normal-moveout) matrix
+		<IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/img33.gif"
+ ALT="${\bf T}$"> 		tridiagonal matrix; matrix with time <I>t</I> on diagonal
+		<I>Q</I> 		quadratic form
+</TT></PRE><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">CHANGES FROM FGDP</A>
+<B> Up:</B> <A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">Notation</A>
+<B> Previous:</B> <A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node4.html">FILTERS, SIGNALS, AND THEIR</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

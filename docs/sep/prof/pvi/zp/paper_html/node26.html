@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MINIMUM-PHASE FILTERS</TITLE>
+<META NAME="description" CONTENT="MINIMUM-PHASE FILTERS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html332"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html326"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">Mechanical interpretation</A>
+<B> Up:</B> <A NAME="tex2html333"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html327"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node25.html">Causality and the unit</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00160000000000000000">
+MINIMUM-PHASE FILTERS</A>
+</H1>
+Let  <I>b</I><SUB><I>t</I></SUB> denote a filter.
+Then  <I>a</I><SUB><I>t</I></SUB> is its inverse filter
+if the convolution of  <I>a</I><SUB><I>t</I></SUB> with  <I>b</I><SUB><I>t</I></SUB> is an impulse function.
+In terms of <I>Z</I>-transforms,
+an inverse is simply defined by <I>A</I>(<I>Z</I>) = 1/<I>B</I>(<I>Z</I>).
+Whether the filter <I>A</I>(<I>Z</I>) is causal
+depends on whether it is finite everywhere inside the unit circle,
+or really on whether  <I>B</I>(<I>Z</I>) vanishes
+<EM>
+anywhere
+</EM>
+inside the circle.
+For example, <I>B</I>(<I>Z</I>)=1-2<I>Z</I> vanishes at  <I>Z</I> = 1/2.
+There  <I>A</I>(<I>Z</I>)=1/<I>B</I>(<I>Z</I>) must be infinite,
+that is to say,
+the series  <I>A</I>(<I>Z</I>) must be nonconvergent at  <I>Z</I> = 1/2.
+Thus, as we have just seen,  <I>a</I><SUB><I>t</I></SUB> is noncausal.
+A most interesting case, called
+``<B>minimum phase</B>,&quot;
+occurs when both a filter  <I>B</I>(<I>Z</I>) and its inverse are causal.
+In summary,
+<P><PRE><TT>
+		causal: 		 <IMG WIDTH="80" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img127.gif"
+ ALT="$\vert B(Z)\vert < \infty$"> for <IMG WIDTH="52" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img128.gif"
+ ALT="$\vert Z\vert \ \le 1 $">		causal inverse: 		 <IMG WIDTH="96" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img129.gif"
+ ALT="$\vert 1/B(Z)\vert < \infty$"> for <IMG WIDTH="52" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img128.gif"
+ ALT="$\vert Z\vert \ \le 1 $"> 
+		minimum phase: 		 both above conditions
+</TT></PRE>
+The reason the interesting words ``minimum phase'' are used
+is given in chapter <A HREF="#spec_paper:spec"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html336"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html#SECTION00161000000000000000">
+Mechanical interpretation</A>
+<LI><A NAME="tex2html337"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node28.html#SECTION00162000000000000000">
+Laurent expansion</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html332"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html326"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">Mechanical interpretation</A>
+<B> Up:</B> <A NAME="tex2html333"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html327"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node25.html">Causality and the unit</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

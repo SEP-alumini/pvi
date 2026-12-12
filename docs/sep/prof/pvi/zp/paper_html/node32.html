@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MY FAVORITE WAVELET</TITLE>
+<META NAME="description" CONTENT="MY FAVORITE WAVELET">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html393"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html394"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">IMPEDANCE FILTERS</A>
+<B> Up:</B> <A NAME="tex2html392"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">PRECISION EXHAUSTION</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00190000000000000000">
+MY FAVORITE WAVELET</A>
+</H1>
+I will describe my favorite wavelet for seismic modeling,
+shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node32.html#fig:favorite">17</A>.
+Of course the ideal wavelet is an impulse,
+but the wavelet I describe is intended to mimic real life. <P><CENTER>
+<A NAME="fig:favorite">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/favorite.gif" width=450 ALT = "favorite"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/favorite.gif">favorite</A>
+<BR>
+Figure 17</STRONG> 
+	My favorite wavelet for seismic modeling.
+<P>
+<BR>
+ <A HREF="../Gif/favorite_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+I use some zeros at high frequency
+to force continuity in the time domain and
+a zero at the origin to suppress zero frequency.
+I like to simulate the suppression of low-frequency ground roll,
+so I put another zero not at the origin,
+but at a low frequency.
+Theory demands a conjugate pair for this zero;
+effectively, then, there are three roots that suppress low frequencies.
+I use some poles to skew the passband toward low frequencies.
+These poles also remove some of the oscillation caused by the three zeros.
+(Each zero is like a derivative and causes another lobe in the wavelet.)
+There is a trade-off between
+having a long low-frequency tail
+and having a rapid spectral rise just above the ground roll.
+The trade-off is adjustable by repositioning the lower pole.
+The time-domain wavelet shows its high frequencies first
+and its low frequencies only later.
+I like this wavelet better than the Ricker wavelet
+(second derivative of a Gaussian).
+My wavelet does not introduce as much signal delay.
+It looks like an impulse response from the physical world.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html393"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html394"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node33.html">IMPEDANCE FILTERS</A>
+<B> Up:</B> <A NAME="tex2html392"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">PRECISION EXHAUSTION</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

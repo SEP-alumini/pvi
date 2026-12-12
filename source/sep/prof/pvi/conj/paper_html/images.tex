@@ -1,0 +1,1131 @@
+\batchmode
+\documentclass[11pt,minimal,article]{sep2e}
+\makeatletter
+\usepackage{jfc,makeidx,html}
+\makeindex
+
+\def\figdir{stack/./../Fig}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/home/kana/sep/prof/pvi/conj}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline636}%
+$\exp(i\omega t)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline638}%
+$\bold y =\bold A \bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline640}%
+$\tilde{\bold x} =\bold A' \bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline642}%
+$ y_i = \sum_j b_{ij} x_j$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline644}%
+$\bold B$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline646}%
+$\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline648}%
+$\tilde x_j = \sum_i b_{ij} y_i$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline650}%
+$\bold y=\bold B\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline652}%
+$\tilde \bold x = \bold B' \bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline654}%
+$\times$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath38}%
+\begin{displaymath}\left[ 
+\begin{array}{c}
+  y_1 \\ 
+  y_2 \\ 
+  y_3 \\ 
+  y_4 \\ 
+  y_5 \\ 
+  y_6 \\ 
+  y_7
+  \end{array} \right] 
+\eq
+\left[ 
+\begin{array}{ccccc}
+  b_1 & 0   & 0    & 0   & 0   \\  b_2 & b_1 & 0    & 0   & 0   \\  b_3 & b_2 & b_1  & 0   & 0   \\  0   & b_3 & b_2  & b_1 & 0   \\  0   & 0   & b_3  & b_2 & b_1 \\  0   & 0   & 0    & b_3 & b_2 \\  0   & 0   & 0    & 0   & b_3
+  \end{array} \right] 
+\; \left[ 
+\begin{array}{c}
+  x_1 \\ 
+  x_2 \\ 
+  x_3 \\ 
+  x_4 \\ 
+  x_5 \end{array} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline662}%
+$\bold B\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline668}%
+$\bold B'\bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath54}%
+\begin{displaymath}\left[ 
+\begin{array}{c}
+  y_1 \\ 
+  y_2 \\ 
+  y_3 \\ 
+  y_4 \\ 
+  y_5 \\ 
+  y_6 \\ 
+  y_7
+  \end{array} \right] 
+\eq
+\left[ 
+\begin{array}{ccc}
+  x_1 & 0   & 0    \\  x_2 & x_1 & 0    \\  x_3 & x_2 & x_1  \\  x_4 & x_3 & x_2  \\  x_5 & x_4 & x_3  \\  0   & x_5 & x_4  \\  0   & 0   & x_5
+  \end{array} \right] 
+\; \left[ 
+\begin{array}{c}
+  b_1 \\ 
+  b_2 \\ 
+  b_3 \end{array} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline682}%
+$\bold y = \bold X \bold b$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline688}%
+$\bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline690}%
+$\bold b$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath80}%
+\begin{displaymath}\bold y\eq
+ \left[ 
+  \begin{array}{c}
+   \bold I \\ 
+   \bold 0
+  \end{array}
+ \right] 
+ \ 
+ \bold x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline706}%
+$\bold I$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline708}%
+$\bold 0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath85}%
+\begin{displaymath}\tilde {\bold x} \eq
+ \left[ 
+  \begin{array}{cc}
+   \bold I & \bold 0
+  \end{array}
+ \right] 
+\ 
+\bold y
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline710}%
+$\bold F$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline712}%
+$\bold F'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline714}%
+$\bold y'\bold y=\bold x'\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline716}%
+$\bold y= \bold F \bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline718}%
+$\bold F'\, \bold F = \bold I$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline724}%
+$m \times 100$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath96}%
+\begin{displaymath}{\rm Program} \eq
+\bold F \ 
+ \left[ 
+  \begin{array}{c}
+   \bold I \\ 
+   \bold 0
+  \end{array}
+ \right] 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline728}%
+$\bold A \bold B = \bold C$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline730}%
+$\bold C' = \bold B' \bold A'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath102}%
+\begin{displaymath}{\rm Program'} \eq
+ \left[ 
+  \begin{array}{cc}
+   \bold I & \bold 0
+  \end{array}
+ \right] 
+\
+\bold F'
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline732}%
+$(\bold A \bold B)' = \bold B' \bold A'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline738}%
+$\ast$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline744}%
+$\bold B'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline750}%
+$\bold B^{-1}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline756}%
+$\bold B^{-1}=(\bold B' \bold B)^{-1}\bold B'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline762}%
+$\bold B' \bold B$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline772}%
+$ \bold A \bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline774}%
+$\bold A' \bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline776}%
+$\bold A'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline778}%
+$\bold y' \bold A \bold x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray176}%
+\begin{eqnarray}\bold y' ( \bold A \bold x ) &=& ( \bold y' \bold A )  \bold x   \\\bold y' ( \bold A \bold x ) &=& ( \bold A' \bold y )' \bold x
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline784}%
+$\tilde \bold y = \bold A\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline786}%
+$\bold A$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath180}%
+\begin{displaymath}\bold y' ( \bold A \bold x ) \eq
+\bold y' \tilde \bold y \eq \tilde \bold x ' \bold x
+\eq ( \bold A' \bold y )' \bold x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline802}%
+$\bold y' \tilde \bold y = \tilde \bold x ' \bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath236}%
+\begin{displaymath}\bold y \eq  \bold B \, \bold x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath239}%
+\begin{displaymath}\left[ 
+  \begin{array}{c}
+   y_1 \\ 
+   y_2 \\   y_3 \\   y_4 \\   y_5 \\   y_6
+  \end{array}
+ \right] 
+\eq
+ \left[ 
+  \begin{array}{cccc}
+  1 & 0 & 0 & 0 \\  0 & 1 & 0 & 0 \\  0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1 \\  0 & 0 & 0 & 1
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{c}
+   x_1 \\ 
+   x_2 \\   x_3 \\   x_4
+  \end{array}
+ \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline816}%
+$\bold y = (x_1, x_2,x_2,x_3, x_4,x_4)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline828}%
+$\tilde\bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath263}%
+\begin{displaymath}\left[ 
+  \begin{array}{c}
+   \tilde x_1 \\ 
+   \tilde x_2 \\   \tilde x_3 \\   \tilde x_4
+  \end{array}
+ \right] 
+\eq
+ \left[ 
+  \begin{array}{ccccccc}
+  1 & 0 & 0 & 0 & 0 & 0\\  0 & 1 & 1 & 0 & 0 & 0\\  0 & 0 & 0 & 1 & 0 & 0\\  0 & 0 & 0 & 0 & 1 & 1
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{c}
+   y_1 \\ 
+   y_2 \\   y_3 \\   y_4 \\   y_5 \\   y_6
+  \end{array}
+ \right] 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath277}%
+\begin{displaymath}\bold x \eq ({\bf B'\, B})^{-1} \, {\bf B'} \, \bold y
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath285}%
+\begin{displaymath}\bold x \eq ( {\bf B' \, B} )^{-1} \, ({\bf B'} \, \bold B) \,\bold x
+                   \eq \bold I \bold x  \eq \bold x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline838}%
+$( {\bf B' \, B} )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath291}%
+\begin{displaymath}\bold B' \, \bold B
+\eq
+ \left[ 
+  \begin{array}{ccccccc}
+  1 & 0 & 0 & 0 & 0 & 0\\  0 & 1 & 1 & 0 & 0 & 0\\  0 & 0 & 0 & 1 & 0 & 0\\  0 & 0 & 0 & 0 & 1 & 1
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{cccc}
+  1 & 0 & 0 & 0 \\  0 & 1 & 0 & 0 \\  0 & 1 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 1 \\  0 & 0 & 0 & 1
+  \end{array}
+ \right] \;
+ \eq
+ \left[ 
+  \begin{array}{cccc}
+  1 & 0 & 0 & 0 \\  0 & 2 & 0 & 0 \\  0 & 0 & 1 & 0 \\  0 & 0 & 0 & 2
+  \end{array}
+ \right] \;
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline840}%
+${\bf \tilde x}_1 =   \bold x_1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline842}%
+${\bf \tilde x}_2 = 2 \bold x_2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline844}%
+${\bf \tilde x}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline846}%
+$\bold B'\,\bold B$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline854}%
+${\bf B}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline886}%
+$\tau$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline888}%
+$\tau =z/v$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline890}%
+$t^2 = \tau^2+x_0^2/v^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline892}%
+$45^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline894}%
+${\bf N(a+b) = Na+Nb}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline896}%
+${\bf N}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline900}%
+$(\tau,t)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath340}%
+\begin{displaymath}{\bf y\eq Nx} \eq
+ \left[ 
+  \begin{array}{c}
+   y_1 \\ 
+   y_2 \\   y_3 \\   y_4 \\   y_5 \\   y_6 \\   y_7 \\   y_8 \\   y_9 \\   y_{10}
+  \end{array}
+ \right] 
+\eq
+ \left[ 
+  \begin{array}{cccccccccc}
+   .&.&.&.&.&1&.&.&.&. \\   .&.&.&.&.&1&.&.&.&. \\   .&.&.&.&.&1&.&.&.&. \\   .&.&.&.&.&.&1&.&.&. \\   .&.&.&.&.&.&1&.&.&. \\   .&.&.&.&.&.&.&1&.&. \\   .&.&.&.&.&.&.&1&.&. \\   .&.&.&.&.&.&.&.&1&. \\   .&.&.&.&.&.&.&.&.&1 \\   .&.&.&.&.&.&.&.&.&.
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{c}
+   x_1 \\ 
+   x_2 \\   x_3 \\   x_4 \\   x_5 \\   x_6 \\   x_7 \\   x_8 \\   x_9 \\   x_{10}
+  \end{array}
+ \right] 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath357}%
+\begin{displaymath}{\bf \tilde x \eq N' y } \eq
+ \left[ 
+  \begin{array}{c}
+   \tilde x_1 \\ 
+   \tilde x_2 \\   \tilde x_3 \\   \tilde x_4 \\   \tilde x_5 \\   \tilde x_6 \\   \tilde x_7 \\   \tilde x_8 \\   \tilde x_9 \\   \tilde x_{10}
+  \end{array}
+ \right] 
+\eq
+ \left[ 
+  \begin{array}{cccccccccc}
+   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   1&1&1&.&.&.&.&.&.&. \\   .&.&.&1&1&.&.&.&.&. \\   .&.&.&.&.&1&1&.&.&. \\   .&.&.&.&.&.&.&1&.&. \\   .&.&.&.&.&.&.&.&1&.
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{c}
+   y_1 \\ 
+   y_2 \\   y_3 \\   y_4 \\   y_5 \\   y_6 \\   y_7 \\   y_8 \\   y_9 \\   y_{10}
+  \end{array}
+ \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline932}%
+$\bold S$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline934}%
+$\bold S'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline936}%
+$\bold m$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline938}%
+$\bold S' \bold m$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline940}%
+${\bf S S' m}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline942}%
+$\bold N'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline950}%
+${\bf N' \, N}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath413}%
+\begin{displaymath}{\bf N'\,N}  \eq
+ \left[ 
+  \begin{array}{cccccccccc}
+   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&.&.&.&.&. \\   .&.&.&.&.&3&.&.&.&. \\   .&.&.&.&.&.&2&.&.&. \\   .&.&.&.&.&.&.&2&.&. \\   .&.&.&.&.&.&.&.&1&. \\   .&.&.&.&.&.&.&.&.&1
+  \end{array}
+ \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath422}%
+\begin{displaymath}({\bf N'\,N})^{-1} \eq
+ \left[ 
+  \begin{array}{cccccccccc}
+   .&.&.&.&.  &.       &.       &.       &.&. \\   .&.&.&.&.  &.       &.       &.       &.&. \\   .&.&.&.&.  &.       &.       &.       &.&. \\   .&.&.&.&.  &.       &.       &.       &.&. \\   .&.&.&.&.  &.       &.       &.       &.&. \\   .&.&.&.&.  &1\over 3&.       &.       &.&. \\   .&.&.&.&.  &.       &1\over 2&.       &.&. \\   .&.&.&.&.  &.       &.       &1\over 2&.&. \\   .&.&.&.&.  &.       &.       &.       &1&. \\   .&.&.&.&.  &.       &.       &.       &.&1
+  \end{array}
+ \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline960}%
+$y_{10} \neq 0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline964}%
+$\bold N \bold x = \bold 0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath442}%
+\begin{displaymath}\left[ 
+  \begin{array}{c}
+   y_1 \\ 
+   y_2 \\   y_3 \\   y_4 \\   y_5 \\   y_6 \\   y_7 \\   y_8 \\   y_9 \\   y_{10}
+  \end{array}
+ \right] 
+\eq
+ \left[ 
+  \begin{array}{cccccccccc}
+   .&.&.&.&a&b&.&.&.&. \\   .&.&.&.&a&b&.&.&.&. \\   .&.&.&.&a&b&.&.&.&. \\   .&.&.&.&.&a&b&.&.&. \\   .&.&.&.&.&a&b&.&.&. \\   .&.&.&.&.&.&a&b&.&. \\   .&.&.&.&.&.&a&b&.&. \\   .&.&.&.&.&.&.&a&b&. \\   .&.&.&.&.&.&.&.&a&b \\   .&.&.&.&.&.&.&.&.&a
+  \end{array}
+ \right] \;
+ \left[ 
+  \begin{array}{c}
+   x_1 \\ 
+   x_2 \\   x_3 \\   x_4 \\   x_5 \\   x_6 \\   x_7 \\   x_8 \\   x_9 \\   x_{10}
+  \end{array}
+ \right] 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1002}%
+${\bf N'} \, {\bf N}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1004}%
+$(1,-1)/\Delta t$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath465}%
+\begin{displaymath}\left[ \begin{array}{c}
+        y_1 \\        y_2 \\        y_3 \\        y_4 \\        y_5
+        \end{array} \right]
+\eq
+\left[ \begin{array}{cccccc}
+        -1& 1& .& .& .& . \\         .&-1& 1& .& .& . \\         .& .&-1& 1& .& . \\         .& .& .&-1& 1& . \\         .& .& .& .&-1& 1
+        \end{array} \right] \ 
+\left[ \begin{array}{c}
+        x_1 \\        x_2 \\        x_3 \\        x_4 \\        x_5 \\        x_6
+        \end{array} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1010}%
+$-i\omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1012}%
+$i\omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath488}%
+\begin{displaymath}y(t) \eq \int_{-\infty}^t \ x(t)\ dt
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath491}%
+\begin{displaymath}\left[
+        \begin{array}{c}
+                y_0 \\                y_1 \\                y_2 \\                y_3 \\                y_4 \\                y_5 \\                y_6 \\                y_7 \\                y_8 \\                y_9 \\        \end{array}
+  \right]
+ \quad = \quad
+  \left[
+        \begin{array}{ccccccccccc}
+        1 &0 &0 &0 &0 &0 &0 &0 &0 &0 \\        1 &1 &0 &0 &0 &0 &0 &0 &0 &0 \\        1 &1 &1 &0 &0 &0 &0 &0 &0 &0 \\        1 &1 &1 &1 &0 &0 &0 &0 &0 &0 \\        1 &1 &1 &1 &1 &0 &0 &0 &0 &0 \\        1 &1 &1 &1 &1 &1 &0 &0 &0 &0 \\        1 &1 &1 &1 &1 &1 &1 &0 &0 &0 \\        1 &1 &1 &1 &1 &1 &1 &1 &0 &0 \\        1 &1 &1 &1 &1 &1 &1 &1 &1 &0 \\        1 &1 &1 &1 &1 &1 &1 &1 &1 &1 
+        \end{array}
+  \right]
+  \ \ 
+  \left[
+        \begin{array}{c}
+                x_0 \\                x_1 \\                x_2 \\                x_3 \\                x_4 \\                x_5 \\                x_6 \\                x_7 \\                x_8 \\                x_9 \\        \end{array}
+  \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath504}%
+\begin{displaymath}y_t \quad = \quad y_{t-1} + x_t
+\quad
+\quad
+\quad {\rm for\ increasing\ } t
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1020}%
+$\bold C$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1022}%
+$\bold C '$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1028}%
+$\tilde{\bold x} = \bold C' \bold y$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath513}%
+\begin{displaymath}\tilde x_{t-1} \quad = \quad \tilde x_{t} + y_{t-1}
+\quad
+\quad
+\quad {\rm for\ decreasing\ } t
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1040}%
+$\omega^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1048}%
+${\bf U}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1050}%
+${\bf v=Ux}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1052}%
+${\bf x'x= v'v}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1054}%
+${\bf U' U = I}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray550}%
+\begin{eqnarray}\bold y &=& {\bf B x}           \\\bold x &=& {\bf (B'B)^{-1} B'y }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath554}%
+\begin{displaymath}\bold U \eq \bold B (\bold B'\bold B)^{-1/2}
+\\\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray558}%
+\begin{eqnarray}\bold v &=& \bold U \bold x             \\\bold x &=& \bold U'\bold v
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1060}%
+$\bold x' \bold x = \bold v' \bold v$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1062}%
+$\bold v$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1066}%
+$\bold U$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1074}%
+$\bold x \neq \bold U'\bold U \bold x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1076}%
+$\bold U'\bold U \bold x = \bold U'\bold U (\bold U'\bold U \bold x)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1080}%
+$(\bold U'\bold U)^2 = \bold U'\bold U$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1082}%
+$ \bold U'\bold U \neq \bold I$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1084}%
+$ \bold U'\bold U $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1086}%
+$ \bold U\bold U' $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1088}%
+$\bold N' \, \bold N = \bold T$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1090}%
+$\bold T=\bold B'\, \bold B$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1092}%
+$\bold U =  \bold N \bold B^{-1}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1094}%
+$\bold U' \, \bold U $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1096}%
+$\bold B'^{-1} \bold N' \, \bold N \,\bold B^{-1}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1098}%
+$\bold B'^{-1} \bold B' \bold B \bold B^{-1} = \bold I$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1108}%
+$t = \sqrt{ \tau^2 + x^2/v^2 }$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1114}%
+$(\tau,v)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1142}%
+$\theta = \theta$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1146}%
+$z = z + \Delta x \tan \theta$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1148}%
+$t_{sg} \eq t_{sg} + s_{xz} \ \Delta x /\cos\theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1150}%
+$s_{xz} \eq s_{xz} + t_{sg} \ \Delta x /\cos\theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1154}%
+$\Delta x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1162}%
+$ \omega^2 / v^2 = k_z^2 + k_x^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1166}%
+${\bf S}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath617}%
+\begin{displaymath}\bold S \eq  \bold F' \,\bold N \,  \bold F 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1168}%
+$ ( \bold A \, \bold B \, \bold C  )' \ =\ \bold C' \,  \bold B' \,  \bold A' $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath619}%
+\begin{displaymath}\bold S' \eq  \bold F' \, \bold N'\,  \bold F
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+
+\end{document}

@@ -1,0 +1,290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Proof by way of the dual problem</TITLE>
+<META NAME="description" CONTENT="Proof by way of the dual problem">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">My rise-time proof of</A>
+<B> Previous:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">My rise-time proof of</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00115100000000000000">
+Proof by way of the dual problem</A>
+</H3>
+<P><P>
+Although the <I>Z</I>-transform method
+is a great aid in studying cases
+where divergence (as 1/<I>t</I>) plays a role,
+it has the disadvantage that it destroys the formal interchangeability
+between the time domain and the frequency domain.
+To take advantage of the analytic simplicity
+of the <I>Z</I>-transform,
+we consider instead the dual to the rise-time problem.
+Instead of a signal
+whose square vanishes at negative time, we have a spectrum
+<IMG WIDTH="88" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img26.gif"
+ ALT="$\overline{B} (1/Z) B(Z)$"> that vanishes at negative frequencies.
+We measure how fast this spectrum can rise after <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img27.gif"
+ ALT="$\omega = 0$">.We will find this time interval to
+be related to the time duration <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img9.gif"
+ ALT="$\Lambda T$"> of the complex-valued signal <I>b</I><SUB><I>t</I></SUB>.
+More precisely, we now define the lowest significant frequency
+component <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img10.gif"
+ ALT="$\Lambda F$"> in the spectrum, analogously to
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html#eqn:4-1-2">3</A>), as
+<A NAME="eqn:4-1-4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-4">&#160;</A><IMG WIDTH="339" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+{1 \over \Lambda F}
+\eq
+\int^{\infty}_{-\infty} 
+{1 \over f}...
+ ...nt^{\infty}_{-\infty} 
+\overline{B} B\,
+{d \omega \over \omega}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+where we have assumed the spectrum is normalized,
+i.e.,&nbsp;the zero lag of the auto-correlation of <I>b</I><SUB><I>t</I></SUB> is unity.
+Now recall the <B>bilinear transform</B>,
+equation&nbsp;(<A HREF="#zp.bilin"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>), which represents <IMG WIDTH="54" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img29.gif"
+ ALT="$1/(-i\omega)$"> as
+the coefficients of <IMG WIDTH="118" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img30.gif"
+ ALT="${1\over 2}(1+Z)/(1-Z)$">, namely,
+<IMG WIDTH="151" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img31.gif"
+ ALT="$(\ldots 0, 0, 0, {1\over 2}, 1, 1, 1 \ldots )$">.<P>
+The pole right on the unit circle at <I>Z</I> = 1 causes some nonuniqueness.
+Because <IMG WIDTH="29" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img32.gif"
+ ALT="$1/i \omega$"> is an imaginary, odd, frequency function,
+we will want an odd expression
+(such as on page&nbsp;<A HREF="#_odd_integral_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+to insert into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:4-1-4">4</A>):
+<A NAME="eqn:4-1-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-5">&#160;</A><IMG WIDTH="381" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img33.gif"
+ ALT="\begin{displaymath}
+{1 \over -i \omega }
+\eq
+{(\cdots - Z^{-2} - Z^{-1} + 0 + Z + Z^2 + \cdots) \over
+2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+Using limits on the integrals for time-sampled functions and
+inserting (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:4-1-5">5</A>) into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:4-1-4">4</A>) gives
+<A NAME="eqn:4-1-6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-6">&#160;</A><IMG WIDTH="553" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+{1 \over \Lambda F}
+\eq
+{-i \over 2\pi} \int^{+\pi}_{-\pi} {...
+ ... )\ \overline{B} \left( {1 \over Z}
+ \right) \, B(Z)\, d \omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Let <I>s</I><SUB><I>t</I></SUB> be the autocorrelation of <I>b</I><SUB><I>t</I></SUB>.
+Since any integral around the unit circle
+of a <I>Z</I>-transform polynomial selects
+the coefficient of <I>Z<SUP>0</SUP></I> of its integrand, we have
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:wide">&#160;</A><A NAME="eqn:4-1-8">&#160;</A><A NAME="eqn:wide">&#160;</A><A NAME="eqn:4-1-8">&#160;</A><A NAME="eqn:4-1-8">&#160;</A><A NAME="eqn:wide">&#160;</A><IMG WIDTH="549" HEIGHT="101" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img35.gif"
+ ALT="\begin{eqnarray}
+{1 \over \Lambda F}
+&=&
+{-i \over 2} \left[
+ (s_{-1} - s_1) +
+ ...
+ ...} - \Im s_t
+\quad \leq \quad
+ \sum^{\infty}_{t = 1} \vert s_t\vert\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+The height of the autocorrelation has been normalized to <I>s<SUB>0</SUB></I>=1.
+The sum in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:4-1-8">8</A>) is an integral representing area under the
+|<I>s</I><SUB><I>t</I></SUB>| function.
+So the area is a measure of the <B>autocorrelation</B> width
+<IMG WIDTH="43" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img36.gif"
+ ALT="$\Lambda T_{\rm auto}$">.Thus,
+<A NAME="eqn:4-1-9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-9">&#160;</A><IMG WIDTH="242" HEIGHT="46"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+{1 \over \Lambda F}
+\quad \leq \quad
+\sum^{\infty}_{t = 1} \vert s_t\vert
+\eq
+\Lambda T_{\rm auto}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+<P><P>
+Finally, we must relate the duration of a signal <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img9.gif"
+ ALT="$\Lambda T$"> to the
+duration of its autocorrelation <IMG WIDTH="43" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img36.gif"
+ ALT="$\Lambda T_{\rm auto}$">.Generally speaking,
+it is easy to find a long signal that has short autocorrelation.
+Just take an arbitrary short signal
+and convolve it using a lengthy all-pass filter.
+Conversely, we cannot get a long autocorrelation function
+from a short signal.
+A good example is the autocorrelation of a rectangle function,
+which is a triangle.
+The triangle appears to be twice as long,
+but considering that the triangle tapers down,
+it is reasonable to assert that the <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img9.gif"
+ ALT="$\Lambda T$">'s are the same.
+Thus, we conclude that
+<A NAME="eqn:4-1-10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-10">&#160;</A><IMG WIDTH="132" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+\Lambda T_{\rm auto}
+\quad \leq \quad
+\Lambda T\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+Inserting this inequality into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:4-1-9">9</A>),
+we have the uncertainty relation
+<A NAME="eqn:4-1-11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-1-11">&#160;</A><IMG WIDTH="122" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+\Lambda T \ \Lambda F \quad \geq \quad 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<P><P>
+Looking back over the proof, I feel that the basic
+time-bandwidth idea is in the <EM>equality</EM>&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node8.html#eqn:wide">7</A>).
+I regret that the verbalization of this idea, boxed following,
+is not especially enlightening.
+The <EM>inequality</EM> arises from
+<IMG WIDTH="88" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img40.gif"
+ ALT="$\Lambda T_{\rm auto} < \Lambda T$">,which is a simple idea.
+<P><P>
+<TABLE BORDER>
+<TD>
+The inverse moment of the normalized spectrum of an analytic signal
+equals the imaginary part of the mean of its autocorrelation.
+<P></TD>
+</TABLE>
+</P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Consider <I>B</I>(<I>Z</I>) = [1 - (<I>Z</I>/<I>Z<SUB>0</SUB></I>)<SUP><I>n</I></SUP>]/(1 -<I>Z</I>/<I>Z<SUB>0</SUB></I>) as <I>Z<SUB>0</SUB></I> goes to
+the unit circle.
+Sketch the signal and its squared amplitude.
+Sketch the frequency function and its squared amplitude.
+Choose <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img10.gif"
+ ALT="$\Lambda F$"> and <IMG WIDTH="22" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img9.gif"
+ ALT="$\Lambda T$">.<LI>
+A time series made up of two frequencies can be written as
+
+<P ALIGN="CENTER"><IMG WIDTH="367" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img41.gif"
+ ALT="\begin{displaymath}
+b_t = A \cos \omega_1 t + B\sin \omega_1 t + C \cos \omega_2 t + D\sin
+\omega_2 t\end{displaymath}"></P>
+Given <IMG WIDTH="16" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img42.gif"
+ ALT="$\omega_1$">, <IMG WIDTH="16" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img43.gif"
+ ALT="$\omega_2$">, <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>, <I>b<SUB>2</SUB></I>, and <I>b<SUB>3</SUB></I>,
+show how to calculate
+the amplitude and phase angles of the two sinusoidal components.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node9.html">FT OF RANDOM NUMBERS</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">My rise-time proof of</A>
+<B> Previous:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node7.html">My rise-time proof of</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

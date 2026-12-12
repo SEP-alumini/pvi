@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>CAUSAL INTEGRATION FILTER</TITLE>
+<META NAME="description" CONTENT="CAUSAL INTEGRATION FILTER">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html">The accuracy of causal</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node7.html">Smoothing with a triangle</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+CAUSAL INTEGRATION FILTER</A>
+</H1>
+<P>
+Begin with a function in discretized time  <I>x</I><SUB><I>t</I></SUB>.
+The Fourier transform with the substitution  <IMG WIDTH="68" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img46.gif"
+ ALT="$Z=e^{i \omega\,\Delta t}$"> is
+the <I>Z</I>-transform
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="550" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img1.gif"
+ ALT="\begin{displaymath}
+X(Z) \eq \cdots\ + x_{-2} \,Z^{-2} \ +\ x_{-1} \,Z^{-1} \ +\ x_0 
+ \ +\ x_1 \,Z \ +\ x_2 \,Z^2 \ +\ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+Define  <IMG WIDTH="25" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img47.gif"
+ ALT="$ -i \hat \omega $"> (which will turn out to be an approximation
+to <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img48.gif"
+ ALT="$ -i \omega $">)  by
+<A NAME="eqn:bilin">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:bilin">&#160;</A><IMG WIDTH="191" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img49.gif"
+ ALT="\begin{displaymath}
+{1 \over -i \hat \omega \,\Delta t } \eq
+{1 \over 2 }\ { 1\ +\ Z \over 1\ -\ Z }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Define another signal  <I>y</I><SUB><I>t</I></SUB>
+with <I>Z</I>-transform  <I>Y</I>(<I>Z</I>) by
+applying the operator to  <I>X</I>(<I>Z</I>):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="223" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img50.gif"
+ ALT="\begin{displaymath}
+Y(Z)\ \ \ =\ \ \ {1 \over 2 }\ { 1\ +\ Z \over 1\ -\ Z} \ X(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Multiply both sides by  (1-<I>Z</I>):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="304" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img51.gif"
+ ALT="\begin{displaymath}
+(1\ -\ Z)\ Y(Z)\ \ \ =\ \ \ {1 \over 2 }\ (1\ +\ Z)\ X(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Equate the coefficient of  <I>Z</I><SUP><I>t</I></SUP> on each side:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="222" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+y_t\ -\ y_{{t-1}}\ \ \ =\ \ \ {x_t\ +\ x_{{t-1}} \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Taking  <I>x</I><SUB><I>t</I></SUB> to be an impulse function,
+we see that  <I>y</I><SUB><I>t</I></SUB> turns out
+to be a step function, that is,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="312" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img53.gif"
+ ALT="\begin{displaymath}
+x_t \eq \cdots 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="315" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img54.gif"
+ ALT="\begin{displaymath}
+y_t \eq \cdots 0, 0, 0, 0, 0, {1 \over 2 }, 1, 1, 1, 1, 1, 1, \cdots \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+So  <I>y</I><SUB><I>t</I></SUB> is the discrete-domain representation of the integral 
+of  <I>x</I><SUB><I>t</I></SUB> from minus infinity to time  <I>t</I>.
+The operator  (1+<I>Z</I>)/(1-<I>Z</I>) is called the
+``<B>bilinear transform</B>.&quot;
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html#SECTION00131000000000000000">
+The accuracy of causal integration</A>
+<LI><A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node10.html#SECTION00132000000000000000">
+Examples of causal integration</A>
+<LI><A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node11.html#SECTION00133000000000000000">
+Symmetrical double integral</A>
+<LI><A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node12.html#SECTION00134000000000000000">
+Nonuniqueness of the integration operator</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node9.html">The accuracy of causal</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node1.html">Z-plane, causality, and feedback</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node7.html">Smoothing with a triangle</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

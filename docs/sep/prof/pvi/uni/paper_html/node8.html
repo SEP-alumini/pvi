@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Solution by weighting functions</TITLE>
+<META NAME="description" CONTENT="Solution by weighting functions">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html">A nonlinear-estimation method</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">SEGREGATING P AND S</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">Failure of independence assumption</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Solution by weighting functions</A>
+</H2>
+Examining Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html#fig:uniform">1</A>,
+we realize that our goals were really centered
+in the quiet regions.
+We need to boost the importance
+of those quiet regions
+in the analysis.
+What we need is a <B>weighting function</B>.
+Denote the <I>i</I>-th component of a vector with the subscript <I>i</I>,
+say <I>v</I><SUB><I>i</I></SUB>.
+When we minimize the sums of squares of <IMG WIDTH="55" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img19.gif"
+ ALT="$v_i-\alpha h_i$">,the weighting function for the <I>i</I>-th component is
+<A NAME="eqn:cross.wt">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:cross.wt">&#160;</A><IMG WIDTH="147" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img20.gif"
+ ALT="\begin{displaymath}
+w_i \eq {1 \over v_i^2 \ + \ \sigma^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+and the minimization itself is
+<A NAME="eqn:wtls">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:wtls">&#160;</A><IMG WIDTH="179" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img21.gif"
+ ALT="\begin{displaymath}
+\min_\alpha \left[
+\sum_i \ w_i (v_i - \alpha h_i)^2
+\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+To find <IMG WIDTH="12" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img10.gif"
+ ALT="$\alpha'$">, the weighting function would be <IMG WIDTH="112" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img22.gif"
+ ALT="$w=1/(h^2+\sigma^2)$">.<P><P>
+The detailed form of these weighting functions is not important here.
+The form I chose is somewhat arbitrary and may be far from optimal.
+The choice of the constant <IMG WIDTH="8" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img23.gif"
+ ALT="$\sigma$">is discussed on page&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html#whatalpha"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+What is more important is the idea that
+instead of minimizing the sum of <EM>errors themselves,</EM>
+we are minimizing something like the sum of <B>relative error</B>s.
+Weighting makes any region of the data plane
+as important as any other region,
+regardless of whether a letter (big signal) is present
+or absent (small signal).
+It is like saying a zero-valued signal is just as important
+as a signal with any other value.
+A zero-valued signal carries information.
+<P><P>
+<TABLE BORDER>
+<TD>
+When signal strength varies over a large range,
+	a nonuniform weighting function
+	should give better regressions.
+	The task of weighting-function design
+	may require some experimentation and judgment.
+<P></TD>
+</TABLE>
+</P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html#SECTION00122100000000000000">
+A nonlinear-estimation method</A>
+<LI><A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html#SECTION00122200000000000000">
+Clarity of nonlinear picture</A>
+<LI><A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html#SECTION00122300000000000000">
+Nonuniqueness and instability</A>
+<LI><A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html#SECTION00122400000000000000">
+Estimating the noise variance</A>
+<LI><A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html#SECTION00122500000000000000">
+Colored noise</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html">A nonlinear-estimation method</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node3.html">SEGREGATING P AND S</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node7.html">Failure of independence assumption</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Heavy artillery</TITLE>
+<META NAME="description" CONTENT="Heavy artillery">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">References</A>
+<B> Up:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">A model for convolution</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Heavy artillery</A>
+</H2>
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html#fig:wz27nmo">6</A>, we can see
+that events remain which look suspiciously like multiple reflections.
+Careful inspection of the data (rapid blinking on a video screen)
+convinced me that the problem lay in imperfect modeling
+of depth-variable velocity.
+It is not enough to use a depth-variable velocity in the NMO
+(a constant velocity was used in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html#fig:wz27nmo">6</A>), because
+primary and multiple reflections have different velocities
+at the same time.
+I used instead a physical technique called ``diffraction&quot;
+(explained in detail in IEI)
+to make the regressors.
+Instead of simply shifting on the time axis,
+diffraction shifts on the depth axis,
+which results in subtle changes in hyperbola curvature.<P><CENTER>
+<A NAME="fig:veld">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/veld.gif" width=450 ALT = "veld"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/Gif/veld.gif">veld</A>
+<BR>
+Figure 9</STRONG> 
+	Left is the original data.
+	Next is the result of using NMO in the regressors.
+	Next, the result of downward continuation in the regressors.
+	On the right, velocity scans were also used.
+	Rectangles outline certain or likely multiple reflections.
+<P>
+<BR>
+ <A HREF="../Gif/veld_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The downward-continuation result is significantly better than
+the NMO result,
+but it does contain some suspicious reflections (boxed).
+My final effort, shown on the right, includes the idea
+that the data contains random noise which could be windowed away
+in velocity space.
+To understand how this was done,
+recall that the basic model is
+<IMG WIDTH="82" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img21.gif"
+ ALT="$\bold d \approx \sum_i \alpha_i \bold x_i$">, where
+<IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img19.gif"
+ ALT="$\bold d$"> is the left panel,
+<IMG WIDTH="13" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img24.gif"
+ ALT="$\alpha_i$"> are constants determined by least squares,
+and <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img22.gif"
+ ALT="$\bold x_i$"> are the regressors, which
+are panels like <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img19.gif"
+ ALT="$\bold d$"> but delayed and diffracted.
+Let <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img52.gif"
+ ALT="$\bold V$"> denote an operator that transforms to velocity space.
+Instead of solving the regression
+<IMG WIDTH="82" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img21.gif"
+ ALT="$\bold d \approx \sum_i \alpha_i \bold x_i$">,I solved the regression
+<IMG WIDTH="111" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img53.gif"
+ ALT="$\bold V \bold d \approx \sum_i \alpha_i \bold V \bold x_i$">and used the resulting values of <IMG WIDTH="13" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img24.gif"
+ ALT="$\alpha_i$">in the original (<I>t</I>,<I>x</I>)-space.
+(Mathematically, I did the same thing when making
+Figure&nbsp;<A HREF="#uni-rufn"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.)
+This procedure offers the possible advantage that a weighting function
+can be used in the velocity space.
+Applying all these ideas,
+we see that a reflector remains which looks
+more like a multiple than a primary.
+<P><P>
+<TABLE BORDER>
+<TD>
+A regression
+	(<IMG WIDTH="82" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img21.gif"
+ ALT="$\bold d \approx \sum_i \alpha_i \bold x_i$">)	can be done in any space.
+	You must be able to transfer into that space
+	(that is, to make <IMG WIDTH="24" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img54.gif"
+ ALT="$\bold V \bold d$"> and <IMG WIDTH="28" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img55.gif"
+ ALT="$\bold V \bold x_i$">)	but you do not need to be able to transform back from that space
+	(you do not need <IMG WIDTH="30" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img56.gif"
+ ALT="$\bold V^{-1}$">).
+	You should find the <IMG WIDTH="13" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/img24.gif"
+ ALT="$\alpha_i$">	in whatever space
+	you are able to define
+	the most meaningful weighting function.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+A proper ``industrial strength'' attack on multiple reflections
+involves all the methods discussed above,
+wave-propagation phenomena described in IEI,
+and judicious
+averaging in the space of source and receiver distributions.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node12.html">References</A>
+<B> Up:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node5.html">GEOMETRY-BASED DECON</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/hyp/paper_html/node10.html">A model for convolution</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

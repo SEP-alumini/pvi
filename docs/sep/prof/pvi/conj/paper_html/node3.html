@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Transient convolution</TITLE>
+<META NAME="description" CONTENT="Transient convolution">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">Zero padding is the</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Transient convolution</A>
+</H2>
+<P>
+When the matrix has a special form, such as
+<A NAME="eqn:contran1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:contran1">&#160;</A><IMG WIDTH="339" HEIGHT="153"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img11.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ y_1 \  
+ y_2 \  
+ y_3 \  
+ y_4...
+ ...x_1 \  
+ x_2 \  
+ x_3 \  
+ x_4 \  
+ x_5 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+then the matrix multiplication and transpose multiplication still
+fit easily in the same computational framework.
+The operation <IMG WIDTH="22" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img12.gif"
+ ALT="$\bold B\bold x$"> convolves <I>b</I><SUB><I>t</I></SUB> with <I>x</I><SUB><I>t</I></SUB>,
+whereas the operation <IMG WIDTH="27" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img13.gif"
+ ALT="$\bold B'\bold y$"><B>crosscorrelate</B>s
+<I>b</I><SUB><I>t</I></SUB> with <I>y</I><SUB><I>t</I></SUB>.
+I will leave it to you to verify the pseudocode
+<P><P>
+<PRE><TT>
+		do ix = 1, nx {
+		do ib = 1, nb {
+		 		iy = ib + ix - 1
+		 		if operator itself  (convolution)
+		 		 		y(iy) = y(iy) + b(ib) <IMG WIDTH="8" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img10.gif"
+ ALT="$\times$"> x(ix)
+		 		if adjoint    (correlation)
+		 		 		x(ix) = x(ix) + b(ib) <IMG WIDTH="8" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img10.gif"
+ ALT="$\times$"> y(iy)
+		      }}
+</TT></PRE>
+<P><P>
+Again, notice that the ``bottom line'' in the program is that <I>x</I> and <I>y</I>
+are simply interchanged.
+<P><P>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#eqn:contran1">1</A>) could be rewritten as
+<A NAME="eqn:contran2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:contran2">&#160;</A><IMG WIDTH="282" HEIGHT="153"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img14.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ y_1 \  
+ y_2 \  
+ y_3 \  
+ y_4...
+ ...
+\begin{array}
+{c}
+ b_1 \  
+ b_2 \  
+ b_3 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+which we abbreviate by <IMG WIDTH="55" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img15.gif"
+ ALT="$\bold y = \bold X \bold b$">.So we can choose between
+<IMG WIDTH="55" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img15.gif"
+ ALT="$\bold y = \bold X \bold b$">and
+<IMG WIDTH="53" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img8.gif"
+ ALT="$\bold y=\bold B\bold x$">.In one case
+the output <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$">is dual to the filter <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img17.gif"
+ ALT="$\bold b$">,and in the other case
+the output <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$">is dual to the input <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$">.In applications,
+sometimes we will solve
+for <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img17.gif"
+ ALT="$\bold b$"> and sometimes for <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$">;so sometimes we will use equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#eqn:contran2">2</A>) and 
+sometimes (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#eqn:contran1">1</A>).
+<P><P>
+The program <TT>contran()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#_prog:contran"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+can be used with either
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#eqn:contran1">1</A>) or
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#eqn:contran2">2</A>),
+because the calling program can swap the <TT>xx</TT> and <TT>bb</TT> variables.
+The name <TT>contran()</TT> denotes convolution
+with ``transpose'' and with ``transient'' end effects.
+<A NAME="_prog:contran">&#160;</A> <FONT COLOR="#800080"><PRE>
+#       Convolve and correlate (adjoint convolve).
+#
+subroutine contran( adj, add, nx, xx, nb, bb, yy)
+integer ix, ib, ny, adj, add, nx,     nb
+real    xx(nx)                  # input signal
+real    bb(nb)                  # filter      (or output crosscorrelation)
+real    yy(nx+nb-1)             # filtered signal (or second input signal)
+ny = nx + nb - 1                # length of filtered signal
+call adjnull(       adj, add,         bb, nb, yy, ny)
+do ib= 1, nb {
+do ix= 1, nx {
+        if( adj == 0 )
+                yy( ib+ix-1) = yy( ib+ix-1) + xx( ix) * bb(ib)
+        else
+                bb( ib)      = bb( ib)      + xx( ix) * yy( ib+ix-1)
+        }}
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">Zero padding is the</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

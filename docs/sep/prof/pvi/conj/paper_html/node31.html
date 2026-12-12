@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTRODUCTION TO TOMOGRAPHY</TITLE>
+<META NAME="description" CONTENT="INTRODUCTION TO TOMOGRAPHY">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node33.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html387"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html379"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html388"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html">Units</A>
+<B> Up:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html380"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html">VELOCITY SPECTRA</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00180000000000000000">
+INTRODUCTION TO TOMOGRAPHY</A>
+</H1>
+<A NAME="_tomography_">&#160;</A><B>Tomography</B>
+is the reconstruction of a function from line integrals
+through the function.
+Tomography has become a routine part of medicine,
+and an experimental part of earth sciences.
+For illustration, a simple arrangement is well-to-well tomography.
+A sound source can be placed at any depth in one well
+and receivers placed at any depth in another well.
+At the sender well, we have sender depths <I>s</I>,
+and at the receiver well, we have receiver depths <I>g</I>.
+Our data is a table <I>t</I>(<I>s</I>,<I>g</I>) of traveltimes from <I>s</I> to <I>g</I>.
+The idea is to try to map the area between the wells.
+We divide the area between wells into cells in (<I>x</I>,<I>z</I>)-space.
+The map could be one of material velocities or one of absorptivity.
+The traveltime of a ray increases by adding the <EM>slownesses</EM>
+of cells traversed by the ray.
+Our model is a table <I>s</I>(<I>x</I>,<I>z</I>) of slownesses in the plane between wells.
+(Alternately, the logarithm of the amplitude of the ray is a summation
+of absorptivities of the cells traversed.)
+The pseudocode is
+<P><P>
+<PRE><TT>
+		do <I>s</I> = range of sender locations
+		do <I>g</I> = range of receiver locations
+		 		<I>z</I> = <I>z</I>(<I>s</I>) # depth of sender.
+		 		<IMG WIDTH="35" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img119.gif"
+ ALT="$\theta = \theta$">(s,g) 		 		 		# ray take-off angle.
+		 		do <I>x</I> = range from senders to receivers.
+		 		 		<IMG WIDTH="114" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img120.gif"
+ ALT="$z = z + \Delta x \tan \theta$"> # ray tracing
+		 		 		if modeling
+		 		 		 		<IMG WIDTH="200" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img121.gif"
+ ALT="$t_{sg} \eq t_{sg} + s_{xz} \ \Delta x /\cos\theta $"> 
+		 		 		else tomography
+		 		 		 		<IMG WIDTH="203" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img122.gif"
+ ALT="$s_{xz} \eq s_{xz} + t_{sg} \ \Delta x /\cos\theta $"></TT></PRE>
+<P><P>
+In the pseudocode above, we assumed that the rays were straight lines.
+The problem remains one of linear operators even if the rays curve,
+making ray tracing more complicated.
+If the solution <I>s</I>(<I>x</I>,<I>z</I>) is used to modify the ray tracing
+then the problem becomes nonlinear,
+requiring the complexities of nonlinear optimization theory.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html389"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html#SECTION00181000000000000000">
+Units</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html387"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html379"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html388"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html">Units</A>
+<B> Up:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node1.html">Adjoint operators</A>
+<B> Previous:</B> <A NAME="tex2html380"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html">VELOCITY SPECTRA</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

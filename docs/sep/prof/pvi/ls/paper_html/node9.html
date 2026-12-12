@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ITERATIVE METHODS</TITLE>
+<META NAME="description" CONTENT="ITERATIVE METHODS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html">Method of random directions</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html">Unknown input: deconvolution with</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+ITERATIVE METHODS</A>
+</H1>
+<P><P>
+The solution time for simultaneous linear equations
+grows cubically with the number of unknowns.
+There are three regimes for solution;
+which one is applicable
+depends
+on the number of unknowns <I>n</I>.
+For <I>n</I> three or less, we use analytical methods.
+We also sometimes use analytical methods on matrices of size <IMG WIDTH="35" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img92.gif"
+ ALT="$4\times 4$">if the matrix contains many zeros.
+For <I>n</I>&lt;500 we use exact numerical methods such as Gauss reduction.
+A 1988 vintage workstation solves a <IMG WIDTH="65" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img93.gif"
+ ALT="$100 \times 100$">system in a minute, but a <IMG WIDTH="81" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img94.gif"
+ ALT="$1000 \times 1000$"> system requires a week.
+At around <I>n</I>=500, exact numerical methods must be abandoned
+and <B>iterative method</B>s must be used.
+<P><P>
+An example of a geophysical problem with <I>n</I>&gt;1000 is
+a missing seismogram.
+Deciding how to handle a missing seismogram may at first
+seem like a question of missing <EM>data</EM>,
+not excess numbers of <EM>model</EM> points.
+In fitting wave-field data to a consistent model, however,
+the missing data is seen to  be just more unknowns.
+In real life we generally have not one missing seismogram, but many.
+Theory in 2-D requires that seismograms be collected along an infinite line.
+Since any data-collection activity has a start and an end,
+however, practical analysis
+must choose between falsely asserting zero data values where
+data was not collected,
+or implicitly determining values for unrecorded data
+at the ends of a survey.
+<P><P>
+A numerical technique known as the
+``<B>conjugate-gradient method</B>&quot; (<B>CG</B>)
+works well for all values of <I>n</I>
+and is our subject here.
+As with most simultaneous equation solvers,
+an exact answer (assuming exact arithmetic)
+is attained in a finite number of steps.
+And if <I>n</I> is too large to allow <I>n<SUP>3</SUP></I> computations,
+the CG method can be interrupted at any stage,
+the partial result often proving useful.
+Whether or not a partial result actually is useful
+is the subject of much research;
+naturally, the results vary from one application to the next.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+<P>
+The simple form of the CG algorithm covered here
+	is a sequence of steps.
+	In each step the minimum is found in the plane given by two vectors:
+	the gradient vector and the vector of the previous step.
+<P></TD>
+</TABLE>
+</P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html#SECTION00121000000000000000">
+Method of random directions and steepest descent</A>
+<LI><A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html#SECTION00122000000000000000">
+Conditioning the gradient</A>
+<LI><A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node12.html#SECTION00123000000000000000">
+Why steepest descent is so slow</A>
+<LI><A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html#SECTION00124000000000000000">
+Conjugate gradient</A>
+<LI><A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node14.html#SECTION00125000000000000000">
+Magic</A>
+<LI><A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node15.html#SECTION00126000000000000000">
+Conjugate-gradient theory for programmers</A>
+<LI><A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node16.html#SECTION00127000000000000000">
+First conjugate-gradient program</A>
+<LI><A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node17.html#SECTION00128000000000000000">
+Preconditioning</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html">Method of random directions</A>
+<B> Up:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html">Unknown input: deconvolution with</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

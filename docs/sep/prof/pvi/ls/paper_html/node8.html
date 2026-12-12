@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Unknown input: deconvolution with a known filter</TITLE>
+<META NAME="description" CONTENT="Unknown input: deconvolution with a known filter">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Up:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">Time domain versus frequency</A>
+<B> Previous:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html">Unknown filter</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00114200000000000000">
+Unknown input: deconvolution with a known filter</A>
+</H3>
+<P><P>
+For the unknown input problem
+we put the known filter <I>f</I><SUB><I>t</I></SUB> in a matrix of downshifted columns <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img61.gif"
+ ALT="$\bold F$">.Our statement of wishes is now to find <I>x</I><SUB><I>t</I></SUB> so that
+<IMG WIDTH="52" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img62.gif"
+ ALT="$\bold y \approx \bold F \bold x$">.We can expect to have trouble finding unknown
+filter inputs <I>x</I><SUB><I>t</I></SUB> when we are dealing with
+certain kinds of filters,
+such as bandpass filters.
+If the output is zero in a frequency band,
+we will never be able to find the input in that band
+and will need to prevent <I>x</I><SUB><I>t</I></SUB> from diverging there.
+We do this by the statement that we wish
+<IMG WIDTH="47" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img63.gif"
+ ALT="$\bold 0\approx\epsilon\,\bold x$">,where <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img64.gif"
+ ALT="$\epsilon$"> is a parameter that is small
+and whose exact size will be chosen by experimentation.
+Putting both wishes into a single, partitioned matrix equation gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="382" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img65.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ \bold 0 \  
+ \bold 0
+ \end{arra...
+ ...d F \  
+ \epsilon \ \bold I
+ \end{array} \right] 
+ \ 
+ \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+To minimize the residuals <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img66.gif"
+ ALT="$\bold r_1$"> and <IMG WIDTH="14" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img67.gif"
+ ALT="$\bold r_2$">,we can minimize the scalar
+<IMG WIDTH="125" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img68.gif"
+ ALT="$\bold r' \bold r = \bold {r'}_1\bold r_1 + \bold {r'}_2\bold r_2$">.This is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:knownfilt">&#160;</A><A NAME="eqn:knownfilt">&#160;</A><A NAME="eqn:knownfilt">&#160;</A><IMG WIDTH="319" HEIGHT="47" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img69.gif"
+ ALT="\begin{eqnarray}
+Q(\bold x', \bold x) &=& (\bold F \bold x - \bold y)' (\bold F\...
+ ... \bold y') (\bold F\bold x-\bold y)
+ + \epsilon^2 \bold x' \bold x\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+We have already solved this minimization in chapter <A HREF="#uni_paper:uni"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+in the frequency domain
+(beginning from equation&nbsp;(<A HREF="#uni_eqn:z4"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)).
+<P><P>
+Formally the solution is found just as with equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node5.html#eqn:normeq">26</A>),
+but this solution looks unappealing in practice
+because there are so many unknowns and because
+the problem can be solved much more quickly
+in the Fourier domain.
+To motivate ourselves to solve this problem in the time domain,
+we need either to find an approximate solution method that is
+much faster, or to discover that
+constraints or time-variable weighting functions
+are required in some applications.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Try other lags in&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html#eqn:2conv">19</A>) such as
+(0,1,0)' and 
+(0,0,1)'.
+Which works best?
+Why?
+<P>
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Up:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">Time domain versus frequency</A>
+<B> Previous:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html">Unknown filter</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

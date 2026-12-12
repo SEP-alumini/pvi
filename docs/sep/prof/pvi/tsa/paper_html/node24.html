@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTERPOLATION ERROR</TITLE>
+<META NAME="description" CONTENT="INTERPOLATION ERROR">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html">Blind all-pass deconvolution</A>
+<B> Up:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">Stabilizing technique</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00170000000000000000">
+INTERPOLATION ERROR</A>
+</H1>
+<B>Interpolation-error filters</B>
+<P>
+have the form
+<IMG WIDTH="265" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img22.gif"
+ ALT="$(a_{-m}, \cdots, a_{-2}, a_{-1}, 1, a_1, a_2, a_3, \cdots ,a_n)$">,where the <I>a</I><SUB><I>t</I></SUB> coefficients are adjusted to minimize the power
+in the filter output.
+IE filters have the strange characteristic that if the input spectrum
+is <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img44.gif"
+ ALT="$S(\omega)$">,then the output spectrum will tend to
+<IMG WIDTH="50" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img45.gif"
+ ALT="$S(\omega)^{-1}$">.Thus these filters tend to turn poles into zeros and vice versa.
+To see why IE filters invert the spectrum of the input,
+we only need recall the basic premise of least-squares methods,
+that the residual (the output) is orthogonal to the fitting function
+(the input at all lags except the zero lag).
+Thus, the crosscorrelation of the input and the output is an impulse.
+This can only happen if their spectra are inverses,
+which is a disaster for the overall appearance of a seismogram.
+Such drastic spectral change can be controlled in a variety of ways,
+as is true with PE filters, but with IE filters
+there seems to be little experience to build on besides my own.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html#fig:wz33ie">13</A> illustrates an interpolation-error result
+where gapping has been used to limit the color changes.<P><CENTER>
+<A NAME="fig:wz33ie">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/wz33ie.gif" width=450 ALT = "wz33ie"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/wz33ie.gif">wz33ie</A>
+<BR>
+Figure 13</STRONG> 
+	Data from the North Sea
+	(extracted from Yilmaz and Cumro dataset 33)
+	processed by interpolation error.
+	Inputs above outputs.
+	Filters displayed on the right.
+<P>
+<BR>
+ <A HREF="../Gif/wz33ie_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+I also chose the <B>gap</B> to condense the wavelet.
+You judge whether the result is successful.
+Notice also a high-frequency arrival after the diagonal lines:
+this shows that the IE filters are boosting very high frequencies
+despite the gapping.
+<P><P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html296"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html#SECTION00171000000000000000">
+Blind all-pass deconvolution</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node25.html">Blind all-pass deconvolution</A>
+<B> Up:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">Stabilizing technique</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

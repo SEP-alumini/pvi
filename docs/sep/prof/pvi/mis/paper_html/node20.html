@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>A FULLY TWO-DIMENSIONAL PE FILTER</TITLE>
+<META NAME="description" CONTENT="A FULLY TWO-DIMENSIONAL PE FILTER">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">The hope method</A>
+<B> Up:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<B> Previous:</B> <A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">Narrow-band data</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+A FULLY TWO-DIMENSIONAL PE FILTER</A>
+</H1>
+<A NAME="_two-dimensional_PEF_">&#160;</A>The prediction-error filters
+we dealt with above are not genuinely two-dimensional
+because Fourier transform over time would leave independent, 1-D,
+spatial PE filters for each temporal frequency.
+<P>
+What is a truly
+<P><B>two-dimensional prediction-error filter</B>?<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/footnode.html#457"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+This is a question we should answer
+in our quest to understand resonant signals
+aligned along various dips.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:center">11</A> shows that
+an interpolation-error filter is no substitute for a PE filter
+in one dimension.
+So we need to use special care
+in properly defining a 2-D PE filter.
+Recall the basic proof in chapter <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+(page&nbsp;<A HREF="#_white_proof_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) that
+the output of a PE filter is white.
+The basic idea is that the output residual is uncorrelated
+with the input fitting functions (delayed signals); hence,
+by linear combination,
+the <EM>output</EM> is uncorrelated with the <EM>past outputs</EM>
+(because past outputs are also linear combinations of past inputs).
+This is proven for <EM>one</EM> side of the autocorrelation,
+and the last step in the proof is to note that what is true
+for one side of the autocorrelation must be true for the other.
+Therefore, we need to extend the idea of ``past'' and ``future'' into
+the plane to divide the plane into two halves.
+Thus I generally take a 2-D PE filter to be of the form
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="160" HEIGHT="113"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img64.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{ccccccc}
+ a &a &a &a &a &a &a \  a &a &a &a ...
+ ...\  \cdot &\cdot &\cdot &\cdot &\cdot &\cdot &\cdot \end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+where ``<IMG WIDTH="2" HEIGHT="2" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img45.gif"
+ ALT="$\cdot$">'' marks the location of a zero element
+and <I>a</I> marks the location of an element that is found
+by minimizing the output power.
+Notice that for each <I>a</I>, there is a point mirrored across
+the ``1'' at the origin, and the mirrored point is not in the filter.
+Together, all the <I>a</I> locations and their mirrors cover the plane.
+Obviously the plane can be bisected in other ways,
+but this way seems a natural one for the processes we have in mind.
+<P>
+The
+<B>three-dimensional prediction-error filter</B>
+<P>
+which embodies the same concept is shown
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html#fig:3dpef">21</A>.
+<P><CENTER>
+<A NAME="fig:3dpef">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/3dpef.gif">3dpef</A>
+<BR>
+Figure 21</STRONG> 
+	Three-dimensional prediction-error filter.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/3dpef.gif" width=172 ALT = "3dpef"></TD>
+</TABLE>
+ <A HREF="../Gif/3dpef_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Can ``short'' filters be used?
+Experience shows that a significant detriment to <B>white</B>ning with a PE
+filter
+is an underlying model that is not purely a polynomial division
+because it has a convolutional (moving average) part.
+The convolutional part is especially troublesome
+when it involves serious bandlimiting,
+as does convolution with bionomial coefficients
+(for example, the Butterworth filter, discussed in chapter <A HREF="#spec_paper:spec"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+When bandlimiting occurs,
+it seems best to use a <B>gap</B>ped PE filter.
+<P>
+I have some limited experience with 2-D PE filters that suggests using 
+a gapped form like
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="210" HEIGHT="95"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img65.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{ccccccccc}
+ a &a &a &a &a &a &a &a &a \  a &...
+ ...a \  \cdot &\cdot &\cdot &1 &\cdot &\cdot &a &a &a \end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+With this kind of PE filter,
+the output traces are uncorrelated with each other,
+and the output plane is correlated with itself only
+for a short distance (the length of the gap) on the time axis.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Recall Figure&nbsp;<A HREF="#uni_fig:rufn"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Explain how to do the job properly.
+</OL>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html#SECTION00151000000000000000">
+The hope method</A>
+<LI><A NAME="tex2html261"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node22.html#SECTION00152000000000000000">
+An alternative principle for 2-D interpolation</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">The hope method</A>
+<B> Up:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<B> Previous:</B> <A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">Narrow-band data</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

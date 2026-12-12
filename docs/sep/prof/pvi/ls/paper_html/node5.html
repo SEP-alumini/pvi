@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Differentiation by a complex vector</TITLE>
+<META NAME="description" CONTENT="Differentiation by a complex vector">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">Time domain versus frequency</A>
+<B> Up:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Previous:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">Normal equations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00113000000000000000">
+Differentiation by a complex vector</A>
+</H2>
+<P><P>
+Complex numbers frequently arise in physical problems,
+particularly with Fourier series.
+Let us extend the multivariable least-squares theory
+to the use of complex-valued unknowns <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img28.gif"
+ ALT="$\bold x$">.First recall how complex numbers were handled
+with single-variable least squares,
+i.e.,&nbsp;as in the discussion leading up to equation&nbsp;(<A HREF="#uni.z5"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+Use prime, such as <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img47.gif"
+ ALT="$\bold x'$">, to denote the complex conjugate
+of the transposed vector <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img28.gif"
+ ALT="$\bold x$">.Now write the positive <B>quadratic form</B> as
+<A NAME="eqn:6-1-23">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6-1-23">&#160;</A><IMG WIDTH="478" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+Q(\bold x', \bold x) \eq
+(\bold B\bold x - \bold d)'
+(\bold ...
+ ...) \eq
+(\bold x' \bold B' - \bold d')
+(\bold B\bold x - \bold d)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+In chapter <A HREF="#uni_paper:uni"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+(after equation (<A HREF="#uni_eqn:z4"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)),
+we minimized a quadratic form <IMG WIDTH="59" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img49.gif"
+ ALT="$Q(\bar X,X)$">by setting to zero both
+<IMG WIDTH="52" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img50.gif"
+ ALT="$\partial Q/\partial \bar X$"> and <IMG WIDTH="52" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img51.gif"
+ ALT="$\partial Q/\partial X$">.We noted that only one of
+<IMG WIDTH="52" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img50.gif"
+ ALT="$\partial Q/\partial \bar X$"> and <IMG WIDTH="52" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img51.gif"
+ ALT="$\partial Q/\partial X$">is necessary
+because they are conjugates of each other.
+Now take the derivative of <I>Q</I>
+with respect to the (possibly complex, row) vector <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img47.gif"
+ ALT="$\bold x'$">.Notice that <IMG WIDTH="51" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img52.gif"
+ ALT="$\partial Q/\partial \bold x'$"> is the complex conjugate transpose
+of <IMG WIDTH="47" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img53.gif"
+ ALT="$\partial Q/\partial \bold x$">.Thus, setting one to zero sets the other also to zero.
+Setting <IMG WIDTH="81" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img54.gif"
+ ALT="$\partial Q/\partial \bold x' =\bold 0$"> gives the normal equations:
+<A NAME="eqn:6-1-24">&#160;</A><A NAME="eqn:normeq">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:normeq">&#160;</A><A NAME="eqn:6-1-24">&#160;</A><IMG WIDTH="243" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+\bold 0 \eq {\partial Q \over \partial \bold x'} \eq
+\bold B' (\bold B\bold x - \bold d)
+\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+The result is merely the complex form of
+our earlier result (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>).
+Therefore,
+differentiating by a complex vector
+is an abstract concept,
+but it gives the same set of equations
+as differentiating by each scalar component,
+and it saves much clutter.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html">Time domain versus frequency</A>
+<B> Up:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Previous:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">Normal equations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

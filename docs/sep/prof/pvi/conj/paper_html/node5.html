@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Product of operators</TITLE>
+<META NAME="description" CONTENT="Product of operators">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html121"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">Convolution end effects</A>
+<B> Up:</B> <A NAME="tex2html122"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">Zero padding is the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00113000000000000000">
+Product of operators</A>
+</H2>
+<P>
+We will look into details of Fourier transformation elsewhere.
+Here we use it as an example of any operator containing complex numbers.
+For now, we can think of Fourier transform as a square matrix <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img22.gif"
+ ALT="$\bold F$">.We denote the complex-conjugate transpose (or <B>adjoint</B>) matrix
+with a prime,
+i.e.,&nbsp;<IMG WIDTH="15" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img23.gif"
+ ALT="$\bold F'$">.The adjoint arises naturally whenever we consider energy.
+The statement that Fourier transforms conserve energy is 
+<IMG WIDTH="68" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img24.gif"
+ ALT="$\bold y'\bold y=\bold x'\bold x$"> where <IMG WIDTH="52" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img25.gif"
+ ALT="$\bold y= \bold F \bold x$">.Substituting gives <IMG WIDTH="58" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img26.gif"
+ ALT="$\bold F'\, \bold F = \bold I$"> which shows that
+the inverse matrix to Fourier transform
+happens to be the complex conjugate of the transpose of <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img22.gif"
+ ALT="$\bold F$">.<P><P>
+With Fourier transforms,
+<B>zero pad</B>ding and <B>truncation</B> are particularly prevalent.
+Most programs transform a dataset of length of 2<SUP><I>n</I></SUP>,
+whereas dataset lengths are often of length <IMG WIDTH="56" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img27.gif"
+ ALT="$m \times 100$">.The practical approach is therefore to pad given data with zeros.
+Padding followed by Fourier transformation <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img22.gif"
+ ALT="$\bold F$">can be expressed in matrix algebra as
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="186" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+{\rm Program} \eq
+\bold F \ 
+ \left[ 
+ \begin{array}
+{c}
+ \bold I \  
+ \bold 0
+ \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+According to matrix algebra, the transpose of a product,
+say <IMG WIDTH="60" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img29.gif"
+ ALT="$\bold A \bold B = \bold C$">,is the product <IMG WIDTH="72" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img30.gif"
+ ALT="$\bold C' = \bold B' \bold A'$"> in reverse order.
+So the adjoint program is given by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="221" HEIGHT="29"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img31.gif"
+ ALT="\begin{displaymath}
+{\rm Program'} \eq
+ \left[ 
+ \begin{array}
+{cc}
+ \bold I & \bold 0
+ \end{array} \right] 
+\
+\bold F'\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Thus the adjoint program
+<EM>truncates</EM> the data <EM>after</EM> the inverse Fourier transform.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html121"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html115"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">Convolution end effects</A>
+<B> Up:</B> <A NAME="tex2html122"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html116"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html">Zero padding is the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

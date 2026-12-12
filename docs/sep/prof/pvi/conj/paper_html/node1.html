@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Adjoint operators</TITLE>
+<META NAME="description" CONTENT="Adjoint operators">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node35.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Up:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Adjoint operators</H1>
+<A NAME="paper:conj">&#160;</A>
+A great many of the calculations
+we do in science and engineering
+are really matrix multiplication in disguise.
+The first goal of this chapter is to unmask the disguise
+by showing many examples.
+Second, we will illuminate
+the meaning of the <B>adjoint</B> operator (matrix transpose)
+in these many examples.
+<P><P>
+Geophysical modeling calculations
+generally use linear operators that predict data from models.
+Our usual task is to find the inverse of these calculations,
+i.e., to find models (or make maps) from the data.
+Logically, the adjoint is the first step
+and a part of all subsequent steps in this <B>inversion</B> process.
+Surprisingly, in practice the adjoint sometimes does a better job
+than the inverse!
+This is because the adjoint operator tolerates imperfections
+in the data and does not demand that the data provide full information.
+<P><P>
+Using the methods of this chapter,
+you will find that
+once you grasp the relationship between operators in general
+and their adjoints,
+you can have the adjoint just
+as soon as you have learned how to code
+the modeling operator.
+<P><P>
+If you will permit me a poet's license with words,
+I will offer you the following table
+of <B>operator</B>s and their <B>adjoint</B>s:
+<PRE><TT>
+		matrix multiply 		conjugate-transpose matrix multiply
+		convolution 		crosscorrelation
+		stretching 		squeezing
+		zero padding 		truncation
+		causal integration 		anticausal integration
+		add functions 		do integrals
+		plane-wave superposition 		slant stack / beam forming
+		superposing on a curve 		summing along a curve
+		upward continuation 		downward continuation
+		diffraction modeling 		imaging by migration
+		hyperbola modeling 		CDP stacking
+		ray tracing 		<B>tomography</B>       
+</TT></PRE>
+<P><P>
+The left column above is often called ``<B>modeling</B>,&quot;
+and the adjoint operators on the right are often
+used in ``data <B>processing</B>.&quot;
+<P><P>
+When the adjoint operator is
+<EM>not</EM>
+an adequate approximation to the inverse,
+then you apply the techniques of fitting and optimization
+which require iterative use of the
+modeling operator and its adjoint.
+<P><P>
+The adjoint operator is sometimes called
+the ``<B>back projection</B>&quot; operator
+because information propagated in one direction (earth to data) is projected
+backward (data to earth model).
+With complex-valued operators the transpose and complex conjugate
+go together and in Fourier analysis, taking the complex conjugate
+of <IMG WIDTH="56" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img1.gif"
+ ALT="$\exp(i\omega t)$"> reverses the sense of time.
+Still assuming poetic license,
+I will say that adjoint operators
+<EM>undo</EM>
+the time and phase shifts of modeling operators.
+The inverse operator does this too,
+but it also divides out the color.
+For example, with linear interpolation high frequencies are smoothed out,
+so inverse interpolation must restore them.
+You can imagine the possibilities for noise amplification.
+That is why adjoints are safer than inverses.
+But nature determines in each application what is the best operator to use,
+whether to stop after the adjoint,
+to go the whole way to the inverse,
+or to stop part-way.
+<P><P>
+We will see that computation of the <B>adjoint</B>
+is a straightforward adjunct to the computation itself,
+and the computed adjoint should be, and generally can be,
+exact (within machine precision).
+If the application's operator is computed in an approximate way,
+we will see that it is natural and best to compute the adjoint
+with adjoint approximations.
+<P>
+Much later in this chapter is a formal definition of adjoint operator.
+Throughout the chapter we handle an adjoint operator as a matrix transpose,
+but we hardly ever write down any matrices or their transposes.
+Instead, we always prepare two subroutines,
+one that performs 
+<IMG WIDTH="54" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img2.gif"
+ ALT="$\bold y =\bold A \bold x$">and another that performs
+<IMG WIDTH="59" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img3.gif"
+ ALT="$\tilde{\bold x} =\bold A' \bold y$">,so we need a test that the two subroutines
+really embody the essential aspects of matrix transposition.
+Although the test is an elegant and useful test
+and is itself a fundamental definition,
+curiously,
+that definition helps us not one bit in constructing adjoint operators,
+so I postpone the formal definition of adjoint
+until after we have seen many examples.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html#SECTION00110000000000000000">
+FAMILIAR OPERATORS</A>
+<UL>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node3.html#SECTION00111000000000000000">
+Transient convolution</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node4.html#SECTION00112000000000000000">
+Zero padding is the transpose of truncation.</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node5.html#SECTION00113000000000000000">
+Product of operators</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html#SECTION00114000000000000000">
+Convolution end effects</A>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html#SECTION00115000000000000000">
+Kirchhoff modeling and migration</A>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html#SECTION00116000000000000000">
+Migration defined</A>
+</UL>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html#SECTION00120000000000000000">
+ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<UL>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node10.html#SECTION00121000000000000000">
+What is an adjoint operator?</A>
+</UL>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html#SECTION00130000000000000000">
+NORMAL MOVEOUT AND OTHER MAPPINGS</A>
+<UL>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node12.html#SECTION00131000000000000000">
+Nearest-neighbor interpolation</A>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node13.html#SECTION00132000000000000000">
+A family of nearest-neighbor interpolations</A>
+<UL>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node14.html#SECTION00132100000000000000">
+Looping over input space</A>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node15.html#SECTION00132200000000000000">
+Looping over output space</A>
+</UL>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#SECTION00133000000000000000">
+Formal inversion</A>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html#SECTION00134000000000000000">
+Nearest-neighbor NMO</A>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node18.html#SECTION00135000000000000000">
+Stack</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node19.html#SECTION00136000000000000000">
+Pseudoinverse to nearest-neighbor NMO</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html#SECTION00137000000000000000">
+Null space and inconsistency</A>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node21.html#SECTION00138000000000000000">
+NMO with linear interpolation</A>
+</UL>
+<LI><A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html#SECTION00140000000000000000">
+DERIVATIVE AND INTEGRAL</A>
+<UL>
+<LI><A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node23.html#SECTION00141000000000000000">
+Adjoint derivative</A>
+</UL>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node24.html#SECTION00150000000000000000">
+CAUSAL INTEGRATION RECURSION</A>
+<UL>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node25.html#SECTION00151000000000000000">
+Readers' guide</A>
+</UL>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node26.html#SECTION00160000000000000000">
+UNITARY OPERATORS</A>
+<UL>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node27.html#SECTION00161000000000000000">
+Meaning of B'B</A>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node28.html#SECTION00162000000000000000">
+Unitary and pseudounitary transformation</A>
+<LI><A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node29.html#SECTION00163000000000000000">
+Pseudounitary NMO with linear interpolation</A>
+</UL>
+<LI><A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node30.html#SECTION00170000000000000000">
+VELOCITY SPECTRA</A>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node31.html#SECTION00180000000000000000">
+INTRODUCTION TO TOMOGRAPHY</A>
+<UL>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node32.html#SECTION00181000000000000000">
+Units</A>
+</UL>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node33.html#SECTION00190000000000000000">
+STOLT MIGRATION</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node34.html#SECTION001100000000000000000">
+References</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Up:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The plane-wave destructor</TITLE>
+<META NAME="description" CONTENT="The plane-wave destructor">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html340"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html332"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">Moving windows for nonstationarity</A>
+<B> Up:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<B> Previous:</B> <A NAME="tex2html333"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00161000000000000000">
+The plane-wave destructor</A>
+</H2>
+<P><A NAME="_PWD_">&#160;</A>A plane wave in a wave field <I>u</I>(<I>t</I>,<I>x</I>)=<I>u</I>(<I>t</I>-<I>px</I>) with stepout <I>p</I>
+can be extinguished with a partial differential operator,
+which we write as a matrix <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img76.gif"
+ ALT="$\bold A$">, where
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:destruct">&#160;</A><A NAME="eqn:destruct">&#160;</A><A NAME="eqn:destruct">&#160;</A><IMG WIDTH="317" HEIGHT="58" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img77.gif"
+ ALT="\begin{eqnarray}
+0& \quad\approx\quad v(t,x) =&
+\left( {\partial \over \partial ...
+ ... \bold 0& \quad\approx\quad \bold v =\quad & \bold A \quad \bold u\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+The parameter <I>p</I> is called the ``wavenumber&quot; or ``<B>Snell parameter</B>,&quot;
+and |<I>p</I>| can take on any value less than 1/<I>v</I>,
+where <I>v</I> is the medium velocity.
+The angle of propagation of the wave is <IMG WIDTH="66" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img78.gif"
+ ALT="$\sin\theta = pv$">.<P><P>
+We need a method of discretization
+that allows the mesh for <I>du</I>/<I>dt</I> to overlay exactly <I>du</I>/<I>dx</I>.
+To this end
+I chose to represent
+the <I>t</I>-derivative by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="584" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+{du \over dt}
+\quad \approx \quad
+{1\over 2}
+\left(
+{u(t+\De...
+ ...t+\Delta t,x+\Delta x) - u(t,x+\Delta x)\over \Delta t}
+\right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+and the <I>x</I>-derivative by an analogous expression
+with <I>t</I> and <I>x</I> interchanged.
+Now the difference operator <IMG WIDTH="57" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img80.gif"
+ ALT="$\delta_x +p_i\delta_t$">is a two-dimensional filter
+that fits on a <IMG WIDTH="34" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img81.gif"
+ ALT="$2\times 2$"> differencing star.
+As a matrix operation,
+this two-dimensional convolution is denoted <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img76.gif"
+ ALT="$\bold A$">.(More details about finite differencing can be found in IEI.)
+<P><P>
+The program <TT>wavekill1()</TT> applies the operator
+<IMG WIDTH="61" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img82.gif"
+ ALT="$a \delta_x +p\delta_t$">,which can be specialized to the operators
+<IMG WIDTH="12" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img83.gif"
+ ALT="$\delta_x$">, 
+<IMG WIDTH="10" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img84.gif"
+ ALT="$\delta_t$">,<IMG WIDTH="57" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img80.gif"
+ ALT="$\delta_x +p_i\delta_t$">.<A NAME="_prog:wavekill1">&#160;</A> <FONT COLOR="#800080"><PRE>
+#   vv = (aa Dx + pp Dt) uu
+#
+subroutine wavekill1( aa, pp,    n1,n2,uu,  vv )
+integer i1,i2,                      n1,n2
+real aa, pp, s11, s12, s21, s22, uu(n1,n2), vv( n1-1,  n2-1)
+s11 = -aa-pp;   s12 = aa-pp
+s21 = -aa+pp;   s22 = aa+pp
+call null(                                  vv,(n1-1)*(n2-1))
+do i1= 1, n1-1 {                # vv is one point shorter than uu on both axes.
+do i2= 1, n2-1 {
+        vv(i1,i2) = vv(i1,i2) +
+                uu(i1  ,i2) * s11 + uu(i1  ,i2+1) * s12 +
+                uu(i1+1,i2) * s21 + uu(i1+1,i2+1) * s22
+        }}
+return; end
+</PRE></FONT>
+ I carefully arranged the side boundaries so that the filter never
+runs off the sides of the data.
+Thus the output is shorter than the input by one point on
+both the <I>t</I>-axis and the <I>x</I>-axis.
+The reason for using these side boundaries is that large datasets
+can be chopped into independent sections
+without the boundaries themselves
+affecting the result.
+By chopping a large dataset into sections,
+we can handle curved events as <B>piecewise linear</B>.
+<P><P>
+When only one wave is present and the data is adequately sampled,
+then finding the best value of <I>p</I> is a single-parameter, 
+linear least-squares problem.
+Let <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img85.gif"
+ ALT="$\bold x$"> be an abstract vector whose components are values of
+<IMG WIDTH="42" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img86.gif"
+ ALT="$\partial u / \partial x$"> taken on a mesh in (<I>t</I>,<I>x</I>).
+Likewise, let <IMG WIDTH="6" HEIGHT="10" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img87.gif"
+ ALT="$\bold t$"> contain <IMG WIDTH="40" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img88.gif"
+ ALT="$\partial u / \partial t$">.Since we want <IMG WIDTH="76" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img89.gif"
+ ALT="$\bold x +p\, \bold t \approx \bold 0$">,we minimize the quadratic function of <I>p</I>,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="236" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img90.gif"
+ ALT="\begin{displaymath}
+Q(p) \eq 
+(\bold x +p\, \bold t) \cdot
+(\bold x +p\, \bold t)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+by setting to zero the derivative.  We get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="121" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img91.gif"
+ ALT="\begin{displaymath}
+p \eq - \ {\bold x \cdot \bold t \over \bold t \cdot \bold t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+Since data will not always fit the model very well,
+it may be helpful to have some
+way to measure how good the fit is.
+I suggest
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="265" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img92.gif"
+ ALT="\begin{displaymath}
+C^2 \eq
+1 \ -\
+{ (\bold x +p\, \bold t) \cdot
+ (\bold x +p\, \bold t)
+ \over
+ \bold x \cdot \bold x}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+which,
+on inserting <IMG WIDTH="128" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img93.gif"
+ ALT="$p=-(\bold x \cdot \bold t)/(\bold t \cdot \bold t)$">,leads to <I>C</I>,
+where
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="179" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img94.gif"
+ ALT="\begin{displaymath}
+C \eq 
+{ \bold x \cdot \bold t
+ \over \sqrt{
+ (\bold x \cdot \bold x)
+ (\bold t \cdot \bold t)
+ }
+}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+is known as the ``<B>normalized correlation</B>.''
+<A NAME="_normalized_correlation_">&#160;</A>The program for this calculation is straightforward.
+I named the program <TT>puck()</TT> to denote
+<EM>picking</EM> on a contin<EM>uu</EM>m.<A NAME="_prog:puck">&#160;</A> <FONT COLOR="#800080"><PRE>
+# measure coherency and dip, and compute residual  res = (Dx + p Dt) uu
+#
+subroutine puck ( n1, n2, uu, coh, pp, res )
+integer i1, i2,   n1, n2
+real    uu(n1,n2), res(n1,n2), xx, xt, tt, coh, pp
+temporary real dx(n1,n2-1), dt(n1-1,n2-1)
+call wavekill1( 1., 0.,  n1,n2 , uu, dx)
+call wavekill1( 0., 1.,  n1,n2 , uu, dt)
+xx = 1.e-30; tt = 1.e-30; xt = 0.
+do i1= 1, n1-1 {
+do i2= 1, n2-1 {
+        xt = xt + dt(i1,i2) * dx(i1,i2)
+        tt = tt + dt(i1,i2) * dt(i1,i2)
+        xx = xx + dx(i1,i2) * dx(i1,i2)
+        }}
+coh = sqrt((xt/tt)*(xt/xx))
+pp  =  - xt/tt 
+call wavekill1( 1., pp,  n1,n2 , uu, res)
+return; end
+</PRE></FONT>
+<P><P>
+Finally and parenthetically,
+an undesirable feature of the
+plane-wave destructor method
+is that the residual <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img5.gif"
+ ALT="$\bold v$">has no particular relation to the data <IMG WIDTH="10" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img95.gif"
+ ALT="$\bold u$">,unlike in time-series analysis--see chapter <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Another disadvantage, well known to people who routinely work
+with finite-difference solutions to partial differential equations,
+is that for short wavelengths
+a difference operator is not the same as a differential operator;
+thereby the numerical value of <I>p</I> is biased.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html340"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html332"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node28.html">Moving windows for nonstationarity</A>
+<B> Up:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<B> Previous:</B> <A NAME="tex2html333"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node26.html">DIP PICKING WITHOUT DIP</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

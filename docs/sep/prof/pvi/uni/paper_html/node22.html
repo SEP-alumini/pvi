@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Deconvolution with an unknown filter</TITLE>
+<META NAME="description" CONTENT="Deconvolution with an unknown filter">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">Explicit model for noise</A>
+<B> Up:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">Example of deconvolution with</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00144000000000000000">
+Deconvolution with an unknown filter</A>
+</H2>
+<P>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>) solves <I>Y</I>=<I>XF</I> for <I>X</I>,
+giving the solution for what is called
+``the deconvolution problem with a known wavelet <I>F</I>.&quot;
+We can also use <I>Y</I>=<I>XF</I> when the filter <I>F</I> is unknown,
+but the input <I>X</I> and output <I>Y</I> are given.
+Here stabilization might not be needed
+but would be necessary if the input and output
+did not fill the frequency band.
+Taking derivatives as above,
+but with respect to <I>F</I> instead of <I>X</I>,
+gives again equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>) with <I>X</I> and <I>F</I> interchanged:
+<A NAME="eqn:stabfilt">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:stabfilt">&#160;</A><IMG WIDTH="228" HEIGHT="46"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img63.gif"
+ ALT="\begin{displaymath}
+F(\omega) \eq
+{ \overline{X(\omega)} \ Y(\omega) \over 
+\overline{X(\omega)} X(\omega) \ +\ \epsilon^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html290"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html">Explicit model for noise</A>
+<B> Up:</B> <A NAME="tex2html291"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html">Example of deconvolution with</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>2-D interpolation before aliasing</TITLE>
+<META NAME="description" CONTENT="2-D interpolation before aliasing">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">2-D INTERPOLATION BEYOND ALIASING</A>
+<B> Up:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node11.html">Summary of 1-D missing-data</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+2-D interpolation before aliasing</A>
+</H2>
+A traditional method of data interpolation on a regular mesh
+is a four-step procedure:
+(1) set zero values at the points to be interpolated;
+(2) Fourier transform;
+(3) set to zero the high frequencies;
+and
+(4) inverse transform.
+This is a fine method and is suitable for many applications
+in both one dimension and higher dimensions.
+Where the method falls down is where more is needed than simple
+interlacing--for example,
+when signal values are required beyond the ends of
+the data sample.
+The simple Fourier method of interlacing also loses its applicability
+when known data is irregularly distributed.
+An example of an application in two dimensions of the methodology
+of this section is given in the section on tomography
+beginning on page&nbsp;<A HREF="#tomography_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">2-D INTERPOLATION BEYOND ALIASING</A>
+<B> Up:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node11.html">Summary of 1-D missing-data</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

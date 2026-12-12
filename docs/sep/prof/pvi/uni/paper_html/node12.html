@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Estimating the noise variance</TITLE>
+<META NAME="description" CONTENT="Estimating the noise variance">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">Colored noise</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">Solution by weighting functions</A>
+<B> Previous:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html">Nonuniqueness and instability</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00122400000000000000">
+Estimating the noise variance</A>
+</H3>
+<A NAME="whatalpha">&#160;</A>
+<P><P>
+Choosing <IMG WIDTH="15" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img26.gif"
+ ALT="$\sigma^2$"> is a subjective matter;
+or at least how we choose <IMG WIDTH="15" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img26.gif"
+ ALT="$\sigma^2$">could be the subject of a lengthy philosophical analysis.
+Perhaps that is why so much of the literature ignores this question.
+Without any firm theoretical basis,
+I chose <IMG WIDTH="15" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img27.gif"
+ ALT="$\vert\sigma \vert$"> to be approximately the noise level.
+I estimated this as follows.
+<P><P>
+The simplest method of choosing <IMG WIDTH="15" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img26.gif"
+ ALT="$\sigma^2$">is to find the average <I>v<SUP>2</SUP></I> in the plane
+and then choose some arbitrary fraction of it, say 10% of the average.
+Although this method worked in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html#fig:reswait">2</A>, I prefer another.
+I chose <IMG WIDTH="15" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img26.gif"
+ ALT="$\sigma^2$"> to be the <B>median</B> value of <I>v<SUP>2</SUP></I>.
+(In other words, we conceptually
+prepare a list of the numbers <I>v<SUP>2</SUP></I>;
+then we sort the list from smallest to largest;
+and finally we choose the value in the middle.
+In reality, median calculation is quicker than sorting.)
+<P><P>
+Notice that Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html#fig:reswait">2</A> uses more initial crosstalk
+than Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node6.html#fig:uniform">1</A>.
+Without the extra crosstalk I found that
+the first iteration worked so well,
+the second one was not needed.
+Thus I could not illustrate the utility of nonlinear estimation
+without more crosstalk.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node13.html">Colored noise</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">Solution by weighting functions</A>
+<B> Previous:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node11.html">Nonuniqueness and instability</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

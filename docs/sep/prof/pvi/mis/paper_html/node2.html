@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTRODUCTION TO ALIASING</TITLE>
+<META NAME="description" CONTENT="INTRODUCTION TO ALIASING">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html">Relation of missing data</A>
+<B> Up:</B> <A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<B> Previous:</B> <A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+INTRODUCTION TO ALIASING</A>
+</H1>
+<P><P>
+In its simplest form,
+the Nyquist condition says that
+we can have no frequencies higher than two points per wavelength.
+In migration, this is a strong constraint on data collection.
+It seems there is no escape.
+Yet, in applications dealing with a CMP gather
+(such as in Figure&nbsp;<A HREF="#conj_fig:stretch"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> or <A HREF="#conj_fig:stack"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+we see data with spatial frequencies that exceed Nyquist
+and we are not bothered, because after NMO,
+these frequencies are OK.
+Nevertheless, such data is troubling because
+it breaks many of our conventional programs,
+such as downward continuation with finite differences
+or with Fourier transforms.
+(No one uses focusing for <B>stacking</B>.)
+Since NMO defies the limitation imposed
+by the simple statement of the Nyquist condition,
+we revise the condition to say that
+the real limitation is on the spectral bandwidth,
+not on the maximum frequency.
+Mr.&nbsp;Nyquist does not tell us where that bandwidth must be located.
+Further, it seems that precious bandwidth <EM>need not be contiguous.</EM>
+The signal's spectral band can be split into pieces
+and those pieces positioned in different places.
+Fundamentally, the issue is whether the total bandwidth exceeds Nyquist.
+Noncontiguous Nyquist bands are depicted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node2.html#fig:nytutor">1</A>.<P><CENTER>
+<A NAME="fig:nytutor">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/nytutor.gif">nytutor</A>
+<BR>
+Figure 1</STRONG> 
+	Hypothetical spatial frequency bands.
+	Top is typical.
+	Middle for data skewed with <IMG WIDTH="71" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img1.gif"
+ ALT="$\tau=t-px$">.	Bottom depicts data with wave arrivals
+	from three directions.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/nytutor.gif" width=225 ALT = "nytutor"></TD>
+</TABLE>
+ <A HREF="../Gif/nytutor_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/nytutor_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/nytutor_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/nytutor_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/nytutor_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+Noncontiguous bandwidth arises naturally with
+two-dimensional data where there are several plane waves present.
+There the familiar spatial Nyquist limitation 
+oversimplifies real life because the plane waves link time and space.
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+<P>
+The spatial Nyquist frequency need not limit
+	the analysis of seismic data
+	because the plane-wave model links space with time.
+<P></TD>
+</TABLE>
+</P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html#SECTION00111000000000000000">
+Relation of missing data to inversion</A>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node4.html#SECTION00112000000000000000">
+My model of the world</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node3.html">Relation of missing data</A>
+<B> Up:</B> <A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<B> Previous:</B> <A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node1.html">Missing-data restoration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

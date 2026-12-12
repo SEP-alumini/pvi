@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Migration defined</TITLE>
+<META NAME="description" CONTENT="Migration defined">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<B> Up:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html">Kirchhoff modeling and migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00116000000000000000">
+Migration defined</A>
+</H2>
+``<B>Migration</B>'' is a word in widespread use in reflection seismology
+to define any data-processing program
+that converts a data plane to an image.
+IEI offers several descriptive definitions of migration.
+Here I offer you a mathematical definition
+of a migration operator:
+given any (<B>diffraction</B>) <B>modeling</B> operator <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img5.gif"
+ ALT="$\bold B$">,its adjoint <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img34.gif"
+ ALT="$\bold B'$"> defines a migration operator.
+This raises the interesting question,
+what is the inverse to <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img5.gif"
+ ALT="$\bold B$">,and how does it differ from the adjoint <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img34.gif"
+ ALT="$\bold B'$">?
+<P><P>
+An adjoint operator is not the same as an inverse operator.
+Most people think of migration as the <EM>inverse</EM> of modeling,
+but mathematically it is the <EM>adjoint</EM> of modeling.
+In many wave-propagation problems,
+<IMG WIDTH="29" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img35.gif"
+ ALT="$\bold B^{-1}$"> and <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img34.gif"
+ ALT="$\bold B'$"> are nearly the same.
+A formula for <IMG WIDTH="29" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img35.gif"
+ ALT="$\bold B^{-1}$">(from (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#eqn:interpinv">14</A>)) is
+<IMG WIDTH="126" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img36.gif"
+ ALT="$\bold B^{-1}=(\bold B' \bold B)^{-1}\bold B'$">.So the difference between <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img34.gif"
+ ALT="$\bold B'$"> and <IMG WIDTH="29" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img35.gif"
+ ALT="$\bold B^{-1}$"> is
+in the factor <IMG WIDTH="29" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img37.gif"
+ ALT="$\bold B' \bold B$">.Theoreticians that work in the continuum
+find something like <IMG WIDTH="29" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img37.gif"
+ ALT="$\bold B' \bold B$"> in the form of
+a weighting function in the physical domain or
+a weighting function in the spectral domain or both.
+Since it is merely a weighting function, it
+is not very exciting to practitioners who are accustomed
+to weighting functions in both domains for other purposes,
+principally for enhancing data display.
+Indeed, it could be a pitfall to introduce
+the weighting function of inversion, because
+it could interfere with the data display.
+The opportunity that I see for inversion lies
+in practice where
+<IMG WIDTH="29" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img37.gif"
+ ALT="$\bold B' \bold B$"> is quite far from an identity matrix
+for another reason--that data is not a continuum
+and has aliasing, truncation, and noise.
+<P><P>
+A curious aspect of migration arises from the 
+reflection <B>amplitude versus offset</B> (<B>AVO</B>) along the hyperbola.
+The effect of changing AVO is to change the dip filtering.
+Notice that effort expended to get the correct AVO
+in the modeling operator affects the migration operator
+(the adjoint)
+without necessarily making it closer to the inverse.
+It is a <B>pitfall</B> to imagine that carefully constructing the correct
+amplitude versus offset in a diffraction operator will make
+the corresponding migration operator more effective.
+The question of whether an inverse operator
+is better than an adjoint has no simple answer; its answer
+depends on circumstances.
+So the phrase ``true amplitude migration''
+has questionable meaning.
+<P><P>
+You might look at the Kirchhoff migration code above and ask,
+what is the modelling matrix that is transposed?
+We don't see it.
+We started by defining ``adjoint operator'' as the transpose of a matrix,
+but now we seem to be defining it by a certain programming style.
+The abstract vector for Kirchhoff migration
+is packed with data values from a two-dimensional (<I>t</I>,<I>x</I>)-plane.
+The abstract matrix is hard to visualize.
+How can we know whether we have defined the adjoint operator correctly?
+The answer is given next by the dot-product test.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<B> Up:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node7.html">Kirchhoff modeling and migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

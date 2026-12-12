@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>CG METHODOLOGY</TITLE>
+<META NAME="description" CONTENT="CG METHODOLOGY">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html">Programming languages and this</A>
+<B> Up:</B> <A NAME="tex2html263"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">Synthetics</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+CG METHODOLOGY</A>
+</H1>
+<P><P>
+The conjugate-gradient method is really a family of methods.
+Mathematically these algorithms all converge
+to the answer in <I>n</I> (or fewer) steps where there are <I>n</I> unknowns.
+But the various methods differ in
+numerical accuracy,
+treatment of underdetermined systems,
+accuracy in treating ill-conditioned systems,
+space requirements,
+and numbers of dot products.
+I will call the method I use in this book the ``<B>book3</B>'' method.
+I chose it for its clarity and flexibility.
+I caution you, however, that among the various CG algorithms,
+it may have the least desirable numerical properties.
+<P><P>
+The ``<B>conjugate-gradient method</B>'' was introduced
+by <B>Hestenes</B> and Stiefel in 1952.
+A popular reference book,
+``Numerical Recipes,'' cites an algorithm
+that is useful when the weighting function does not factor.
+(Weighting functions are not easy to come up with in practice, and
+I have not found any examples of
+<B>nonfactorable weighting functions</B>
+yet.)
+A high-quality program with which my group has had good experience
+is the Paige and Saunders LSQR program.
+A derivative of the LSQR program has been provided by Nolet.
+A disadvantage of the <B>book3</B> method is that
+it uses more auxiliary memory vectors than other methods.
+Also, you have to tell the <B>book3</B> program how many iterations to make.
+<P><P>
+There are a number of <B>nonlinear optimization</B> codes
+that reduce to <B>CG</B> in the limit of a quadratic function.
+<P><P>
+According to Paige and Saunders,
+accuracy can be lost by explicit use of vectors
+of the form <IMG WIDTH="40" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img154.gif"
+ ALT="$\bold A'\bold A x$">,which is how the <B>book3</B> method operates.
+An algorithm with better numerical properties,
+invented by <B>Hestenes</B> and Stiefel,
+can be derived by algebraic rearrangement.
+This rearrangement
+(adapted from Paige and Saunders by Lin Zhang)
+for the problem <IMG WIDTH="57" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img155.gif"
+ ALT="${\bf A}x \approx Y$"> is
+<UL>
+<LI> Set <I>x</I>=0, <I>R</I>=<I>Y</I>, <IMG WIDTH="60" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img156.gif"
+ ALT="$g={\bf A}^\prime Y$">, <I>s</I>=<I>g</I> and <IMG WIDTH="72" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img157.gif"
+ ALT="$\gamma^-=\Vert g\Vert^2$">.<LI> For each iteration, repeat the following:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=9 ALIGN="CENTER" NOWRAP><IMG WIDTH="100" HEIGHT="191"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img158.gif"
+ ALT="\begin{eqnarraystar}
+S & = & {\bf A} s \ \alpha & = & \gamma^-/\Vert S\Vert^2 \...
+ ...gamma/\gamma^- \ \gamma^- & = & \gamma \ s & = & g + \beta s\end{eqnarraystar}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE></UL>
+where <IMG WIDTH="21" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img159.gif"
+ ALT="$\Vert v\Vert$"> stands for the <I>L<SUB>2</SUB></I> norm of vector <I>v</I>.
+<P>
+A program that implements this algorithm in a manner consistent
+with a blending of <TT>cgmeth()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node16.html#_prog:cgmeth"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+and <TT>cgstep()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node16.html#_prog:cgstep"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is <TT>hestenes()</TT>.
+<A NAME="_prog:hestenes">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine hestenes( nx,x, nr,yy,rr, aaa, niter)
+integer i, iter,     nx,   nr,            niter
+real    alpha, beta, gamma, gammam
+real    dot
+real    x(nx), yy(nr), rr(nr), aaa(nr,nx)
+temporary real g(nx), s(nx), ss(nr)
+do i= 1, nx
+        x(i) = 0.
+do i= 1, nr
+        rr(i) = yy(i)
+call matmult( 1, aaa, nx,g, nr,yy)
+do i= 1, nx
+        s(i) = g(i)
+gammam = dot(nx,g,g)
+do iter= 0, niter {
+        call matmult( 0, aaa, nx,s, nr,ss)
+        alpha = gammam / dot(nr,ss,ss)
+        do i = 1, nx
+                x(i) = x(i) + alpha*s(i)
+        do i = 1, nr
+                rr(i) = rr(i) - alpha*ss(i)
+        call matmult( 1, aaa, nx,g, nr,rr)
+        gamma = dot(nx,g,g)
+        beta = gamma / gammam
+        gammam = gamma
+        do i = 1, nx
+                s(i) = g(i) + beta*s(i)
+        }
+return; end
+</PRE></FONT>
+ I have not used the <B>Hestenes</B> and Stiefel version of the CG method
+for the tutorial programs in this book
+because
+I wish to isolate features of geophysical analysis
+from features of solution by the CG method.
+The blending of geophysical features
+with solution details
+is worsened by the combination of <B>Fortran</B> and
+this improved version of the <B>CG</B> algorithm.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html266"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html#SECTION00151000000000000000">
+Programming languages and this book</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html256"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html">Programming languages and this</A>
+<B> Up:</B> <A NAME="tex2html263"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html">Synthetics</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

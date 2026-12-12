@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Anticausality</TITLE>
+<META NAME="description" CONTENT="Anticausality">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html266"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">Inverse filters</A>
+<B> Up:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Previous:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+Anticausality</A>
+</H2>
+<P>
+Luckily, unstable filters can be made stable as follows:
+<A NAME="eqn:anti">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:anti">&#160;</A><IMG WIDTH="499" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img112.gif"
+ ALT="\begin{displaymath}
+{1 \over {1 - 2Z}} \eq
+- {1 \over 2Z} \ {1 \over 1 - {1 \ove...
+ ...r 2Z}
+\left(1 + {1 \over 2Z} + {1 \over (2Z)^2} + \cdots\right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html#eqn:anti">43</A>) is a series expansion in 1/<I>Z</I>--in
+other words,
+a series about infinity.
+It converges from <IMG WIDTH="55" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img113.gif"
+ ALT="$\vert Z\vert = \infty$"> all the way in to a circle of radius |<I>Z</I>|=1/2.
+This means that the inverse converges
+on the unit circle where it must,
+if the coefficients are to be bounded.
+In terms of filters,
+it means that the inverse filter must be one of those filters
+that responds to future inputs.
+Hence, although it is
+not physically realizable, it may be used in computer simulation.
+<P><P>
+Examining equations
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html#eqn:diverge">42</A>) and
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html#eqn:anti">43</A>),
+we see that the filter 1/(1-2<I>Z</I>) can be
+expanded into powers of <I>Z</I> in (at least) two different ways.
+Which one is correct?
+The theory of complex variables shows that,
+given a particular numerical value of <I>Z</I>,
+only one of the sums
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html#eqn:diverge">42</A>) or
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html#eqn:anti">43</A>)
+will be finite.
+We must use the finite one, and since
+we are interested in Fourier series,
+we want the numerical value |<I>Z</I>|=1
+for which the first series diverges and the second converges.
+Thus the only acceptable filter is <EM>anticausal.</EM>
+<P><P>
+The spectra plotted in 
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html#fig:diverge">11</A>
+apply to the anticausal expansion.
+Obviously the causal expansion, which is unbounded,
+has an infinite spectrum.
+<P><P>
+We saw
+that a polynomial <I>B</I>(<I>Z</I>) of degree <I>N</I> may be factored
+into <I>N</I> subsystems, and that the ordering of subsystems is unimportant.
+Suppose we have factored <I>B</I>(<I>Z</I>) and found that some of its roots lie outside
+the unit circle and some lie inside.
+We first invert the outside roots with equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html#eqn:caus">41</A>)
+and then invert the inside roots with equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node19.html#eqn:anti">43</A>).
+If there are any roots exactly on the unit circle, then we have
+a special case in which we can try either inverse,
+but neither may give a satisfactory result in practice.
+Implied zero division is nature's way of telling us that
+what we are trying to do cannot be done that way (if at all).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html266"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node20.html">Inverse filters</A>
+<B> Up:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<B> Previous:</B> <A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node18.html">INSTABILITY</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

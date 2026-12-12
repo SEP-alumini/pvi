@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Explicit model for noise</TITLE>
+<META NAME="description" CONTENT="Explicit model for noise">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">A self-fulfilling prophecy?</A>
+<B> Up:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html">Deconvolution with an unknown</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00145000000000000000">
+Explicit model for noise</A>
+</H2>
+In all the signal analysis above there was no explicit model
+for <B>noise</B>,
+but implicitly the idea of noise was there.
+Now we will recognize it and solve explicitly for it.
+This leads to what is called ``<B>linear-estimation</B> theory.&quot;
+Instead of simply <I>Y</I>=<I>FX</I>, we add noise <IMG WIDTH="37" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img64.gif"
+ ALT="$N(\omega)$">into the defining equation:
+<A NAME="eqn:model">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:model">&#160;</A><IMG WIDTH="239" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img65.gif"
+ ALT="\begin{displaymath}
+Y(\omega) \eq F(\omega)X(\omega) + N(\omega)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+To proceed we need to define the ``<B>variance</B>&quot;
+(described more fully in chapter <A HREF="#rand_paper:rand"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) as
+<A NAME="eqn:var">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:var">&#160;</A><IMG WIDTH="223" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+\sigma_X^2 \eq {1\over n} \ \sum_{j=1}^n \bar X(\omega_j)X(\omega_j)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+and likewise the noise variance <IMG WIDTH="19" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img67.gif"
+ ALT="$\sigma_N^2$">.<P><P>
+The general linear-estimation method minimizes something
+that looks like a sum of <B>relative error</B>s:
+<A NAME="eqn:quad">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:quad">&#160;</A><IMG WIDTH="233" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+Q(X,N) \eq
+{ \bar X\,X \over \sigma_X^2 } \ +\ 
+{ \bar N\,N \over \sigma_N^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+Notice that the variances put both terms of the sum
+into the same physical units.
+I have not derived equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:quad">21</A>) but stated it as reasonable:
+from it we will derive reasonable answers
+which we have already seen.
+The rationale for the minimization of&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:quad">21</A>)
+is that we want the noise to be small,
+but because we must guard against zero division in <I>X</I>=<I>Y</I>/<I>F</I>,
+we ask for <I>X</I> to be small too.
+Actually, by introducing equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:model">19</A>),
+we have abandoned the model <I>X</I>=<I>Y</I>/<I>F</I> and replaced it
+with the model <I>X</I>=(<I>Y</I>-<I>N</I>)/<I>F</I>.
+Thus, instead of thinking of falsifying <I>F</I>
+to avoid dividing by zero in <I>X</I>=<I>Y</I>/<I>F</I>,
+we now think of finding <I>N</I> so the numerator in (<I>Y</I>-<I>N</I>)/<I>X</I> vanishes
+wherever the denominator does.
+<P><P>
+By introducing
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:model">19</A>) into
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:quad">21</A>) we can eliminate either <I>N</I> or <I>X</I>.
+Eliminating <I>N</I>,
+we have
+<A NAME="eqn:quad2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:quad2">&#160;</A><IMG WIDTH="332" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img69.gif"
+ ALT="\begin{displaymath}
+Q(X) \eq
+{ \bar X\,X \over \sigma_X^2 } \ +\ 
+{ (\overline{FX-Y})(FX-Y) \over \sigma_N^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Minimizing <I>Q</I>(<I>X</I>) by setting its derivative by <IMG WIDTH="14" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img70.gif"
+ ALT="$\bar X$"> to zero gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:theory">&#160;</A><A NAME="eqn:theory">&#160;</A><A NAME="eqn:theory">&#160;</A><IMG WIDTH="216" HEIGHT="108" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img71.gif"
+ ALT="\begin{eqnarray}
+0 &=& {X \over \sigma_X^2} \ +\ {\bar F(FX-Y)\over \sigma_N^2} \ X &=& {\bar F Y \over \bar F F \ +\ {\sigma_N^2 \over \sigma_X^2}}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>)
+is the same as equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>),
+except that it gives us a numerical interpretation
+of the value of <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img34.gif"
+ ALT="$\epsilon$"> in equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#eqn:z1">12</A>).
+<P><P>
+We can find an explicit equation for the noise
+in terms of the data and filter
+by substituting
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:theory">24</A>) into
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#eqn:model">19</A>)
+and solving for <I>N</I>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html">A self-fulfilling prophecy?</A>
+<B> Up:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node18.html">HOW TO DIVIDE NOISY</A>
+<B> Previous:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html">Deconvolution with an unknown</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

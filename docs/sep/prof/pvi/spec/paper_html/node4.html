@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The quadrature filter</TITLE>
+<META NAME="description" CONTENT="The quadrature filter">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">The analytic signal</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">HILBERT TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">A Z-transform view of</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+The quadrature filter</A>
+</H2>
+<P><P>
+Beginning with a causal response,
+we switched cosines and sines in the frequency domain.
+Here we do so again, except that we interchange
+the time and frequency domains,
+getting a more physical interpretation.
+<P><P>
+A filter that converts sines into cosines is called a ``<IMG WIDTH="21" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img1.gif"
+ ALT="$90^{\circ}$">phase-shift filter&quot; or a
+``<B>quadrature filter</B>.&quot;
+<P>
+More specifically,
+if the input is <IMG WIDTH="83" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img8.gif"
+ ALT="$\cos (\omega t +\phi_1)$">,then the output should be <IMG WIDTH="129" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img9.gif"
+ ALT="$\cos(\omega t + \phi_1 - \pi /2)$">.An example is given in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node4.html#fig:hilb0">2</A>.<P><CENTER>
+<A NAME="fig:hilb0">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb0.gif">hilb0</A>
+<BR>
+Figure 2</STRONG> 
+        Input (top) filtered <BR>[2]
+        with quadrature filter
+        yields <BR>[4]  phase-shifted signal (bottom).
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb0.gif" width=225 ALT = "hilb0"></TD>
+</TABLE>
+ <A HREF="../Gif/hilb0_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Let <I>U</I>(<I>Z</I>) denote the <I>Z</I>-transform of a real signal input and
+<I>Q</I>(<I>Z</I>) denote a quadrature filter.
+Then the output signal is
+<A NAME="eqn:VQU">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:VQU">&#160;</A><IMG WIDTH="183" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+V(Z) \eq Q(Z) \ U(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+<P><P>
+Let us find the numerical values of <I>q</I><SUB><I>t</I></SUB>. 
+The time-derivative operation
+has the <IMG WIDTH="21" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img1.gif"
+ ALT="$90^{\circ}$"> phase-shifting property we need.
+The trouble with a differentiator
+is that higher frequencies are amplified
+with respect to lower frequencies.
+Recall the FT and take its time derivative:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="253" HEIGHT="80" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img11.gif"
+ ALT="\begin{eqnarray}
+b(t) & \eq & \int B(\omega) e^{-i\omega t} d\omega \ \frac{db}{dt} & \eq & \int -i\omega B(\omega) e^{-i\omega t} d\omega \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+Thus we see that time differentiation corresponds to the weight
+factor <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img12.gif"
+ ALT="$-i\omega$"> in the frequency domain.
+The weight  <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img12.gif"
+ ALT="$-i\omega$"> has the proper phase but the wrong amplitude.
+The desired weight factor is
+<A NAME="eqn:Qdef">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:Qdef">&#160;</A><IMG WIDTH="181" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img13.gif"
+ ALT="\begin{displaymath}
+Q(\omega) = {-i\omega \over \vert\omega\vert} = -i \, {\rm sgn}\,\omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+where <B>sgn</B> is the ``<B>signum</B>'' or ``sign'' function.
+Let us transform <IMG WIDTH="35" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img14.gif"
+ ALT="$Q(\omega)$"> into the domain of sampled time <I>t</I>=<I>n</I>:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=5 ALIGN="CENTER" NOWRAP><IMG WIDTH="317" HEIGHT="247" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img15.gif"
+ ALT="\begin{eqnarray}
+q_n & = & \frac{1}{2\pi} \int_{-\pi}^{\pi} Q(\omega) e^{-i\omeg...
+ ... {-2 \over \pi n} & \mbox{for $n$\space odd}
+ \end{array} \right. \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+Examples of filtering with <I>q</I><SUB><I>n</I></SUB> are given in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node4.html#fig:hilb0">2</A> and <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node4.html#fig:hilb">3</A>.
+<P><P>
+Since <I>q</I><SUB><I>n</I></SUB> does not vanish for negative <I>n</I>,
+the quadrature filter is nonrealizable
+(that is, it requires future inputs to create its present output).
+If we were discussing signals in
+continuous time rather than sampled time,
+the filter would be of the form 1/<I>t</I>,
+a function that has a singularity at <I>t</I>=0
+and whose integral over positive <I>t</I> is divergent.
+Convolution with the filter coefficients <I>q</I><SUB><I>n</I></SUB>
+is therefore painful because the infinite sequence drops off slowly.
+Convolution with the filter <I>q</I><SUB><I>t</I></SUB> is called
+``Hilbert transformation.&quot;
+<P><P><CENTER>
+<A NAME="fig:hilb">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb.gif" width=450 ALT = "hilb"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb.gif">hilb</A>
+<BR>
+Figure 3</STRONG> 
+	A Hilbert-transform pair.
+<P>
+<BR>
+ <A HREF="../Gif/hilb_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node5.html">The analytic signal</A>
+<B> Up:</B> <A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node2.html">HILBERT TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node3.html">A Z-transform view of</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

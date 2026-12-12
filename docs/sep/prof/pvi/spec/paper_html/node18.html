@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Phase delay</TITLE>
+<META NAME="description" CONTENT="Phase delay">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">Group delay</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00141000000000000000">
+Phase delay</A>
+</H2>
+Whenever we put a sinusoid into a filter, a sinusoid
+must come out.
+The only things that can change between input and output are
+the amplitude and the phase.
+Comparing a zero crossing of the input
+to a zero crossing of the output
+measures the so-called
+<B>phase</B> delay.
+To quantify this, define an input, <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img90.gif"
+ ALT="$\sin \omega t$">,and an output, <IMG WIDTH="75" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img91.gif"
+ ALT="$\sin (\omega t - \phi )$">.Then the phase delay <I>t</I><SUB><I>p</I></SUB> is found by solving
+<A NAME="eqn:1-4-1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-1">&#160;</A><IMG WIDTH="220" HEIGHT="63"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img92.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{rcl}
+\sin( \omega t - \phi ) &=& \sin \omega ...
+ ... \omega t_p \nonumber \ t_p &=& \frac{\phi}{\omega}\end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">&nbsp;&nbsp;</TD></TR>
+</TABLE>
+A problem with phase delay is that the phase can be ambiguous
+within an additive constant of <IMG WIDTH="31" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img93.gif"
+ ALT="$2\pi N$">, where <I>N</I> is any integer.
+In wave-propagation theory,
+``phase velocity&quot; is defined by
+the distance divided by the phase delay.
+There it is hoped that the <IMG WIDTH="31" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img93.gif"
+ ALT="$2\pi N$"> ambiguity can be
+resolved by observations tending to zero frequency or physical separation.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html">Group delay</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

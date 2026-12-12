@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Group delay</TITLE>
+<META NAME="description" CONTENT="Group delay">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html254"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html255"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">Group delay as a</A>
+<B> Up:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node18.html">Phase delay</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Group delay</A>
+</H2>
+A more interesting kind of delay is
+``<B>group delay</B>,&quot;
+corresponding to <B>group velocity</B> in wave-propagation theory.
+Often the group delay is nothing more than the phase delay.
+This happens when the phase delay is independent of frequency.
+But when the phase delay depends on frequency,
+then a completely new velocity, the ``group velocity,&quot; appears.
+Curiously, the group velocity is <EM>not</EM> an average of phase velocities.
+<P><P>
+The simplest analysis of group delay begins
+by defining a filter input <I>x</I><SUB><I>t</I></SUB> as
+the sum of two frequencies:
+<A NAME="eqn:1-4-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-2">&#160;</A><IMG WIDTH="196" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img94.gif"
+ ALT="\begin{displaymath}
+x_t \eq \cos \omega_1 t + \cos \omega_2 t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+By using a trigonometric identity,
+<A NAME="eqn:1-4-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-3">&#160;</A><IMG WIDTH="309" HEIGHT="59"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img95.gif"
+ ALT="\begin{displaymath}
+x_t \eq 2
+\underbrace{
+ \ \cos(\frac{\omega_1 - \omega_2}{2} t)
+}_{\rm beat}
+ \ \cos (\frac{\omega_1 + \omega_2}{2} t)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+we see that the sum of two cosines
+looks like a cosine of the average frequency
+multiplied by a cosine of half the difference frequency.
+Since the frequencies in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html#fig:beat">17</A> are taken close together,<P><CENTER>
+<A NAME="fig:beat">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/beat.gif" width=450 ALT = "beat"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/beat.gif">beat</A>
+<BR>
+Figure 17</STRONG> 
+	Two nearby frequencies beating.
+<P>
+<BR>
+ <A HREF="../Gif/beat_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+the difference frequency factor in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html#eqn:1-4-3">28</A>)
+represents a slowly variable amplitude
+multiplying the average frequency. 
+The slow (difference frequency) modulation of the higher (average)
+frequency is called
+``<B>beating</B>.''
+<P><P>
+The beating phenomenon is also called ``<B>interference</B>,'' although
+that word is deceptive.
+If the two sinusoids were two wave beams crossing one another,
+they would simply cross <EM>without</EM> interfering.
+Where they are present simultaneously, they simply add.
+<P><P>
+Each of the two frequencies could be delayed a different amount by a filter,
+so take the output of the filter <I>y</I><SUB><I>t</I></SUB> to be 
+<A NAME="eqn:1-4-4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-4">&#160;</A><IMG WIDTH="294" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img96.gif"
+ ALT="\begin{displaymath}
+y_t \eq \cos (\omega_1 t - \phi_1) + \cos (\omega_2 t - \phi_2)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+In doing this,
+we have assumed that neither frequency was attenuated.
+(The <B>group velocity</B> concept loses its simplicity and much
+of its utility in dissipative media.)
+Using the same trigonometric identity on (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html#eqn:1-4-4">29</A>)
+as we used to get (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node19.html#eqn:1-4-3">28</A>), we find that
+<A NAME="eqn:1-4-5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-5">&#160;</A><IMG WIDTH="473" HEIGHT="59"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img97.gif"
+ ALT="\begin{displaymath}
+y_t \eq 2 \ 
+ \underbrace{
+ \cos (\frac{\omega_1 - \omega_2}...
+ ...s (\frac{\omega_1 + \omega_2}{2} t - \frac{\phi_1 + \phi_2}{2})\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+Rewriting the beat factor in terms of a time delay <I>t</I><SUB><I>g</I></SUB>,
+we now have
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:1-4-6">&#160;</A><A NAME="eqn:1-4-6">&#160;</A><A NAME="eqn:1-4-6">&#160;</A><IMG WIDTH="382" HEIGHT="105" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img98.gif"
+ ALT="\begin{eqnarray}
+\cos [ \frac{\omega_1 -\omega_2}{2} (t-t_g) ] &=&
+ \cos ( \frac...
+ ...i_2 }{\omega_1 - \omega_2} \eq 
+ \frac{\Delta \phi}{\Delta \omega}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+For a continuum of frequencies, the <B>group delay</B> is
+<A NAME="eqn:group">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:group">&#160;</A><IMG WIDTH="95" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img99.gif"
+ ALT="\begin{displaymath}
+t_g \eq {d\phi \over d\omega }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html254"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html255"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node20.html">Group delay as a</A>
+<B> Up:</B> <A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node18.html">Phase delay</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

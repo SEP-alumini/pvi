@@ -1,0 +1,359 @@
+\batchmode
+\documentclass[11pt,minimal,article]{sep2e}
+\makeatletter
+\usepackage{jfc,makeidx,html}
+\makeindex
+
+\def\figdir{idraw/./../Fig}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/home/kana/sep/prof/pvi/jen}
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath12}%
+\begin{displaymath}{f(a)\ +\ f(b)\over 2}\ -\ f\left( {a + b\over 2}\right)\quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath18}%
+\begin{displaymath}{ \frac{1}{3} \, f(a)\ +\ 
+  \frac{2}{3} \, f(b)}\ -\ f\left( {
+  \frac{1}{3} a +
+  \frac{2}{3} b}\right)
+\quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline200}%
+$w_j \geq 0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline202}%
+$\textstyle {\sum_j} w_j = 1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath38}%
+\begin{displaymath}S(p_j) \eq \sum_{j=1}^N w_j f(p_j)\ -\ f\left(
+  \sum_{j=1}^N w_j p_j \right) \quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath47}%
+\begin{displaymath}Q \eq {1\over N}\sum_{i=1}^N x_i^2\ -\ \left( {1\over N}
+        \sum_{i=1}^N x_i \right)^2 \quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath54}%
+\begin{displaymath}H \eq \sum {w_i\over p_i}\ -\ {1\over \sum w_i p_i} \quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline228}%
+$f(p) = - \ln (p)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath59}%
+\begin{displaymath}G \eq -\sum w_i \ln p_i\ +\ \ln \sum w_i p_i \quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath61}%
+\begin{displaymath}{1\over N}\sum_{i=1}^N p_i \quad \geq \quad \prod_{i=1}^N p_i^{1/N}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline230}%
+$f(p)=p^\gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath67}%
+\begin{displaymath}\Gamma_\gamma \eq  \sum_{i=1}^N w_i p_i^\gamma\ -\ 
+         \left( \sum_{i=1}^N w_i p_i \right)^\gamma
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline232}%
+$\Gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline234}%
+$\gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline236}%
+$f(p)=p^{1+\epsilon}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline238}%
+$\epsilon$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath72}%
+\begin{displaymath}\sum w_i p_i^{1+\epsilon} \quad \geq \quad \left( \sum
+       w_i p_i \right)^{1+\epsilon}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath76}%
+\begin{displaymath}\ln \sum w_i p_i^{1+\epsilon} \quad \geq \quad (1+\epsilon)
+  \ln \sum w_i p_i
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath79}%
+\begin{displaymath}{d\over d\epsilon} a^u \eq {du\over d\epsilon} a^u \ln a
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline244}%
+$\epsilon=0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath83}%
+\begin{displaymath}{\sum w_i p_i \ln p_i\over \sum w_i p_i} \quad \geq \quad 
+   \ln \sum w_i p_i
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline248}%
+$\sum w p$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray86}%
+\begin{eqnarray}S'_{\rm intensive} &=&{\sum w_i p_i \ln p_i\over 
+     \sum w_i p_i}\ -\ \ln \sum w_i p_i \quad \geq \quad 0 \\S'_{\rm extensive} &=&\sum w_i p_i \ln p_i\ -\ \left(
+  \sum w_i p_i\right)\ \ln \left( \sum w_i p_i\right) \quad \geq \quad 0
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline274}%
+$\sum w_j p_j$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath101}%
+\begin{displaymath}{\sum_{j=1}^N w_j f(p_j)\over f\left( 
+   \sum_{j=1}^N w_j p_j\right) } \quad \geq \quad 1
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath106}%
+\begin{displaymath}J \eq \ln \left( \sum_j  w_j f(p_j)\right)\ -\ 
+    \ln \left[ f \left( \sum_j w_j p_j\right)
+          \right] \quad \geq \quad 0
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline280}%
+$\overline{p}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath113}%
+\begin{displaymath}0 \eq \left.
+{\partial J\over\partial p_J}
+      \right] _{p_J = \overline{p}}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath120}%
+\begin{displaymath}0 \eq {\partial J\over\partial p_J} \eq 
+  {w_J\ f_p(p_J) \over \sum w_j\ f(p_j)}\ -\ 
+  {f_p(\sum_{j=1}^N w_j p_j) w_J\over 
+   f\left( \sum w_j p_j \right) }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath125}%
+\begin{displaymath}\overline{p} \eq p_J \eq f_p^{-1} \left( e^J
+  f_p(\sum_{j=1}^N w_j p_j) \right) 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline300}%
+$f=p^\gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath134}%
+\begin{displaymath}u(\omega, t) \eq p(\omega) e(t)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray139}%
+\begin{eqnarray}S'_{\rm intensive}\ 
+&=&\ {\sum_t \sum_\omega u \ln u
+        \over \sum_t \sum_\omega u}\ -\ 
+      \ln{1\over N^2} \sum_t \sum_\omega u\ \geq\ 0 
+ \\&=&\ {\sum \sum p e(\ln p + \ln e)\over (\sum p)(\sum e)}
+   \  -\ \ln \left( {1\over N}\sum_\omega p \ 
+                    {1\over N}\sum_t      e \right) 
+ \\&=&\ {\sum e \sum p \ln p\ +\ \sum p \sum e \ln e \over
+     (\sum p) (\sum e)}\ -\ \ln {1\over N}\sum p\ -\ 
+     \ln {1\over N}\sum e  
+ \\&=&\ \left( {\sum p \ln p \over \sum p}\ -\ 
+    \ln {1\over N} \sum p \right)\ +\ \left( {\sum e \ln e
+    \over \sum e}\ -\ \ln {1\over N} \sum e \right) 
+ \\&=&\ S(p)\ +\ S(e) \geq\ 0
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray154}%
+\begin{eqnarray}G 
+&=&\ \ln {1\over N^2}\sum\sum u\ -\ 
+	{1\over N^2}\sum\sum \ln u   \\&=&\ \ln \left[ \left( {1\over N}\sum_t e \right) 
+              \left( {1\over N}\sum_\omega p \right) \right]
+  \ -\ {1\over N^2}\sum_t \sum_\omega (\ln p_\omega\ +\ 
+                                       \ln e_t)   \\&=&\ \ln\overline{e}\ +\ \ln\overline{p}\ -\ 
+    {1\over N^2}\sum_t 1_t \sum_\omega \ln p_\omega\ -\ 
+    {1\over N^2}\sum_\omega 1_\omega \sum_t \ln e_t   \\&=&\ \ln\overline{e}\ +\ \ln\overline{p}\ -\ 
+  {1\over N}\sum_\omega \ln p\ -\ {1\over N} \sum_t \ln e   \\&=&\ G(t)\ +\ G(\omega)
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+
+\end{document}

@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>An alternative principle for 2-D interpolation</TITLE>
+<META NAME="description" CONTENT="An alternative principle for 2-D interpolation">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">TOMOGRAPHY AND OTHER APPLICATIONS</A>
+<B> Up:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<B> Previous:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">The hope method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00152000000000000000">
+An alternative principle for 2-D interpolation</A>
+</H2>
+In principle,
+missing traces can be determined to simplify <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img66.gif"
+ ALT="$(\omega ,k)$">-space.
+Consider a wave field <I>P</I>
+composed of several linear events in (<I>t</I>,<I>x</I>)-space.
+A <B>contour</B> plot of energy in <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img66.gif"
+ ALT="$(\omega ,k)$">-space
+would show energy concentrations along lines of various <IMG WIDTH="56" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img67.gif"
+ ALT="$p=k/\omega$">,much like Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#fig:fk2dip">18</A>.
+Let the energy density be <IMG WIDTH="58" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img68.gif"
+ ALT="$E=\overline{P} P$">.Along contours of constant <I>E</I>,
+we should also see <IMG WIDTH="72" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img69.gif"
+ ALT="$p=dk/d\omega$">.The <B>gradient vector</B>
+(<IMG WIDTH="103" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img70.gif"
+ ALT="$\partial E / \partial \omega, \partial E / \partial k$">)is perpendicular to the contours.
+Thus the dot product of the vector <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img66.gif"
+ ALT="$(\omega ,k)$"> with the gradient
+should vanish.
+I propose to solve the <B>regression</B> that the dot product
+of the vector <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img66.gif"
+ ALT="$(\omega ,k)$">with the
+gradient of the log energy be zero,
+or, formally,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="260" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img71.gif"
+ ALT="\begin{displaymath}
+0 \quad \approx \quad
+\omega \ { \Re\ \overline{P} {\partial...
+ ...ine{P} {\partial \ \over\partial k} P
+ \over
+ \overline{P} P
+ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+The variables in the regression are the values of the missing traces.
+Obviously, the numerator and the denominator should be smoothed
+in small windows in the <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img66.gif"
+ ALT="$(\omega ,k)$">-plane.
+This makes conceptual sense but
+does not fit well with the idea of small windows
+in (<I>t</I>,<I>x</I>)-space.
+It should be good for some interesting discussions, though.
+For example, in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#fig:fk2dip">18</A>,
+what will happen where event lines cross?
+Is this formulation adequate there?
+Also, how should the Nyquist limitation on total bandwidth be expressed?
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">TOMOGRAPHY AND OTHER APPLICATIONS</A>
+<B> Up:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node20.html">A FULLY TWO-DIMENSIONAL PE</A>
+<B> Previous:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node21.html">The hope method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,251 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Finding a causal wavelet from a prescribed spectrum</TITLE>
+<META NAME="description" CONTENT="Finding a causal wavelet from a prescribed spectrum">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">Why the causal wavelet</A>
+<B> Up:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">The exponential of a</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Finding a causal wavelet from a prescribed spectrum</A>
+</H2>
+<P><P>
+To find a causal wavelet from a prescribed <B>spectrum</B>,
+we will need to form the logarithm of the spectrum.
+Since a spectrum can easily vanish,
+and since the logarithm of zero is infinite,
+there is a pitfall.
+To prepare ourselves, we first examine
+the log spectra example given in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#fig:logspec">10</A>.
+On the infinite domain, the FT of a box function is a sinc
+whose zeros become minus infinities in the logarithm.
+On the discrete domain, exact zeros may occur or not.
+The transform of a triangle is a sinc squared,
+but since this triangle was imperfectly drawn (by me),
+its transform does not go identically to zero.
+The sinc function drops off as <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$">,and sinc squared drops off as <IMG WIDTH="17" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img55.gif"
+ ALT="$\omega^2$">.We confirm this on the logarithm plot:
+sinc squared drops off <EM>twice</EM> as much.<P><CENTER>
+<A NAME="fig:logspec">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/logspec.gif">logspec</A>
+<BR>
+Figure 10</STRONG> 
+	Log spectra of a box function and a triangle function.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/logspec.gif" width=225 ALT = "logspec"></TD>
+</TABLE>
+ <A HREF="../Gif/logspec_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Now for the task of going from a spectrum to a causal wavelet.
+Take as given the spectrum of the causal wavelet <I>B</I>(<I>Z</I>).
+This means that we are not given <I>B</I>(<I>Z</I>) itself,
+but we are given <IMG WIDTH="144" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img56.gif"
+ ALT="$S(Z) = \overline{B} (1/Z) B(Z)$">.Assuming no zeros in the spectrum <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img57.gif"
+ ALT="$S(\omega )$">,it is easy to find the log of the spectrum <IMG WIDTH="60" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img58.gif"
+ ALT="$U=\ln S$">.The spectrum may be specified as <B>autocorrelation</B> coefficients
+or values on the unit circle.
+Thus,
+<A NAME="eqn:prelog">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:prelog">&#160;</A><IMG WIDTH="538" HEIGHT="23"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img59.gif"
+ ALT="\begin{displaymath}
+\overline{B}(1/Z) \, B(Z) =
+S(Z) =
+e^{\ln S(Z)} =
+e^{U(Z)} =
+e^{\overline{C}(1/Z) + C(Z)} =
+e^{\overline{C}(1/Z)} \, e^{C(Z)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+Given the spectrum <I>S</I>(<I>Z</I>) for each value on the unit circle,
+we could deduce the <B>log spectrum</B> <IMG WIDTH="107" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img60.gif"
+ ALT="$U(Z) = \ln S(Z)$"> at each point on
+<P>
+the unit circle:
+<A NAME="eqn:log">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:log">&#160;</A><IMG WIDTH="336" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img61.gif"
+ ALT="\begin{displaymath}
+U(Z) \eq
+\ln [ S(Z) ]
+\eq
+{\overline{C}(1/Z) + C(Z)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+This is the answer we have been looking for.
+Given <I>U</I>(<I>Z</I>) for all real values of <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$">, we could
+inverse transform to the time domain, obtaining
+the two-sided function <IMG WIDTH="88" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img62.gif"
+ ALT="$u_t = \bar c_{-t} + c_t$">.Setting to zero the coefficients at negative times
+eliminates <IMG WIDTH="20" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img63.gif"
+ ALT="$\bar c_{-t}$">, leaving
+just <I>c</I><SUB><I>t</I></SUB>; hence <I>C</I>(<I>Z</I>).
+And we already know that the exponential of <I>C</I>(<I>Z</I>)
+gives <I>B</I>(<I>Z</I>) with a causal <I>b</I><SUB><I>t</I></SUB>.
+This method is known as ``<B>Kolmogoroff</B> <B>spectral factorization</B>,&quot;
+after the mathematician who discovered it.
+<P><P>
+The program <TT>mpwave()</TT> below begins with a wavelet,
+forms its spectrum, and then calls <TT>kolmogoroff()</TT>
+to factor the spectrum.
+The program <TT>kolmogoroff()</TT> first takes the logarithm of the spectrum,
+then returns to the time domain and sets to zero the noncausal part.
+It returns to frequency, exponentiates, and returns to the time domain
+with a wavelet that will be proven to be <B>minimum-phase</B>.<A NAME="_prog:mpwave">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine mpwave( n, cx)       # minimum phase equivalent wavelet
+integer i,         n            # input:  cx = any wavelet
+complex cx(n)                   # output: cx = min phase wavelet
+call ftu( 1., n, cx)            #               with same spectrum.
+call scaleit( sqrt(1.*n), 2*n, cx)
+do i= 1, n
+        cx(i) = cx(i) * conjg( cx(i))
+call kolmogoroff( n, cx)
+return; end
+</PRE></FONT>
+ <A NAME="_prog:kolmogoroff">&#160;</A> <FONT COLOR="#800080"><PRE>
+subroutine kolmogoroff( n, cx)  # Spectral factorization.
+integer i,              n       # input:  cx = spectrum
+complex cx(n)                   # output: cx = min phase wavelet
+do i= 1, n
+        cx(i) = clog( cx(i) )
+call ftu( -1., n, cx);          call scaleit( sqrt(1./n), 2*n, cx)
+cx(1    ) = cx(1    ) / 2.
+cx(1+n/2) = cx(1+n/2) / 2.
+do i= 1+n/2+1, n
+        cx(i) = 0.
+call ftu( +1., n, cx);          call scaleit( sqrt(1.*n), 2*n, cx)
+do i= 1, n
+        cx(i) = cexp( cx(i))
+call ftu( -1., n, cx);          call scaleit( sqrt(1./n), 2*n, cx)
+return; end
+</PRE></FONT>
+<P>
+Between the times when negative lags are set to zero
+and positive lags are left untouched
+are two points that are scaled by half.
+The overall scaling was chosen to preserve the scale of the input wavelet.
+<P><P>
+The first test I tried on this program was the input wavelet (1,2,0,0).
+The desired result is that the wavelet should time-reverse
+itself to (2,1,0,0).
+The actual result was (1.9536, 1.0837, 0.0464, -0.0837),
+imperfect because the four-point Fourier transform
+is a summation around the unit circle, whereas
+theoretically an integration is called for.
+Therefore, better results can be obtained by padding additional zeros after
+the input wavelet.
+Also,
+you might notice that the program is designed for complex-valued signals.
+As typical of Fourier transform with single-word <B>precision</B>,
+the imaginary parts were about 10<SUP>-6</SUP> of the real parts
+instead of being precisely zero.
+<P><P>
+Some examples of <B>spectral factorization</B> are given in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#fig:example">11</A>.
+<P><P><CENTER>
+<A NAME="fig:example">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/example.gif" width=450 ALT = "example"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/example.gif">example</A>
+<BR>
+Figure 11</STRONG> 
+	Examples of log spectra and their associated minimum-phase wavelets.
+<P>
+<BR>
+ <A HREF="../Gif/example_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">Why the causal wavelet</A>
+<B> Up:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html">The exponential of a</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

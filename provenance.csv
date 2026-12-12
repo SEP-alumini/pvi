@@ -1,0 +1,5 @@
+archive,member,status,destination
+prof/pvi/jen.tar.gz,../jen/paper.tex,imported source,source/sep/prof/pvi/jen/paper.tex
+prof/pvi/jen.tar.gz,../jen/Makefile,imported source,source/sep/prof/pvi/jen/Makefile
+prof/pvi/jen.tar.gz,../jen/Cakefile,imported source,source/sep/prof/pvi/jen/Cakefile
+prof/pvi/jen.tar.gz,../jen/idraw/makefile,imported source,source/sep/prof/pvi/jen/idraw/makefile

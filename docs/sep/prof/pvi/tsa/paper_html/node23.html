@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Stabilizing technique</TITLE>
+<META NAME="description" CONTENT="Stabilizing technique">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<B> Up:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">CALCULATING ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">CALCULATING ERROR FILTERS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00161000000000000000">
+Stabilizing technique</A>
+</H2>
+Theory for
+<B>stabilizing least squares</B>,
+using equations
+(<A HREF="#uni.stabfilt"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>) and
+(<A HREF="#ls.deghost"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>),
+was described earlier in this book.
+I installed this stabilization, along with the filter determinations
+discussed in this chapter,
+but as I expected,
+stabilization in this highly overdetermined application
+showed no advantages.
+Nevertheless, it is worth seeing how stabilization is implemented,
+particularly since the changes to the program
+calling <TT>iner()</TT>
+make for more informative plots.
+<P><P>
+The input data is modified by appending a zero-padded impulse
+at the data's end.
+The output will contain the filter impulse response in that region.
+The spike size is chosen to be compatible with the data size,
+for the convenience of the plotting programs.
+The <B>weighting function</B> in the appended region
+is scaled according to how much stabilization is desired.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html#fig:wz33">12</A> shows the complete input and residual.<P><CENTER>
+<A NAME="fig:wz33">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/wz33.gif" width=450 ALT = "wz33"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/Gif/wz33.gif">wz33</A>
+<BR>
+Figure 12</STRONG> 
+	Data from the North Sea 
+	(extracted from Yilmaz and Cumro dataset 33)
+	processed by prediction error.
+	Rightmost box is weighted according to the desired stabilization.
+	The <B>truncation</B> event is weighted by zero.
+<P>
+<BR>
+ <A HREF="../Gif/wz33_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+It also illustrates the problem that output data flows beyond the length
+of the input data because of the nonzero length of the filter.
+This extra output is undoubtedly affected by the truncation of
+the data, and its energy should not be part of the energy minimization.
+Therefore it is weighted by zero.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Given a sinusoidal function <IMG WIDTH="112" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img63.gif"
+ ALT="$x_t = \cos(\omega t + \phi)$">,a three-term recurrence relationship
+predicts <I>x</I><SUB><I>t</I></SUB> from the previous two points,
+namely, <I>x</I><SUB><I>t</I></SUB> = <I>a<SUB>1</SUB></I> <I>x</I><SUB><I>t</I>-1</SUB> + <I>a<SUB>2</SUB></I> <I>x</I><SUB><I>t</I>-2</SUB>.
+Find <I>a<SUB>1</SUB></I> and <I>a<SUB>2</SUB></I> in terms of <IMG WIDTH="30" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img64.gif"
+ ALT="$\omega \Delta t$">.<font size=-1><small>HINT</small></font>: See chapter <A HREF="#zp_paper:zp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+(Notice that the coefficients depend on <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img43.gif"
+ ALT="$\omega$"> but not <IMG WIDTH="8" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img65.gif"
+ ALT="$\phi$">.)
+<LI>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html#fig:wz14">9</A> has a separate filter for each trace.
+Consider the problem of finding a single filter for all the traces.
+What is the basic operator and its adjoint?
+Assemble these operators using subroutine <TT>contrunc()</TT> <A HREF="#_prog:contrunc"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<LI>
+Examine the filters on Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html#fig:wz33">12</A>.
+Notice that, besides the pulse at the water depth,
+another weak pulse occurs at double that depth.
+Suggest a physical mechanism.
+Suggest a mechanism relating to computational approximations.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">INTERPOLATION ERROR</A>
+<B> Up:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">CALCULATING ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html">CALCULATING ERROR FILTERS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

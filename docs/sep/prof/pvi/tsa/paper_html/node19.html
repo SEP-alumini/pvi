@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Gain before or after convolution</TITLE>
+<META NAME="description" CONTENT="Gain before or after convolution">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">Meet the Toeplitz matrix</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">WEIGHTED ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node18.html">Automatic gain control</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00152000000000000000">
+Gain before or after convolution</A>
+</H2>
+It is a common but questionable practice to apply <B>AGC</B> to echo soundings
+before filter analysis.
+A better practice is first to analyze according to the laws of physics
+and only at the last stage to apply gain functions
+for purposes of statistical estimation and final display.
+Here we will examine correct and approximate ways
+of setting up deconvolution problems with gain functions.
+Then we will use CG to solve the proper formulation.
+<P><P>
+Solving problems in the time domain offers
+an advantage over the frequency domain
+because in the time domain it is easy to control
+the interval where the solution should exist.
+Another advantage of the time domain arises when
+weighting functions are appropriate.
+I have noticed that people sometimes use Fourier solutions
+inappropriately, forcing themselves to use uniform weighting
+when another weighting would work better.
+Since we look at echos, it is unavoidable that we apply gain functions.
+Weighting is always justified on the process <EM>outputs</EM>,
+but it is an approximation of unknown validity on
+the data that is <EM>input</EM> to those processes.
+I will clarify this approximation by an equation
+with two filter points and an output of four time points.
+In real-life applications, the output is typically 1000-2000 points
+and the filter 5-50 points.
+The valid formulation of a filtering problem is
+<A NAME="eqn:weighted">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:weighted">&#160;</A><IMG WIDTH="525" HEIGHT="87"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img47.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ 0 \  0 \  0 \  0
+ \end{array}...
+ ...
+ \begin{array}
+{c}
+ f_1 \  f_2
+ \end{array} \right] 
+ \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+The weights <I>w</I><SUB><I>t</I></SUB> are any positive numbers we choose.
+Typically the <I>w</I><SUB><I>t</I></SUB> are chosen so that the residual components
+are about equal in magnitude.
+<P><P>
+If, instead, the weighting function is applied to the <EM>inputs</EM>,
+we have an approximation that is somewhat different:
+<A NAME="eqn:kludge">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:kludge">&#160;</A><IMG WIDTH="390" HEIGHT="86"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ 0 \  0 \  0 \  0
+ \end{array}...
+ ... 
+ \left[ 
+ \begin{array}
+{c}
+ f_1 \  f_2
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+Comparing the weighted output-residual equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:weighted">18</A>) to
+the weighted input-data equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:kludge">19</A>), we note that
+their right-hand columns do not match.
+The right-hand column
+in&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:weighted">18</A>)
+is (0, <I>w<SUB>2</SUB></I> <I>x<SUB>1</SUB></I>, <I>w<SUB>3</SUB></I> <I>x<SUB>2</SUB></I>, <I>w<SUB>4</SUB></I> <I>x<SUB>3</SUB></I>)'
+but
+in&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:kludge">19</A>)
+is (0, <I>w<SUB>1</SUB></I> <I>x<SUB>1</SUB></I>, <I>w<SUB>2</SUB></I> <I>x<SUB>2</SUB></I>, <I>w<SUB>3</SUB></I> <I>x<SUB>3</SUB></I>)'.
+The matrix
+in&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node19.html#eqn:kludge">19</A>)
+is a simple convolution,
+so some fast solution methods are applicable.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node20.html">Meet the Toeplitz matrix</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">WEIGHTED ERROR FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node18.html">Automatic gain control</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

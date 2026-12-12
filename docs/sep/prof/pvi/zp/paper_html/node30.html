@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Notch filter</TITLE>
+<META NAME="description" CONTENT="Notch filter">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html374"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">PRECISION EXHAUSTION</A>
+<B> Up:</B> <A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00171000000000000000">
+Notch filter</A>
+</H2>
+A ``<B>notch filter</B>''
+<P>
+rejects a narrow frequency band and leaves the rest 
+of the spectrum little changed.
+The most common
+example is 60-Hz noise from power lines.
+Another is low-frequency ground roll.
+Such filters can easily be made using a slight variation
+on the all-pass filter.
+In the all-pass filter,
+the pole and zero have equal (logarithmic) relative
+distances from the unit circle.
+All we need to do is
+put the zero closer to the circle.
+Indeed, there is no reason why we should not put the zero right
+on the circle:
+then the frequency at which the zero
+is located is exactly canceled
+from the spectrum of input data.
+<P>
+Narrow-band filters and sharp cutoff filters 
+should be used with caution.
+An ever-present penalty 
+for using such filters is that they do not decay rapidly in time.
+Although this may not present problems in some applications,
+it will certainly do so in others.
+Obviously, if the data-collection
+duration is shorter than or comparable to the impulse
+response of the narrow-band filter,
+then the transient effects
+of starting up the experiment will not have time to die out.
+Likewise, the notch should not be too narrow in a 60-Hz rejection filter.
+Even a bandpass filter (an example of which, a Butterworth
+filter, is
+implemented in chapter <A HREF="#spec_paper:spec"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+has a certain decay rate
+in the time domain which may be too slow
+for some experiments.
+In radar and in reflection seismology,
+the importance of a signal is not related to its
+strength.
+Late arriving echoes may be very weak,
+but they contain information not found in earlier
+echoes.
+If too sharp a frequency characteristic is used,
+then filter resonance from early strong arrivals
+may not have decayed enough by the time
+the weak late echoes arrive.
+<P><P>
+A curious thing about narrow-band reject filters is that when we
+look at their impulse responses,
+we always see the frequency being rejected!
+For example, look at Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html#fig:notch2">15</A>.
+The filter consists of a large spike (which contains all frequencies)
+and then a sinusoidal tail of polarity opposite to that of
+the frequency being rejected.
+<P><P><CENTER>
+<A NAME="fig:notch2">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/notch2.gif" width=450 ALT = "notch2"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/Gif/notch2.gif">notch2</A>
+<BR>
+Figure 15</STRONG> 
+	Top: a zero on the real frequency axis and a pole just above it
+	give a notch filter;
+	i.e.,&nbsp;the zeroed frequency is rejected
+	while other frequencies are little changed.
+	Bottom: the notch has been broadened
+	by moving the pole further away from the zero.
+	(This notch is at 60 Hz, assuming <IMG WIDTH="68" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img149.gif"
+ ALT="$\Delta t=.002$"> s.)
+<P>
+<BR>
+ <A HREF="../Gif/notch2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The vertical axis in the complex frequency plane in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node30.html#fig:notch2">15</A>
+is not exactly <IMG WIDTH="26" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img150.gif"
+ ALT="$\Im \omega_0$">.				  <A NAME="_zplane_">&#160;</A>Instead it is something like the logarithm of <IMG WIDTH="26" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img150.gif"
+ ALT="$\Im \omega_0$">.The logarithm is not precisely appropriate either
+because zeros may be exactly on the unit circle.
+I could not devise an ideal theory for scaling <IMG WIDTH="26" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img150.gif"
+ ALT="$\Im \omega_0$">,so after some experimentation,
+I chose
+<IMG WIDTH="178" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img151.gif"
+ ALT="$\Im\omega_0 = -(1+y^2)/(1-y^2)$">,where <I>y</I> is the vertical position in a window of vertical range 0&lt;<I>y</I>&lt;1.
+Because of the minus sign,
+the outside of the unit circle is above the <IMG WIDTH="27" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img27.gif"
+ ALT="$\Re\omega_0$"> axis,
+and the inside of the unit circle is below it.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI> Find a three-term real feedback filter to reject
+59-61 Hz on data that is sampled at 500 points/s.
+(Try for about 50% rejection at 59 and 61.)
+Where are the poles?
+What is the decay time of the filter?
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html374"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node31.html">PRECISION EXHAUSTION</A>
+<B> Up:</B> <A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

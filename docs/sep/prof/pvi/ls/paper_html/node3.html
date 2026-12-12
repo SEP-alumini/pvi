@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Inverse filter example</TITLE>
+<META NAME="description" CONTENT="Inverse filter example">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">Normal equations</A>
+<B> Up:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Previous:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Inverse filter example</A>
+</H2>
+Let us take up a simple example
+of <B>time-series analysis</B>. 
+Given the input, say <IMG WIDTH="146" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img38.gif"
+ ALT="$(\cdots ,0, 0, 2, 1,0,0,\cdots )$">, to some filter, 
+say <IMG WIDTH="76" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img39.gif"
+ ALT="$\bold f = (f_0, f_1)$">, then the output is necessarily 
+<IMG WIDTH="153" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img40.gif"
+ ALT="$\bold c = (2f_0, \, f_0 + 2f_1, \, f_1)$">. 
+To design an inverse filter,
+we would wish to have <B>bold</B>c 
+come out as close as possible to (1,  0,  0). 
+So the statement of wishes (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish2">17</A>) is
+<A NAME="eqn:2conv">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2conv">&#160;</A><IMG WIDTH="223" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img41.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ 1 \  
+ 0 \  
+ 0 \end{array} \ri...
+ ...\; \left[ 
+\begin{array}
+{c}
+ f_0 \  
+ f_1 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+The method of solution is to premultiply by
+the matrix <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img22.gif"
+ ALT="$\bold B'$">, getting
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="417" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img42.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{ccc}
+ 2 & 1 & 0 \  0 & 2 & 1 \end{ar...
+ ... 
+\left[ 
+\begin{array}
+{ccc}
+ f_0 \  f_1 \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Thus,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="218" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ 2 \  0 \end{array} \right] 
+\eq
+...
+ ...
+\; \left[ 
+\begin{array}
+{c}
+ f_0 \  f_1 \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+and the <B>inverse filter</B> comes out to be
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="361" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img44.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ f_0 \  f_1 \end{array} \right] 
+...
+ ...rray}
+{r}
+ {10 \over 21} \  -{4 \over 21} \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Inserting this value of (<I>f<SUB>0</SUB></I>,<I>f<SUB>1</SUB></I>) back into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html#eqn:2conv">19</A>)
+yields the actual output
+<IMG WIDTH="96" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img45.gif"
+ ALT="$({20 \over 21}, +{2 \over 21}, -{4 \over 21})$">,which is not a bad approximation to (1, 0, 0).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html">Normal equations</A>
+<B> Up:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Previous:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>HOW TO DIVIDE NOISY SIGNALS</TITLE>
+<META NAME="description" CONTENT="HOW TO DIVIDE NOISY SIGNALS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node25.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">Dividing by zero smoothly</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">Univariate problems</A>
+<B> Previous:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node17.html">References</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+HOW TO DIVIDE NOISY SIGNALS</A>
+</H1>
+Another univariate statistical problem arises in Fourier analysis,
+where we seek a ``best answer'' at each frequency,
+then combine all the frequencies to get a best signal.
+Thus emerges a wide family of interesting and useful applications.
+However, Fourier analysis first requires us to introduce complex numbers
+into statistical estimation.
+<P><P>
+Multiplication in the Fourier domain is convolution in the time domain.
+Fourier-domain division is time-domain deconvolution.
+In chapter <A HREF="#zp_paper:zp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> we encountered the polynomial-division feedback operation
+<I>X</I>(<I>Z</I>)=<I>Y</I>(<I>Z</I>)/<I>F</I>(<I>Z</I>).
+This division is challenging when <I>F</I> has observational error.
+By switching from the <I>Z</I>-domain to the <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img31.gif"
+ ALT="$\omega$">-domain
+we avoid needing to know if <I>F</I> is minimum phase.
+The <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img31.gif"
+ ALT="$\omega$">-domain has pitfalls too, however.
+We may find for some real <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img31.gif"
+ ALT="$\omega$"> that <IMG WIDTH="58" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img32.gif"
+ ALT="$F(Z(\omega))$"> vanishes,
+so we cannot divide by that <I>F</I>.
+Failure erupts if zero division occurs.
+More insidious are the poor results we obtain
+when zero division is avoided by a near miss.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html#SECTION00141000000000000000">
+Dividing by zero smoothly</A>
+<LI><A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node20.html#SECTION00142000000000000000">
+Damped solution</A>
+<LI><A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node21.html#SECTION00143000000000000000">
+Example of deconvolution with a known wavelet</A>
+<LI><A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node22.html#SECTION00144000000000000000">
+Deconvolution with an unknown filter</A>
+<LI><A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node23.html#SECTION00145000000000000000">
+Explicit model for noise</A>
+<LI><A NAME="tex2html253"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node24.html#SECTION00146000000000000000">
+A self-fulfilling prophecy?</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node19.html">Dividing by zero smoothly</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node1.html">Univariate problems</A>
+<B> Previous:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node17.html">References</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

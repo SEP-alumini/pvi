@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Interactive, 1-D, seismology program ed1D</TITLE>
+<META NAME="description" CONTENT="Interactive, 1-D, seismology program ed1D">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html">References</A>
+<B> Up:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<B> Previous:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">CHANGES FROM FGDP</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Interactive, 1-D, seismology program ed1D</H1>
+<P>
+The <TT>ed1D</TT> program made 23 figures for this paper book,
+many of them in chapters
+<A HREF="#dft_paper:dft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+and <A HREF="#rand_paper:rand"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+In the electronic book, the caption for
+each of those 23 figures contains a pushbutton
+that activates <TT>ed1D</TT> and initializes it to that figure.
+<TT>ed1D</TT> has a built-in tutorial that will
+enable you to operate it without this document.
+<P><P>
+<TT>ed1D</TT> is an interactive program
+that shows two one-dimensional signals
+related by various selectable mathematical transforms.
+Using a pointer, you can edit either signal
+and see the effect on the other one.
+The signals can be <B>Fourier-transform</B> pairs,
+or a wide variety of other pairs created by transformations
+such as <B>Hilbert transform</B>s, spectral <B>factorization</B>,
+autocorrelations, reflection coefficients, and impedance.
+Some of these transformations are not described in this book,
+but are described in chapter 8 of FGDP.
+<P><P>
+When you enter the program,
+you should move the pointer around the screen
+until you find the ``Tutor'' button
+and then click pointer buttons on it,
+all the while watching the message window for instructions.
+<P><P>
+You will see that there are several ways of editing a signal.
+First, you can use the pointer simply to draw the signal you wish.
+Second, you can draw a weighting function to multiply
+any signal that you have previously prepared.
+Third, there are a variety of preexisting analytic signals
+that you can use as weights.
+These mathematical weighting functions
+have two adjustable parameters, the shift and the <B>bandwidth</B>,
+which you select with the pointer.
+Watch the message window for instructions for selecting these parameters.
+<P><P>
+As long as the number of ordinates is less than about 256,
+edited changes in one domain show up immediately in both domains.
+That is good for learning.
+With more ordinates (more computational work),
+you see the changes only in the domain you are editing,
+until later, when you move the cursor into the other domain.
+<P><P>
+The number of options in this program proved confusing to beginners,
+so I commented out a few in the source code.
+See Claerbout (1988) for more details.
+For example, there is a parabolic-shaped editing tool
+that can be pushed against any signal to deform it.
+The curvature of the parabola is adjustable.
+You can reinstall the parabolic pushing tool
+by uncommenting a few lines in the control panel.
+Another example is the huge number of transformations
+that can be studied with this program:  I hid these, since
+they have no obvious interest
+and proved confusing to beginners.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html#SECTION00210000000000000000">
+References</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node8.html">References</A>
+<B> Up:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<B> Previous:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/End/paper_html/node6.html">CHANGES FROM FGDP</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

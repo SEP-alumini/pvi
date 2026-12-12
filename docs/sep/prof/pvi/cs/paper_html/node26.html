@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Matched filtering</TITLE>
+<META NAME="description" CONTENT="Matched filtering">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node25.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node27.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html322"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html316"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html323"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node27.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html317"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node25.html">Crosscorrelation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00148000000000000000">
+Matched filtering</A>
+</H2>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node26.html#fig:match">13</A> shows a
+<B>deep-water seismogram</B>
+where the bottom is unusually hard.
+The second signal is the wavelet that results from
+windowing about the first water-bottom reflection.
+Notice that the wavelet has a comparatively simple spectrum,
+its principal feature being that it vanishes at low frequencies
+and high frequencies.
+The input has a spectrum that is like that of the wavelet,
+but multiplied by a fine-toothed <B>comb</B>
+reminiscent of ``cmb5'' in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html#fig:spectra">12</A>.
+<P><CENTER>
+<A NAME="fig:match">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/Gif/match.gif" width=450 ALT = "match"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/Gif/match.gif">match</A>
+<BR>
+Figure 13</STRONG> 
+	Example of matched filtering with water-bottom reflection.
+	Top shows signals and bottom shows corresponding spectra.
+	The result was time shifted to best align with the input.
+<P>
+<BR>
+ <A HREF="../Gif/match_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/match_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/match_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/match_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/match_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+``<B>Matched filtering</B>''
+<P>
+is crosscorrelating with a wavelet.
+Equivalently, it is convolving with the time-reversed wavelet.
+Matched filtering uses <I>Y</I>(<I>Z</I>)=<I>F</I>(1/<I>Z</I>)<I>X</I>(<I>Z</I>)
+instead of <I>Y</I>(<I>Z</I>)=<I>F</I>(<I>Z</I>)<I>X</I>(<I>Z</I>).
+The third signal in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node26.html#fig:match">13</A>
+shows the data crosscorrelated with the sea-floor reflection.
+Notice that the output sea-floor reflection is symmetric
+like an <B>autocorrelation</B>
+function.
+Later bounces are
+<B>crosscorrelation</B>s,
+but they resemble the autocorrelation.
+Ideally, alternate water-bottom reflections have alternating
+<B>polarities</B>.
+From the figure you can see that matched filtering makes this idealization
+more apparent.
+An annoying feature of the matched filter is that it is
+noncausal, i.e.,&nbsp;there is an output before there is an input.
+You can see this in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node26.html#fig:match">13</A>
+just before the water-bottom reflection.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Suppose a wavelet is made up of complex numbers.
+Is the autocorrelation relation <I>s</I><SUB><I>k</I></SUB> = <I>s</I><SUB>-<I>k</I></SUB> true?
+Is <I>s</I><SUB><I>k</I></SUB> real or complex? Is <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img97.gif"
+ ALT="$S(\omega)$"> real or complex?
+<LI>
+If concepts of time and frequency are interchanged, what does 
+the meaning of spectrum become?
+<LI>
+Suggest a reason why the spectrum of the wavelet
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node26.html#fig:match">13</A> contains more low-frequency energy than
+the whole seismogram.
+<LI>
+Suggest a reason why the spectrum of the wavelet
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node26.html#fig:match">13</A> contains more high-frequency energy than
+the whole seismogram.
+</OL>
+<P><P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html322"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html320"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html316"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html323"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node27.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html321"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html317"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node25.html">Crosscorrelation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

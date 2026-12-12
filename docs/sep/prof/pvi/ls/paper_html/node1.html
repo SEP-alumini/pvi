@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Model fitting by least squares</TITLE>
+<META NAME="description" CONTENT="Model fitting by least squares">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Model fitting by least squares</H1>
+<A NAME="paper:ls">&#160;</A>
+<P><P>
+The first level of computer use in science and engineering is ``<B>modeling</B>.&quot;
+Beginning from physical principles and design ideas,
+the computer mimics nature.
+After this, the worker looks at the result and thinks a while,
+then alters the modeling program and tries again.
+The next, deeper level of computer use is that the computer itself
+examines the results of modeling and reruns the modeling job.
+This deeper level is variously called ``<B>fitting</B>&quot; or ``<B>inversion</B>.&quot;
+The term ``<B>processing</B>&quot; is also used, but it is broader,
+including the use of adjoint operators (as discussed in
+chapter
+<A HREF="#conj_paper:conj"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>).
+Usually people are more effective than computers at fitting or inversion,
+but some kinds of fitting are more effectively done by machines.
+A very wide range of methods
+comes under the heading of ``<B>least squares</B>,''
+and these methods are the topic of this chapter and
+chapters <A HREF="#tsa_paper:tsa"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> through <A HREF="#hyp_paper:hyp"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><P>
+A part of basic education in mathematics
+is the fitting of scattered points on a plane
+to a straight line.
+That is a simple example of inversion,
+a topic so grand and broad that
+some people think of learning to do inversion as simply ``learning.''
+Although I will be drawing many examples
+from my area of expertise,
+namely,
+earth soundings analysis,
+the methods presented here
+are much more widely applicable.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#SECTION00110000000000000000">
+MULTIVARIATE LEAST SQUARES</A>
+<UL>
+<LI><A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html#SECTION00111000000000000000">
+Inverse filter example</A>
+<LI><A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html#SECTION00112000000000000000">
+Normal equations</A>
+<LI><A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node5.html#SECTION00113000000000000000">
+Differentiation by a complex vector</A>
+<LI><A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html#SECTION00114000000000000000">
+Time domain versus frequency domain</A>
+<UL>
+<LI><A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html#SECTION00114100000000000000">
+Unknown filter</A>
+<LI><A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html#SECTION00114200000000000000">
+Unknown input: deconvolution with a known filter</A>
+</UL>
+</UL>
+<LI><A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html#SECTION00120000000000000000">
+ITERATIVE METHODS</A>
+<UL>
+<LI><A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node10.html#SECTION00121000000000000000">
+Method of random directions and steepest descent</A>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html#SECTION00122000000000000000">
+Conditioning the gradient</A>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node12.html#SECTION00123000000000000000">
+Why steepest descent is so slow</A>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node13.html#SECTION00124000000000000000">
+Conjugate gradient</A>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node14.html#SECTION00125000000000000000">
+Magic</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node15.html#SECTION00126000000000000000">
+Conjugate-gradient theory for programmers</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node16.html#SECTION00127000000000000000">
+First conjugate-gradient program</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node17.html#SECTION00128000000000000000">
+Preconditioning</A>
+</UL>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node18.html#SECTION00130000000000000000">
+INVERSE NMO STACK</A>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node19.html#SECTION00140000000000000000">
+MARINE DEGHOSTING</A>
+<UL>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node20.html#SECTION00141000000000000000">
+Synthetics</A>
+</UL>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node21.html#SECTION00150000000000000000">
+CG METHODOLOGY</A>
+<UL>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node22.html#SECTION00151000000000000000">
+Programming languages and this book</A>
+</UL>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node23.html#SECTION00160000000000000000">
+References</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html">MULTIVARIATE LEAST SQUARES</A>
+<B> Up:</B> <A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

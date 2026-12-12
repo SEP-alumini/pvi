@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Tent smoothing</TITLE>
+<META NAME="description" CONTENT="Tent smoothing">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html343"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html344"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">Gaussian mounds</A>
+<B> Up:</B> <A NAME="tex2html342"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">SMOOTHING IN TWO DIMENSIONS</A>
+<B> Previous:</B> <A NAME="tex2html336"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">SMOOTHING IN TWO DIMENSIONS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00161000000000000000">
+Tent smoothing</A>
+</H2>
+<P><P>
+First recall triangular smoothing in one dimension
+with subroutine <TT>triangle()</TT> <A HREF="#_prog:triangle"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+This routine is easily adapted to two dimensions.
+First we smooth in the direction of the 1-axis for all values
+of the 2-axis.
+Then we do the reverse,
+convolve on the 2-axis for all values of the 1-axis.
+Now recall that smoothing with a rectangle is especially fast,
+because we do not need to add all the points within the rectangle.
+We merely adapt a shifted rectangle by adding a point at one end
+and subtracting a point at the other end.
+In other words,
+the cost of smoothing is independent of the width of the rectangle.
+And no multiplies are required.
+To get a triangle, we smooth twice with rectangles.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node27.html#fig:pyram">11</A> shows
+the application of triangle smoothers on two pulses in a plane.
+The plane was first convolved with a triangle on the 1-axis
+and then with another triangle on the 2-axis.
+This takes each impulse and smooths it into an interesting pyramid
+that I call a tent.<P><CENTER>
+<A NAME="fig:pyram">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/Gif/pyram.gif" width=450 ALT = "pyram"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/Gif/pyram.gif">pyram</A>
+<BR>
+Figure 11</STRONG> 
+	Two impulses in two dimensions filtered with a triangle function
+	along each spatial axis.
+	Left: bird's-eye view.
+	Right: contours of constant altitude <I>z</I>.
+<P>
+<BR>
+ <A HREF="../Gif/pyram_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+The expected side-boundary effect is visible on the foreground tent.
+In the contour plot (of the same 120 by 40 mesh), we
+see that the cross section of the tent is rectangular near the base
+and diamond shaped near the top.
+The altitude of the <I>j</I>th tent face is <I>z</I> = <I>a</I>(<I>x</I>-<I>x</I><SUB><I>j</I></SUB>)(<I>y</I>-<I>y</I><SUB><I>j</I></SUB>),
+where (<I>x</I><SUB><I>j</I></SUB>, <I>y</I><SUB><I>j</I></SUB>) is the location of a corner and <I>a</I> is a scale.
+The tent surface is parabolic (like <I>z</I>=<I>x<SUP>2</SUP></I>) along <I>x</I>=<I>y</I>
+but linear along lines parallel to the axes.
+A contour of constant <I>z</I> is the (hyperbolic) curve <I>y</I> = <I>a</I>+<I>b</I>/(<I>x</I>+<I>c</I>)
+(where <I>a</I>, <I>b</I>, and <I>c</I> are different constants on each of the four faces).
+<A NAME="_2Dgauss_">&#160;</A>
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html343"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html344"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node28.html">Gaussian mounds</A>
+<B> Up:</B> <A NAME="tex2html342"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">SMOOTHING IN TWO DIMENSIONS</A>
+<B> Previous:</B> <A NAME="tex2html336"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">SMOOTHING IN TWO DIMENSIONS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

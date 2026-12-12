@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Group delay of all-pass filters</TITLE>
+<META NAME="description" CONTENT="Group delay of all-pass filters">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node23.html">PHASE OF A MINIMUM-PHASE</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node21.html">Observation of dispersive waves</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00145000000000000000">
+Group delay of all-pass filters</A>
+</H2>
+We have already discussed
+(page&nbsp;<A HREF="#_all-pass_"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+all-pass filters, i.e.,
+filters with constant unit spectra.
+They can be written as
+<IMG WIDTH="117" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img103.gif"
+ ALT="$P(Z) \overline{P}(1/Z) = 1$">.In the frequency domain, <I>P</I>(<I>Z</I>)
+can be expressed as <IMG WIDTH="34" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img104.gif"
+ ALT="$e^{i \phi (\omega)}$">, where
+<IMG WIDTH="8" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img67.gif"
+ ALT="$\phi$"> is real and is called the ``phase shift.&quot;
+Clearly, <IMG WIDTH="53" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img105.gif"
+ ALT="$P \overline{P} = 1$"> for all real <IMG WIDTH="8" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img67.gif"
+ ALT="$\phi$">.It is an easy matter to make a filter
+with any desired phase shift--we
+merely Fourier transform 
+<IMG WIDTH="34" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img104.gif"
+ ALT="$e^{i \phi (\omega)}$"> into the time domain.
+If <IMG WIDTH="30" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img106.gif"
+ ALT="$\phi(\omega)$"> is arbitrary,
+the resulting time function is likely to be two-sided.
+Since we are interested in physical processes that are causal,
+we may wonder what class of functions
+<IMG WIDTH="30" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img106.gif"
+ ALT="$\phi(\omega)$"> corresponds to one-sided time functions.
+The answer is that the <B>group delay</B>
+<IMG WIDTH="77" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img107.gif"
+ ALT="$\tau_g = d\phi / d\omega$"> of a causal <B>all-pass filter</B> must be positive.
+<P><P>
+Proof that <IMG WIDTH="72" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img108.gif"
+ ALT="$d\phi /d\omega \gt 0$"> for a causal all-pass filter
+is found in FGDP;
+there is no need to reproduce the algebra here.
+The proof begins from equation&nbsp;(<A HREF="#zp.all"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+and uses the imaginary part of the logarithm to get phase.
+Differentiation with respect to <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$"> yields a form
+that is recognizable as a spectrum and hence is always positive.
+<P><P>
+A single-pole, single-zero all-pass filter
+passes all frequency components with constant gain
+and a phase shift that can be adjusted
+by the placement of the pole.
+Taking <I>Z<SUB>0</SUB></I> near the unit circle
+causes most of the phase shift to be concentrated
+near the frequency where the pole is located.
+Taking the pole farther away causes the delay to be
+spread over more frequencies.
+Complicated phase shifts or group delays can be built up
+by cascading single-pole filters.
+<P><P>
+The above reasoning for a single-pole, single-zero all-pass filter
+also applies to many roots,
+because the phase of each will add, and
+the sum of <IMG WIDTH="108" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img109.gif"
+ ALT="$\tau_g = d\phi / d\omega \gt 0$"> will be greater than zero.
+<P><P>
+The Fourier dual to the positive group delay of a causal all-pass filter
+is that the instantaneous frequency of a certain class of analytic
+signals must be positive.
+This class of analytic signals is made up of
+all those with a constant envelope function,
+as might be approximated by field data
+after the process of automatic gain control.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Let <I>x</I><SUB><I>t</I></SUB> be some real signal.
+Let <I>y</I><SUB><I>t</I></SUB> =<I>x</I><SUB><I>t</I>+3</SUB>
+be another real signal.
+Sketch the phase as a function of frequency
+of the cross-spectrum <I>X</I>(1/<I>Z</I>)<I>Y</I>(<I>Z</I>) as
+would a computer that put all arctangents in the principal 
+quadrants <IMG WIDTH="150" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img110.gif"
+ ALT="$-\pi /2 < \arctan < \pi /2$">.Label the axis scales.
+<LI>
+Sketch the amplitude, phase, and group delay of the all-pass filter
+<IMG WIDTH="136" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img111.gif"
+ ALT="$(1 - \overline{Z_0} Z)/(Z_0 - Z)$">,where <IMG WIDTH="108" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img112.gif"
+ ALT="$Z_0 = (1 + \epsilon)e^{i\omega_0}$"> and
+<IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img113.gif"
+ ALT="$\epsilon$"> is small.
+Label important parameters on the curve.
+<LI>
+Show that the coefficients of an all-pass,
+phase-shifting filter made by cascading
+<IMG WIDTH="74" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img114.gif"
+ ALT="$(1 - \overline{Z_0} Z)/$"> (<I>Z<SUB>0</SUB></I> - <I>Z</I>) with
+<IMG WIDTH="136" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img115.gif"
+ ALT="$(1 - Z_0 Z)/(\overline{Z_0} - Z)$"> are real.
+<LI>
+A continuous signal is the impulse
+response of a continuous-time, all-pass filter.
+Describe the function in both time and
+frequency domains.
+Interchange the words ``time&quot;
+and ``frequency&quot; in your description of the function.
+What is a physical example of such a function?
+What happens to the statement,
+the group delay of an all-pass filter is positive?
+<LI>
+A graph of the group delay <IMG WIDTH="36" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img116.gif"
+ ALT="$\tau_g (\omega)$">shows <IMG WIDTH="13" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img117.gif"
+ ALT="$\tau_g$"> to be positive for all <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$">.What is the area under
+<IMG WIDTH="13" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img117.gif"
+ ALT="$\tau_g$"> in the range <IMG WIDTH="77" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img118.gif"
+ ALT="$0 < \omega < 2\pi$">?
+(<font size=-1><small>HINT</small></font>:  This is a trick question you can solve
+in your head.)
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node23.html">PHASE OF A MINIMUM-PHASE</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node17.html">PHASE DELAY AND GROUP</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node21.html">Observation of dispersive waves</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

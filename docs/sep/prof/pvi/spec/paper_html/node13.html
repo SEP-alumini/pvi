@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Relation of amplitude to phase</TITLE>
+<META NAME="description" CONTENT="Relation of amplitude to phase">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<B> Up:</B> <A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html">Pathological examples</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Relation of amplitude to phase</A>
+</H2>
+<P><P>
+As we learned from equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#eqn:log">19</A>),
+a minimum-phase function is determined completely from its spectrum.
+Thus its <B>phase</B> is determinable from its <B>spectrum</B>.
+Likewise, we will see that, except for a scale,
+the spectrum is determinable from the phase.
+<P><P>
+So far we have not discussed the fact that
+spectral factorization implicitly uses <B>Hilbert transform</B>ation.
+Somehow we simply generated a phase.
+To see how the phase arose,
+recall equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#eqn:prelog">18</A>) and (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html#eqn:log">19</A>):
+<A NAME="eqn:99">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:99">&#160;</A><IMG WIDTH="518" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img64.gif"
+ ALT="\begin{displaymath}
+S_k \ = \ e^{\ln S_k}
+ \ = \ e^{U_k}
+ \ = \ e^{ (U_k - i\Phi...
+ ... } 
+ \ = \ e^{\overline{C}_k} e^{C_k}
+ \ = \ \overline{B}_k B_k\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Where did <IMG WIDTH="16" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img65.gif"
+ ALT="$\Phi_k$"> come from?
+We took <I>U</I><SUB><I>k</I></SUB> + <I>i</I> 0 to the time domain, obtaining <I>u</I><SUB><I>t</I></SUB>.
+Then we multiplied <I>u</I><SUB><I>t</I></SUB> by a real-valued step function of time.
+This multiplication in the time domain
+is what created the phase,
+because multiplication in the time domain
+implies a convolution
+in the frequency domain.
+Recall that the Fourier transform of a real-valued step function
+arises with Hilbert transform.
+Multiplying in time with a step means that,
+in frequency, <I>U</I><SUB><I>k</I></SUB> has been convolved
+with <IMG WIDTH="102" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img66.gif"
+ ALT="$\delta_{k =0} +i \times (90^{\circ}$"> phase-shift filter).
+So <I>U</I><SUB><I>k</I></SUB> is unchanged and a phase, <IMG WIDTH="16" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img65.gif"
+ ALT="$\Phi_k$">, has been generated.
+This explanation will be somewhat clearer
+if you review the <I>Z</I>-transform approach discussed
+at the beginning of the chapter,
+because there we can see both the frequency domain
+and the time domain in one expression.
+<P><P>
+To illustrate different classes of discontinuity,
+pulse, step, and slope,
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html#fig:hilb2">13</A> shows another Hilbert-transform pair.<P><CENTER>
+<A NAME="fig:hilb2">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb2.gif" width=450 ALT = "hilb2"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/hilb2.gif">hilb2</A>
+<BR>
+Figure 13</STRONG> 
+	A Hilbert-transform pair.
+<P>
+<BR>
+ <A HREF="../Gif/hilb2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+What is the meaning of <EM>minimum-phase waveform</EM> if the
+roles of the time and frequency domains
+are interchanged?
+<LI>
+Show how to do the inverse Hilbert transform:
+given <IMG WIDTH="8" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img67.gif"
+ ALT="$\phi$">, find <I>u</I>.
+What is the interpretation of the fact that we cannot get <I>u<SUB>0</SUB></I>?
+<LI>
+Consider a model of a portion of the earth where <I>x</I> is the north 
+coordinate, +<I>z</I> represents altitude above the earth,
+and magnetic bodies are distributed in the earth, creating
+no component of 
+<B>magnetic field</B> in the east-west direction.
+We can show that the magnetic field <I>h</I> above the earth is represented by
+
+<P ALIGN="CENTER"><IMG WIDTH="349" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+\left[
+\begin{array}
+{cc}
+h_x (x, z) \  h_z (x, z) \end{arr...
+ ...t k\vert \end{array} \right] \,
+e^{ikx - \vert k\vert z} \, dk \end{displaymath}"></P>
+Here <I>F</I>(<I>k</I>) is some spatial frequency spectrum.
+<DL>
+<DT><STRONG>(a)</STRONG>
+<DD>By using Fourier transforms,
+how do you compute <I>h</I><SUB><I>x</I></SUB>(<I>x</I>, 0) from
+<I>h</I><SUB><I>z</I></SUB> (<I>x</I>, 0) and vice versa?
+<DT><STRONG>(b)</STRONG>
+<DD>Given <I>h</I><SUB><I>z</I></SUB>(<I>x</I>, 0), how do you compute <I>h</I><SUB><I>z</I></SUB>(<I>x</I>, <I>z</I>)? 
+<DT><STRONG>(c)</STRONG>
+<DD>Notice that, at <I>z</I> = 0,
+
+<P ALIGN="CENTER"><IMG WIDTH="389" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img69.gif"
+ ALT="\begin{displaymath}
+f(x) = h_z(x) + ih_x(x) = \int^{+\infty}_{-\infty} e^{ikx} F(k)\,
+(\vert k\vert + k)\, dk \end{displaymath}"></P>
+and that <I>F</I>(<I>k</I>) (|<I>k</I>| + <I>k</I>) is a one-sided function of <I>k</I>.
+With a total field magnetometer we observe that
+
+<P ALIGN="CENTER"><IMG WIDTH="198" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img70.gif"
+ ALT="\begin{displaymath}
+h^2_x (x) + h^2_z(x) = w(x) \bar w (x)\end{displaymath}"></P>
+What can you say about obtaining <I>F</I>(<I>k</I>) from this?
+<DT><STRONG>(d)</STRONG>
+<DD>How unique are <I>h</I><SUB><I>x</I></SUB>(<I>x</I>) and <I>h</I><SUB><I>z</I></SUB>(<I>x</I>) if <IMG WIDTH="59" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img71.gif"
+ ALT="$f(x) \bar f(x)$"> is given?
+</DL>
+<LI>
+Test this idea:
+write code to factor <I>X</I>(<I>Z</I>) into <I>X</I>(<I>Z</I>)=<I>A</I>(<I>Z</I>)<I>B</I>(<I>Z</I>),
+where <I>B</I>(<I>Z</I>) is minimum-phase and <I>A</I>(<I>Z</I>) is maximum-phase.
+Maximum-phase means that <I>Z</I><SUP><I>N</I></SUP> <I>A</I>(1/<I>Z</I>) is minimum-phase.
+First compute <IMG WIDTH="108" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img72.gif"
+ ALT="$U(\omega)= \ln X(\omega)$">.Then remove a linear trend in the phase of <IMG WIDTH="34" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img73.gif"
+ ALT="$U(\omega)$"> to get N.
+Then split U
+with its trend removed
+into causal and anticausal parts
+<I>U</I>(<I>Z</I>) = <I>C<SUP>-</SUP></I>(1/<I>Z</I>) + <I>C<SUP>+</SUP></I>(<I>Z</I>).
+Finally, form
+<IMG WIDTH="131" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img74.gif"
+ ALT="$B(Z)=\exp C^+(Z)$"> and
+<IMG WIDTH="178" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img75.gif"
+ ALT="$Z^N A(1/Z)=\exp (C^-(Z))$">.<P></OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node14.html">A BUTTERWORTH-FILTER COOKBOOK</A>
+<B> Up:</B> <A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html">Pathological examples</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

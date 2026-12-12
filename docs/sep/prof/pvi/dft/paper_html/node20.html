@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>HOW FAST FOURIER TRANSFORM WORKS</TITLE>
+<META NAME="description" CONTENT="HOW FAST FOURIER TRANSFORM WORKS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">References</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">Discrete Fourier transform</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node19.html">Examples of 2-D FT</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00160000000000000000">
+HOW FAST FOURIER TRANSFORM WORKS</A>
+</H1>
+A basic building block in the
+<B>fast Fourier transform</B> is called
+``<B>doubling</B>.''
+Given a series <IMG WIDTH="120" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img91.gif"
+ ALT="$(x_0, x_1, \ldots , x_{N - 1})$">and its sampled Fourier transform <IMG WIDTH="132" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img92.gif"
+ ALT="$(X_0, X_1, \ldots , X_{N - 1})$">,and another series <IMG WIDTH="116" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img93.gif"
+ ALT="$(y_0, y_1, \ldots , y_{N - 1})$">and its sampled Fourier transform <IMG WIDTH="121" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img94.gif"
+ ALT="$(Y_0, Y_1, \ldots , Y_{N - 1})$">,there is a trick to find easily
+the transform of the interlaced double-length series
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="301" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img95.gif"
+ ALT="\begin{displaymath}
+z_t \eq (x_0, y_0, x_1, y_1, \ldots , x_{N - 1}, y_{N-1})\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+<P><P>
+The process of doubling is used many times
+during the computing of a fast Fourier transform.
+As the word ``doubling&quot; might suggest,
+it will be convenient to suppose that
+<I>N</I> is an integer formed by raising 2 to
+some integer power.
+Suppose <I>N</I> = 8 = 2<SUP>3</SUP>.
+We begin by dividing our eight-point series
+into eight separate series, each of length one.
+The Fourier transform of each of the one-point series is just the point.
+Next, we use doubling four times
+to get the transforms of the four different two-point series
+(<I>x<SUB>0</SUB></I>, <I>x<SUB>4</SUB></I>), (<I>x<SUB>1</SUB></I>, <I>x<SUB>5</SUB></I>),  (<I>x<SUB>2</SUB></I>, <I>x<SUB>6</SUB></I>), and (<I>x<SUB>3</SUB></I>, <I>x<SUB>7</SUB></I>).
+We use doubling twice more to get the transforms
+of the two different four-point series
+(<I>x<SUB>0</SUB></I>, <I>x<SUB>2</SUB></I>, <I>x<SUB>4</SUB></I>, <I>x<SUB>6</SUB></I>) and (<I>x<SUB>1</SUB></I>, <I>x<SUB>3</SUB></I>, <I>x<SUB>5</SUB></I>, <I>x<SUB>7</SUB></I>).
+Finally, we use doubling once more
+to get the transform of the original eight-point series
+<IMG WIDTH="123" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img96.gif"
+ ALT="$(x_0, x_1, x_2, \ldots , x_7)$">.It remains to look into the details of the doubling process.
+Let
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:3-6">&#160;</A><A NAME="eqn:3-7">&#160;</A><A NAME="eqn:3-6">&#160;</A><A NAME="eqn:3-7">&#160;</A><A NAME="eqn:3-7">&#160;</A><A NAME="eqn:3-6">&#160;</A><IMG WIDTH="186" HEIGHT="43" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img97.gif"
+ ALT="\begin{eqnarray}
+V & = & e^{i2\pi/2N} = W^{1/2}
+\ V^N & = & e^{i\pi} = -1\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+By definition, the transforms of two <I>N</I>-point series are
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="325" HEIGHT="114" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img98.gif"
+ ALT="\begin{eqnarray}
+X_k &= & \sum^{N- 1}_{j = 0} x_j V^{2jk} \quad (k = 0, 1, \ldot...
+ ...& \sum^{N- 1}_{j = 0} y_j V^{2jk} \quad (k = 0, 1, \ldots , N -1) \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+Likewise, the transform of the interlaced series
+<IMG WIDTH="243" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img99.gif"
+ ALT="$z_j = (x_0, y_0, x_1, y_1, \ldots , x_{N - 1}, y_{N- 1})$">is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="337" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img100.gif"
+ ALT="\begin{displaymath}
+Z_k \eq \sum^{2N- 1}_{l = 0} z_l V^{lk} \quad (k = 0, 1, \ldots , 2N -1)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+</TABLE>
+To make <I>Z</I><SUB><I>k</I></SUB> from <I>X</I><SUB><I>k</I></SUB> and <I>Y</I><SUB><I>k</I></SUB>, we require two separate formulas,
+one for <I>k</I> = 0, 1, <IMG WIDTH="15" HEIGHT="2" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img101.gif"
+ ALT="$\ldots$">, <I>N</I> -1,
+and the other for <I>k</I> = <I>N</I>, <I>N</I> + 1,
+<IMG WIDTH="15" HEIGHT="2" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img101.gif"
+ ALT="$\ldots$">, 2<I>N</I> - 1.
+Start from the sum
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="329" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img102.gif"
+ ALT="\begin{displaymath}
+Z_k \eq \sum^{2N- 1}_{l = 0} z_l V^{lk} \quad (k = 0, 1, \ldots , N -1)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+and then split the sum into two parts,
+noting that <I>x</I><SUB><I>j</I></SUB> multiplies even powers of <I>V</I>,
+and <I>y</I><SUB><I>j</I></SUB> multiplies odd powers:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:3-8">&#160;</A><A NAME="eqn:3-8">&#160;</A><A NAME="eqn:3-8">&#160;</A><IMG WIDTH="279" HEIGHT="80" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img103.gif"
+ ALT="\begin{eqnarray}
+Z_k &= & \sum^{N- 1}_{j = 0} x_j V^{2jk} + V^k \sum^{N - 1}_{j = 0} y_j V^{2jk}
+ \  &= & X_k + V^k Y_k\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+We obtain the last half of the <I>Z</I><SUB><I>k</I></SUB> by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=7 ALIGN="CENTER" NOWRAP><IMG WIDTH="443" HEIGHT="339" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img104.gif"
+ ALT="\begin{eqnarray}
+Z_k &= & \sum^{2N- 1}_{l = 0} z_l V^{lk} \quad (k = N, N + 1, \...
+ ...= & X_{k-N} - V^{k-N} Y_{k-N} \quad (k = N, N + 1, \ldots , 2N -1)\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(30)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(31)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(32)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(33)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(34)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+<P><P>
+The subroutine <TT>ftu()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node14.html#_prog:ftu"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+does not follow this analysis in detail.
+<P><P>
+If you would like some industrial grade FFT programs,
+search the web for &quot;prime factor FFT&quot;.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node21.html">References</A>
+<B> Up:</B> <A NAME="tex2html243"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">Discrete Fourier transform</A>
+<B> Previous:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node19.html">Examples of 2-D FT</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

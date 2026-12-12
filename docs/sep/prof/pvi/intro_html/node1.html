@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>A note to the reader</TITLE>
+<META NAME="description" CONTENT="A note to the reader">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node6.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html23"
+ HREF="../../toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html">Why another book?</A>
+<B> Up:</B> <A NAME="tex2html24"
+ HREF="../../toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00100000000000000000">
+A note to the reader</A>
+</H1>
+In many branches of engineering and science
+there is a substantial computational element.
+Earth-imaging seismology is one of these.
+In taking up computational problems
+we should abandon books, journals, and reports
+and replace them with electronic documents
+that can be used to recreate any print document,
+including its figures,
+from its underlying data and computations.
+Today, few published results are reproducible in any practical sense.
+To verify them requires almost as much effort
+as it took to create them originally.
+After a time,
+authors are often unable to reproduce their own results!
+For these reasons,
+many people ignore most of the literature.
+In the past this scandalous waste of time and energy may have been justified
+by the high cost and incompatibility of data-processing machines.
+But with standards for Fortran, C,
+UNIX,<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/footnode.html#6"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+L<SUP><SMALL>A</SMALL></SUP>T<SMALL>E</SMALL>X,
+Postscript,<A NAME="tex2html2"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/footnode.html#7"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+Xwindow,<A NAME="tex2html3"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/footnode.html#8"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+CD-ROM, and shirt-pocket-sized two-gigabyte tapes,
+there is no longer any excuse for nonreproducible research.
+It is time to plunge into this new era.
+<P><P>
+This paper book of 300 pages presents theory
+implemented by sixty subroutines,
+all included in the book,
+which in turn made the book's 150 figures.
+Behind the paper book are about seventy figure-making directories,
+a large volume of Stanford Exploration Project utility software,
+and some real datasets you can experiment with
+if you have access to the electronic form of the book.
+I made nearly all of the figures myself.
+Even without the electronic book,
+from the printed subroutines only,
+you should be able to produce results similar to mine and,
+beyond this, use the subroutines in your own work.
+<P><P>
+If you have access to the electronic form of this book,
+you can read it from a computer screen
+and press the buttons in the figure captions
+to rebuild and redisplay the figures.
+Some of the figures are in color,
+some are interactive,
+and some are movies.
+But this is not the goal of the electronic book.
+Its goal is to enable you
+to reproduce all my figures with reasonable ease,
+to change parameters,
+to try other datasets,
+to modify the programs,
+and to experiment with
+the theoretical concepts.
+<P><P>
+I could have written the programs in this book in vanilla Fortran or C
+and suffered the verbosity and blemishes of these languages.
+Instead I chose to write the programs in a Fortran dialect that,
+like mathematics,
+is especially suited to the exposition of technical concepts.
+At Stanford we translate these programs to Fortran automatically
+by passing them first through a home-made processor named <TT>sat</TT>,
+which overcomes Fortran's inability
+to create temporary arrays of arbitrary dimension,
+and second through
+AT&amp;T's <TT>Ratfor</TT> (Rational Fortran) preprocessor.
+If you wish,
+a program called <TT>f2c</TT>,
+freely available from AT&amp;T,
+will translate the Fortran to C.
+<P><P>
+My goal in writing the programs in this book was not to write
+the best possible code
+with the clearest possible definitions of inputs and outputs.
+That would be a laudable goal for a reference work
+such as <EM>Numerical Recipes</EM> (Press et al.).
+Instead, I present a full mathematical analysis
+with simple and concise code
+along with meaningful examples of its use.
+I use the code as others might use pseudocode--to exemplify
+and clarify the concepts.
+These programs,
+which also made the book's figures,
+are not guaranteed to be free of errors.
+Since the word processor and the compiler
+got the programs from the same place, however,
+there can be no errors of transcription.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html#SECTION00101000000000000000">
+Why another book?</A>
+<LI><A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node3.html#SECTION00102000000000000000">
+Organization</A>
+<LI><A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node4.html#SECTION00110000000000000000">
+Dedication</A>
+<LI><A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node5.html#SECTION00120000000000000000">
+Acknowledgements</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html23"
+ HREF="../../toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/intro_html/node2.html">Why another book?</A>
+<B> Up:</B> <A NAME="tex2html24"
+ HREF="../../toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

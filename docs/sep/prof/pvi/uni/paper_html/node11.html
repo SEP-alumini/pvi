@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Nonuniqueness and instability</TITLE>
+<META NAME="description" CONTENT="Nonuniqueness and instability">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">Estimating the noise variance</A>
+<B> Up:</B> <A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">Solution by weighting functions</A>
+<B> Previous:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html">Clarity of nonlinear picture</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00122300000000000000">
+Nonuniqueness and instability</A>
+</H3>
+<P><P>
+We cannot avoid defining <IMG WIDTH="15" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img26.gif"
+ ALT="$\sigma^2$">,because without it,
+any region of zero signal
+would get an infinite weight.
+This is likely to lead to undesirable performance:
+in other words, although with the data of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node9.html#fig:reswait">2</A>
+I found rapid convergence
+to a satisfactory answer,
+there is no reason that this had to happen.
+The result could also have failed to converge,
+or it could have converged to a nonunique answer.
+This unreliable performance
+is why academic expositions
+rarely mention estimating weights from the data,
+and certainly do not promote
+the nonlinear-estimation procedure.
+We have seen here how important these are, however.
+<P><P>
+I do not want to leave you with the misleading impression that
+convergence in a simple problem always goes to the desired answer.
+With the program that made these figures,
+I could easily have converged to the wrong answer
+merely by choosing data that contained too much crosstalk.
+In that case both images would have converged to <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img2.gif"
+ ALT="$\bold s$">.Such instability is not surprising,
+because when <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img9.gif"
+ ALT="$\alpha$"> exceeds unity,
+the meanings of <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img5.gif"
+ ALT="$\bold v$"> and <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/img6.gif"
+ ALT="$\bold h$"> are reversed.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node12.html">Estimating the noise variance</A>
+<B> Up:</B> <A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node8.html">Solution by weighting functions</A>
+<B> Previous:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/uni/paper_html/node10.html">Clarity of nonlinear picture</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

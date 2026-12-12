@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Postcoloring versus prewhitening</TITLE>
+<META NAME="description" CONTENT="Postcoloring versus prewhitening">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html205"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">BLIND DECONVOLUTION</A>
+<B> Up:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">Nonwhiteness of gapped PE-filter</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00136000000000000000">
+Postcoloring versus prewhitening</A>
+</H2>
+The output of a PE filter, as we know,
+is <B>white</B> (unless it is gapped),
+but people do not like to look at white signals.
+Signals are normally sampled at adequate density,
+which means that they are small anywhere near the Nyquist frequency.
+There is rarely energy above the half-Nyquist
+and generally little but marine noises above the quarter-Nyquist.
+To avoid boosting these noises,
+the ungapped PE filter is generally altered
+or accompanied by other filters.
+Three common approaches follow:
+<UL>
+<LI> Use a gapped filter.
+<LI> Deconvolve, then apply a filter with the desired spectrum <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img44.gif"
+ ALT="$S(\omega)$">.<LI> Prefilter the input with <IMG WIDTH="50" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img45.gif"
+ ALT="$S(\omega)^{-1}$">,then deconvolve with an ungapped PE filter,
+and finally postfilter with <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img44.gif"
+ ALT="$S(\omega)$">.</UL>
+The last process is called ``<B>prewhitening</B>'' for some complicated reasons:
+the idea seems to be
+that the prefilter removes known color
+so that the least-squares coefficients are not ``wasted''
+on predicting what is already known.
+Thus the prefilter spectrum <IMG WIDTH="50" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img45.gif"
+ ALT="$S(\omega)^{-1}$">is theoretically the inverse of the prior estimate of the input spectrum.
+In real life, that is merely an average of estimates from other data.
+If the desired output spectrum does not happen to be <IMG WIDTH="33" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img44.gif"
+ ALT="$S(\omega)$">,it does not matter, since any final display filter can be used.
+Although this is a nice idea,
+I have no example to illustrate it.
+<P><P>
+There is also the question of what phase the postfilter should have.
+Here are some cautions against the obvious two choices:
+<UL>
+<LI> <B>Zero phase</B>:
+	a symmetrical filter has a noncausal response.
+<LI> <B>Causal</B>:
+	if a later step of processing is to make
+	a coherency analysis for velocity versus time,
+	then the effective time will be more like the signal maximum
+	than the first break.
+</UL>
+Since the postfilter is broadband,
+its phase is not so important
+as that of the deconvolution operator,
+which tries to undo the phase of a causal and resonant earth.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html205"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">BLIND DECONVOLUTION</A>
+<B> Up:</B> <A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html">Nonwhiteness of gapped PE-filter</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

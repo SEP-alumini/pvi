@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Jensen average</TITLE>
+<META NAME="description" CONTENT="Jensen average">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">Additivity of envelope entropy</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node5.html">Prior and posterior distributions</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Jensen average</A>
+</H2>
+<P><B>Physicists</B>
+speak of maximizing <B>entropy</B>,
+which, if we change the polarity, is like minimizing
+the various Jensen inequalities.
+As we minimize a Jensen inequality,
+the small values tend to get larger
+while the large values tend to get smaller.
+For each population of values there is an average value,
+i.e.,&nbsp;a value that tends to get neither larger nor smaller.
+The average depends not only on the population,
+but also on the definition of entropy.
+<P>
+Commonly,
+the <I>p</I><SUB><I>j</I></SUB> are positive and <IMG WIDTH="49" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img24.gif"
+ ALT="$\sum w_j p_j$"> is an energy.
+Typically the total energy, which will be fixed,
+can be included as a constraint,
+or we can find some other function to minimize.
+For example,
+divide both terms in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html#eqn:jensenWN">3</A>) by the second term
+and get an expression which is scale invariant;
+i.e.,
+scaling <I>p</I> leaves (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html#eqn:jensenscale">15</A>) unchanged:
+<A NAME="eqn:jensenscale">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensenscale">&#160;</A><IMG WIDTH="181" HEIGHT="57"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img25.gif"
+ ALT="\begin{displaymath}
+{\sum_{j=1}^N w_j f(p_j)\over f\left( 
+ \sum_{j=1}^N w_j p_j\right) } \quad \geq \quad 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Because the expression exceeds unity,
+we are tempted to take a logarithm and make a new function
+for minimization:
+<A NAME="eqn:jensenJ">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensenJ">&#160;</A><IMG WIDTH="440" HEIGHT="58"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img26.gif"
+ ALT="\begin{displaymath}
+J \eq \ln \left( \sum_j w_j f(p_j)\right)\ -\ 
+ \ln \left[ f \left( \sum_j w_j p_j\right)
+ \right] \quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+<P>
+Given a population <I>p</I><SUB><I>j</I></SUB> of positive variants,
+and an inequality like (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html#eqn:jensenJ">16</A>),
+I am now prepared to define
+the ``<B>Jensen average</B>'' <IMG WIDTH="9" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img27.gif"
+ ALT="$\overline{p}$">.Suppose there is one element,
+say <I>p</I><SUB><I>J</I></SUB>,
+of the population <I>p</I><SUB><I>j</I></SUB>
+that can be given a first-order perturbation,
+and only a second-order perturbation in <I>J</I> will result.
+Such an element is in
+equilibrium and is the Jensen average <IMG WIDTH="9" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img27.gif"
+ ALT="$\overline{p}$">:<A NAME="eqn:jensenav">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:jensenav">&#160;</A><IMG WIDTH="144" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+0 \eq \left.
+{\partial J\over\partial p_J}
+ \right] _{p_J = \overline{p}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Let <I>f</I><SUB><I>p</I></SUB> denote the derivative of <I>f</I> with respect to its argument.
+Inserting (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html#eqn:jensenJ">16</A>) into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node6.html#eqn:jensenav">17</A>) gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="414" HEIGHT="47"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+0 \eq {\partial J\over\partial p_J} \eq 
+ {w_J\ f_p(p_J) \ov...
+ ...\sum_{j=1}^N w_j p_j) w_J\over 
+ f\left( \sum w_j p_j \right) }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+Solving,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="308" HEIGHT="58"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img30.gif"
+ ALT="\begin{displaymath}
+\overline{p} \eq p_J \eq f_p^{-1} \left( e^J
+ f_p(\sum_{j=1}^N w_j p_j) \right) \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+<P>
+But where do we get the function <I>f</I>,
+and what do we say about the equilibrium value?
+Maybe we can somehow derive <I>f</I> from the population.
+If we cannot work out a general theory,
+perhaps we can at least find the constant <IMG WIDTH="9" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img14.gif"
+ ALT="$\gamma$">,assuming the functional form to be <IMG WIDTH="45" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img31.gif"
+ ALT="$f=p^\gamma$">.<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node7.html">Additivity of envelope entropy</A>
+<B> Up:</B> <A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Previous:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node5.html">Prior and posterior distributions</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

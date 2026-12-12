@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>What is an adjoint operator?</TITLE>
+<META NAME="description" CONTENT="What is an adjoint operator?">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Up:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<B> Previous:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+What is an adjoint operator?</A>
+</H2>
+In mathematics the word ``<B>adjoint</B>'' has three meanings.
+One of them, the so-called Hilbert adjoint,
+is the one generally found in Physics and Engineering
+and it is the one used in this book.
+<P>
+In Linear Algebra is a different matrix,
+called the <B>adjugate</B> matrix.
+It is a matrix whose elements
+are signed cofactors (minor determinants).
+For invertible matrices,
+this matrix is the determinant times the inverse matrix.
+It is computable without ever using division,
+so potentially the adjugate can be useful in applications
+where an inverse matrix cannot.
+Unfortunately, the adjugate matrix is sometimes called the adjoint matrix
+particularly in the older literature.
+Because of the confusion of multiple meanings of the word adjoint,
+in the first printing of this book I avoided the use of the word,
+substituting the definition, ``conjugate transpose''.
+Unfortunately this was often abbreviated to ``conjugate''
+which caused even more confusion.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Suppose a linear operator <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img44.gif"
+ ALT="$\bold A$"> has
+its input in the discrete domain and
+its output in the continuum.
+How does the operator resemble a matrix?
+Describe the operator <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img40.gif"
+ ALT="$\bold A'$"> which has
+its output in the discrete domain and
+its input in the continuum.
+To which do you apply the words
+``scales and adds some functions,''
+and to which do you apply the words
+``does a bunch of integrals''?
+What are the integrands?
+<LI>
+Examine the end effects in the programs
+<TT>contran()</TT> and  <TT>convin()</TT>.
+Interpret differences in the adjoints.
+<LI>
+An operator is ``<B>self-adjoint</B>'' if it equals its adjoint.
+Only square matrices can be <B>self-adjoint</B>.
+Prove by a numerical test that
+subroutine <TT>leaky()</TT> <A HREF="#_prog:leaky"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+is <B>self-adjoint</B>.
+<LI>
+Prove by a numerical test that
+the subroutine <TT>triangle()</TT> <A HREF="#_prog:triangle"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+which convolves with a <B>triangle</B>
+and then folds boundary values back inward,
+is <B>self-adjoint</B>.
+<P></OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Up:</B> <A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<B> Previous:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node9.html">ADJOINT DEFINED: DOT-PRODUCT TEST</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

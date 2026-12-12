@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>SYMMETRIES</TITLE>
+<META NAME="description" CONTENT="SYMMETRIES">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html">Plot interpretation</A>
+<B> Up:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">Discrete Fourier transform</A>
+<B> Previous:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">FT by Z-transform</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+SYMMETRIES</A>
+</H1>
+Next we examine odd/even <B>symmetries</B>
+to see how they are affected in Fourier transform.
+The even part <I>e</I><SUB><I>t</I></SUB> of a signal <I>b</I><SUB><I>t</I></SUB> is defined as
+<A NAME="eqn:10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:10">&#160;</A><IMG WIDTH="133" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img50.gif"
+ ALT="\begin{displaymath}
+e_t \eq {b_t + b_{-t} \over 2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+The odd part is
+<A NAME="eqn:11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:11">&#160;</A><IMG WIDTH="133" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img51.gif"
+ ALT="\begin{displaymath}
+o_t \eq {b_t - b_{-t} \over 2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+By adding (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#eqn:10">12</A>) and (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#eqn:11">13</A>), we see that
+a function is the sum of its even and odd parts:
+<A NAME="eqn:12">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:12">&#160;</A><IMG WIDTH="119" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+b_t \eq e_t + o_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+<P><P>
+Consider a simple, real, even signal
+such as (<I>b<SUB>-1</SUB></I>, <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>) = (1, 0, 1).
+Its transform
+<IMG WIDTH="213" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img53.gif"
+ ALT="$Z + 1/Z = e^{i\omega}+e^{-i\omega} = 2\cos \omega$">is an even function of 
+<IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img2.gif"
+ ALT="$\omega$">, since <IMG WIDTH="110" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img54.gif"
+ ALT="$\cos \omega = \cos (-\omega)$">.<P><P>
+Consider the real, odd signal (<I>b<SUB>-1</SUB></I>, <I>b<SUB>0</SUB></I>, <I>b<SUB>1</SUB></I>) = (-1, 0, 1).
+Its transform <IMG WIDTH="126" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img55.gif"
+ ALT="$Z - 1/Z = 2i\sin\omega$"> is imaginary and odd,
+since <IMG WIDTH="122" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img56.gif"
+ ALT="$\sin \omega = -\sin(-\omega)$">.<P><P>
+Likewise, the transform of the imaginary even function (<I>i</I>, 0, <I>i</I>)
+is the imaginary even function <IMG WIDTH="49" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img57.gif"
+ ALT="$i2 \cos \omega$">.Finally, the transform of the imaginary odd function (-<I>i</I>, 0, <I>i</I>)
+is real and odd.
+<P><P>
+Let <I>r</I> and <I>i</I> refer to real and imaginary,
+<I>e</I> and <I>o</I> to even and odd,
+and lower-case and upper-case letters to time and frequency functions.
+A summary of the symmetries
+of Fourier transform is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#fig:reRE">6</A>.<P><CENTER>
+<A NAME="fig:reRE">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/reRE.gif">reRE</A>
+<BR>
+Figure 5</STRONG> 
+	Odd functions swap real and imaginary.
+	Even functions do not get mixed up with complex numbers.
+<TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/reRE.gif" width=150 ALT = "reRE"></TD>
+</TABLE>
+ <A HREF="../Gif/reRE_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+More elaborate signals can be made
+by adding together the three-point functions we have considered.
+Since sums of even functions are even,
+and so on,
+the diagram in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#fig:reRE">6</A>
+applies to all signals.
+An arbitrary signal is made from these four parts only,
+i.e., the function has the form
+<IMG WIDTH="181" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img58.gif"
+ ALT="$b_t = ( {\rm re} + {\rm ro})_t + i ( {\rm ie} + {\rm io})_t$">.On transformation of <I>b</I><SUB><I>t</I></SUB>,
+each of the four individual parts transforms according to the table.
+<P><P>
+Most ``industry standard'' methods of Fourier transform
+set the zero frequency
+as the first element in the vector array holding the transformed signal,
+as implied by equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node2.html#eqn:3-3">3</A>).
+This is a little inconvenient, as we saw a few pages back.
+The Nyquist frequency is then the first point past the middle
+of the even-length array,
+and the negative frequencies lie beyond.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node11.html#fig:even">7</A>
+shows an example of an <B>even function</B> as it is customarily stored.<P><CENTER>
+<A NAME="fig:even">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/even.gif" width=450 ALT = "even"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/even.gif">even</A>
+<BR>
+Figure 6</STRONG> 
+	Even functions as customarily stored
+	by ``industry standard'' FT programs.
+<P>
+<BR>
+ <A HREF="../Gif/even_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html#SECTION00131000000000000000">
+Plot interpretation</A>
+<LI><A NAME="tex2html157"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node13.html#SECTION00132000000000000000">
+Convolution in the frequency domain</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node12.html">Plot interpretation</A>
+<B> Up:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node1.html">Discrete Fourier transform</A>
+<B> Previous:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">FT by Z-transform</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

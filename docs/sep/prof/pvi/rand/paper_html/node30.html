@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>PROBABILITY AND CONVOLUTION</TITLE>
+<META NAME="description" CONTENT="PROBABILITY AND CONVOLUTION">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html363"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">THE CENTRAL-LIMIT THEOREM</A>
+<B> Up:</B> <A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node29.html">Speed of 2-D Gaussian</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00170000000000000000">
+PROBABILITY AND CONVOLUTION</A>
+</H1>
+<A NAME="probability_and_convolution">&#160;</A>
+One way to obtain <B>random</B> integers from a known <B>probability</B> function
+is to write integers on slips of paper and place them in a hat.
+Draw one slip at a time.
+After each drawing, replace the slip in the hat.
+The probability of drawing the integer <I>i</I>
+is given by the ratio <I>a</I><SUB><I>i</I></SUB> of the number of slips
+containing the integer <I>i</I> divided by the total number of slips.
+Obviously the sum over <I>i</I> of <I>a</I><SUB><I>i</I></SUB> must be unity.
+Another way to get random integers
+is to throw one of a pair of dice.
+Then all <I>a</I><SUB><I>i</I></SUB> equal zero except
+<IMG WIDTH="227" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img135.gif"
+ ALT="$a_1 = a_2 = a_3 = a_4 = a_5 = a_6 = {1 \over 6}$">.The probability that the integer <I>i</I> will occur
+on the first drawing and the integer <I>j</I> will occur
+on the second drawing is <I>a</I><SUB><I>i</I></SUB> <I>a</I><SUB><I>j</I></SUB>.
+If we draw two slips or throw a pair of dice,
+then the probability that
+the sum of <I>i</I> and <I>j</I> equals <I>k</I> is
+the sum of all the possible ways this can happen:
+<A NAME="eqn:4-5-1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-5-1">&#160;</A><IMG WIDTH="145" HEIGHT="35"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img136.gif"
+ ALT="\begin{displaymath}
+c_k \eq \sum_i a_i a_{k-i}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(57)</TD></TR>
+</TABLE>
+Since this equation is a <B>convolution</B>,
+we may look into the meaning of the <I>Z</I>-transform
+<A NAME="eqn:4-5-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-5-2">&#160;</A><IMG WIDTH="368" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img137.gif"
+ ALT="\begin{displaymath}
+A(Z) \eq \cdots a_{-1} Z^{-1} + a_0 + a_1 Z + a_2 Z^2 + \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(58)</TD></TR>
+</TABLE>
+In terms of <I>Z</I>-transforms,
+the probability that <I>i</I> plus <I>j</I> equals <I>k</I> is 
+simply the coefficient of <I>Z</I><SUP><I>k</I></SUP> in
+<A NAME="eqn:4-5-3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4-5-3">&#160;</A><IMG WIDTH="179" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/img138.gif"
+ ALT="\begin{displaymath}
+C(Z) \eq A(Z)\, A(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(59)</TD></TR>
+</TABLE>
+<P><P>
+<TABLE BORDER>
+<TD>
+The probability density of a <EM>sum</EM>
+	of random numbers is the <EM>convolution</EM> of their
+	probability density functions.
+</TD>
+</TABLE>
+</P>
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+A random-number generator provides random integers 2, 3, and 6 with
+probabilities
+<I>p</I>(2)=1/2,
+<I>p</I>(3)=1/3, and
+<I>p</I>(6)=1/6.
+What is the probability that any given integer <I>n</I>
+is the sum of three of these random numbers?
+(<font size=-1><small>HINT</small></font>: Leave the result in the form of coefficients
+of a complicated polynomial.)
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html363"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node31.html">THE CENTRAL-LIMIT THEOREM</A>
+<B> Up:</B> <A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node1.html">Resolution and random signals</A>
+<B> Previous:</B> <A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/rand/paper_html/node29.html">Speed of 2-D Gaussian</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

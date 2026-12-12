@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE ERROR FILTER FAMILY</TITLE>
+<META NAME="description" CONTENT="THE ERROR FILTER FAMILY">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html">Prediction-error filters on synthetic</A>
+<B> Up:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node8.html">Random numbers into the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+THE ERROR FILTER FAMILY</A>
+</H1>
+A simple regression for a <B>prediction filter</B> (<I>f<SUB>1</SUB></I>,<I>f<SUB>2</SUB></I>) is
+<P><A NAME="eqn:simplepe">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:simplepe">&#160;</A><IMG WIDTH="250" HEIGHT="86"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img18.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ x_2 \  
+ x_3 \  
+ x_4 \  
+ x_5...
+ ...\; \left[ 
+\begin{array}
+{c}
+ f_1 \  
+ f_2 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+Notice that each row in this equation says that <I>x</I><SUB><I>t</I></SUB>
+fits a linear combination of <I>x</I> at earlier times;
+hence the description of <I>f</I> as a ``prediction&quot; filter.
+The error in the prediction is simply the left side
+minus the right side.
+Rearranging the terms, we get
+<A NAME="eqn:simplepef">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:simplepef">&#160;</A><IMG WIDTH="289" HEIGHT="86"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img19.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ 0 \  
+ 0 \  
+ 0 \  
+ 0 \end{ar...
+ ...
+\begin{array}
+{c}
+ 1 \  
+ -f_1 \  
+ -f_2 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+We have already written programs for regressions like (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html#eqn:simplepe">9</A>).
+Regressions like (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html#eqn:simplepef">10</A>), however,
+often arise directly in practice.
+They are easier to solve directly
+than by transforming them to resemble (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html#eqn:simplepe">9</A>).
+<P><P>
+<B>Multiple reflections</B>
+are predictable.
+It is the unpredictable part of a signal,
+the prediction residual,
+that contains the primary information.
+The output of the filter (1,-<I>f<SUB>1</SUB></I>, -<I>f<SUB>2</SUB></I>)
+is the unpredictable part of the input.
+This filter is a simple example of
+a ``prediction-error&quot; (PE) filter.
+It is one member of a family of filters called ``error filters.&quot;
+<P><P>
+The error-filter family are filters with one coefficient constrained
+to be unity and various other coefficients constrained to be zero.
+Otherwise, the filter coefficients are chosen to have minimum power output.
+Names for various error filters follow:
+<PRE><TT>
+<IMG WIDTH="136" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img20.gif"
+ ALT="$(1, a_1,a_2,a_3, \cdots ,a_n)$"> <B>prediction-error (PE) filter</B>  
+<IMG WIDTH="144" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img21.gif"
+ ALT="$(1, 0, 0, a_3,a_4,\cdots ,a_n) $">		gapped PE filter with a gap of 2 
+<IMG WIDTH="265" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img22.gif"
+ ALT="$(a_{-m}, \cdots, a_{-2}, a_{-1}, 1, a_1, a_2, a_3, \cdots ,a_n)$"> <B>interpolation-error (IE) filter</B> 
+<IMG WIDTH="303" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img23.gif"
+ ALT="$(a_{-m}, \cdots, a_{-4}, a_{-3}, 0,0,1,0,0, a_3, a_4, \cdots ,a_n)$"> a gapped IE filter
+</TT></PRE>
+<P><P>
+A program for computing all the error filters
+will be presented after we examine a collection of examples.
+1
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html#SECTION00131000000000000000">
+Prediction-error filters on synthetic data</A>
+<LI><A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html#SECTION00132000000000000000">
+PE filters on field data</A>
+<LI><A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node12.html#SECTION00133000000000000000">
+Prediction-error filter output is white.</A>
+<LI><A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html#SECTION00134000000000000000">
+Proof that PE filter output is white</A>
+<LI><A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node14.html#SECTION00135000000000000000">
+Nonwhiteness of gapped PE-filter output</A>
+<LI><A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node15.html#SECTION00136000000000000000">
+Postcoloring versus prewhitening</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node10.html">Prediction-error filters on synthetic</A>
+<B> Up:</B> <A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node8.html">Random numbers into the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

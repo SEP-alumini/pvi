@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The exponential of a causal is causal.</TITLE>
+<META NAME="description" CONTENT="The exponential of a causal is causal.">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">Finding a causal wavelet</A>
+<B> Up:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+The exponential of a causal is causal.</A>
+</H2>
+Begin with a <B>causal</B> response <I>c</I><SUB><I>t</I></SUB> and its associated <I>C</I>(<I>Z</I>).
+The <I>Z</I>-transform <I>C</I>(<I>Z</I>) could be evaluated,
+giving a complex value for each real <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img20.gif"
+ ALT="$\omega$">.This complex value could be exponentiated to get another value, say
+<A NAME="eqn:exp">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:exp">&#160;</A><IMG WIDTH="182" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img48.gif"
+ ALT="\begin{displaymath}
+B(Z(\omega )) \eq e^{C(Z(\omega ))}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Next, we could inverse transform <IMG WIDTH="59" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img49.gif"
+ ALT="$B(Z(\omega ))$"> back to <I>b</I><SUB><I>t</I></SUB>.
+We will prove the amazing fact that <I>b</I><SUB><I>t</I></SUB> must be causal too.
+<P><P>
+First notice that if <I>C</I>(<I>Z</I>) has no negative powers of <I>Z</I>,
+then <I>C</I>(<I>Z</I>)<SUP>2</SUP> does not either.
+Likewise for the third power or any positive integer power,
+or sum of positive integer powers.
+Now recall the basic power-series definition of the exponential
+function:
+<A NAME="eqn:exp.series">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:exp.series">&#160;</A><IMG WIDTH="426" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img50.gif"
+ ALT="\begin{displaymath}
+e^x \eq 1 + x
++ {x^2 \over 2}
++ {x^3 \over 2 \cdot 3}
++ {x^4...
+ ...dot 3 \cdot 4}
++ {x^5 \over 2 \cdot 3 \cdot 4 \cdot 5}
++ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Including equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html#eqn:exp">15</A>) gives the
+<B>exponential of a causal</B>:
+<A NAME="_exp_causal_">&#160;</A><A NAME="eqn:expc">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:expc">&#160;</A><IMG WIDTH="531" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/img51.gif"
+ ALT="\begin{displaymath}
+B(Z) \eq
+e^{C(Z)} \eq 1 + C(Z)
++ {C(Z)^2 \over 2}
++ {C(Z)^3 \over 2 \cdot 3}
++ {C(Z)^4 \over 2 \cdot 3 \cdot 4}
++ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Each term in the infinite series corresponds to a causal response,
+so the sum, <I>b</I><SUB><I>t</I></SUB>, is causal.
+(If you have forgotten the series for the exponential function,
+then recall that the solution to <I>dy</I>/<I>dx</I>=<I>y</I>
+is the definition of the exponential function <I>y</I>(<I>x</I>)=<I>e</I><SUP><I>x</I></SUP>,
+and that the power series satisfies the differential equation
+term by term, so it must be the exponential too.
+The factorials in the denominators
+assure us that the power series always converges,
+i.e.,&nbsp;it is finite for any finite <I>x</I>.)
+<P><P>
+Putting one polynomial into another or one infinite series
+into another is an onerous task, even if it does lead to a wavelet
+that is exactly causal.
+In practice we do operations that are conceptually the same,
+but for speed we do them with discrete Fourier transforms.
+The disadvantage is periodicity,
+i.e.,&nbsp;negative times are represented computationally like
+negative frequencies.
+Negative times are the last half of the elements of a vector,
+so there can be some blurring of late times into negative ones.
+<P><P><CENTER>
+<A NAME="fig:eZ">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/eZ.gif">eZ</A>
+<BR>
+Figure 9</STRONG> 
+	Exponentials.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/eZ.gif" width=225 ALT = "eZ"></TD>
+</TABLE>
+ <A HREF="../Gif/eZ_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html#fig:eZ">9</A> gives examples
+of equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node9.html#eqn:expc">17</A>) for <I>C</I>=<I>Z</I> and <I>C</I>=4<I>Z</I>.
+Unfortunately, I do not have an analytic calculation to confirm the
+validity of these examples.
+1<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node10.html">Finding a causal wavelet</A>
+<B> Up:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

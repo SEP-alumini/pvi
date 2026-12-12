@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Kirchhoff modeling and migration</TITLE>
+<META NAME="description" CONTENT="Kirchhoff modeling and migration">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">Migration defined</A>
+<B> Up:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">Convolution end effects</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00115000000000000000">
+Kirchhoff modeling and migration</A>
+</H2>
+Components of a vector can be summed into a scalar.
+The adjoint is taking the scalar and distributing it out to a vector
+(also called ``<B>scatter</B>ing&quot; or ``<B>spray</B>ing&quot;).
+Alternately, values to be summed can come from a trajectory in a plane,
+such as a hyperbolic trajectory.
+<P><P>
+When reflectors in the earth are dipping, or broken into point scatterers,
+time-to-depth conversion is not simply a stretching of the time axis.
+Modeling is done in a variety of ways,
+one of which is to model each point in the depth (<I>x</I>,<I>z</I>)-plane
+by a hyperbola in the data (<I>x</I>,<I>t</I>)-plane.
+The adjoint operation consumes much computer power
+in the petroleum-prospecting industry and is called ``migration.&quot;
+Many migration methods exist,
+most of which are taken up in IEI,
+but that book does not describe the adjoint property
+I discuss below.
+<P><P>
+Hyperbola superposition is the adjoint to hyperbola recognition
+by summing along hyperbolas.
+The summing is called ``<B>Kirchhoff</B> <B>migration</B>'' or ``<B>imaging</B>,''
+and the spraying is called ``Kirchhoff modeling.&quot;
+The name comes from Kirchhoff's diffraction integral.
+<P><P>
+In the pseudocode below,
+the parameter <TT>ih</TT> refers to the separation
+of a point on a hyperbola from its top at <TT>ix</TT>.
+Ignoring ``if index off data'' tests,
+I show Kirchhoff modeling and migration
+in the pseudocode following:
+<P><P>
+<PRE><TT>
+		do iz = 1,nz
+		 		do ix = 1,nx
+		 		 		do ih = -25, 25
+		 		 		 		it = sqrt( iz<IMG WIDTH="6" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img33.gif"
+ ALT="$\ast$">iz + ih<IMG WIDTH="6" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img33.gif"
+ ALT="$\ast$">ih )/velocity
+		 		 		 		ig = ix + ih
+		 		 		 		if not adjoint
+		 		 		 		 		zz(iz,ix) = zz(iz,ix) + tt(it,ig)  # imaging
+		 		 		 		if adjoint
+		 		 		 		 		tt(it,ig) = tt(it,ig) + zz(iz,ix)  # modeling
+</TT></PRE>
+<P><P>
+We can speed up the program by
+moving the <TT>ix</TT> loop to
+the inside of the square root and interpolation overheads.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node8.html">Migration defined</A>
+<B> Up:</B> <A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node2.html">FAMILIAR OPERATORS</A>
+<B> Previous:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node6.html">Convolution end effects</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

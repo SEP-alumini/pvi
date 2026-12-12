@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>An aside on theory-of-constraint equations</TITLE>
+<META NAME="description" CONTENT="An aside on theory-of-constraint equations">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node24.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node26.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node26.html">References</A>
+<B> Up:</B> <A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">TOMOGRAPHY AND OTHER APPLICATIONS</A>
+<B> Previous:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node24.html">Clash in philosophies</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00162000000000000000">
+An aside on theory-of-constraint equations</A>
+</H2>
+<P><P>
+A theory exists for general <B>constraint</B>s in <B>quadratic form</B> minimization.
+I have not found the theory to be useful
+in any application I have run into so far,
+but it should come in handy for writing erudite theoretical articles.
+<P><P>
+Constraint equations are an underdetermined set of equations,
+say <IMG WIDTH="53" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img73.gif"
+ ALT="$\bold d = \bold G\bold x$">(the number of components in <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img74.gif"
+ ALT="$\bold x$"> exceeds that in <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img6.gif"
+ ALT="$\bold d$">),
+which must be solved exactly
+while some other set is solved in the
+<B>least-squares</B>
+sense,
+say <IMG WIDTH="53" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img75.gif"
+ ALT="$\bold y \approx \bold B\bold x$">.This is formalized as
+<A NAME="eqn:Qeps">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:Qeps">&#160;</A><IMG WIDTH="506" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img76.gif"
+ ALT="\begin{displaymath}
+\min_{\bold x} \ \{ Q_C(\bold x) \ =\ \lim_{\epsilon \righta...
+ ...on}
+(\bold d - \bold G\bold x)'
+(\bold d - \bold G\bold x)
+] \}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+In my first book (FGDP: see page 113),
+I minimized <I>Q</I><SUB><I>C</I></SUB> by power series, letting
+<IMG WIDTH="110" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img77.gif"
+ ALT="$\bold x = \bold x^{(0)}+\epsilon\,\bold x^{(1)}$">, and hence
+<IMG WIDTH="165" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img78.gif"
+ ALT="$Q_C = Q^{(0)} + \epsilon Q^{(1)}+ \cdots$">.I minimized both <I>Q<SUP>(0)</SUP></I> and  <I>Q<SUP>(1)</SUP></I>
+with respect to
+<IMG WIDTH="25" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img79.gif"
+ ALT="$\bold x^{(0)}$"> and <IMG WIDTH="25" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img80.gif"
+ ALT="$\bold x^{(1)}$">.After a page of algebra, this approach leads to the system of equations
+<A NAME="eqn:conpair">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:conpair">&#160;</A><IMG WIDTH="264" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{cc}
+ \bold B'\bold B & \bold G' \  ...
+ ...{array}
+{c}
+ \bold B' \bold y \  
+ \bold d \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+where <IMG WIDTH="25" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img80.gif"
+ ALT="$\bold x^{(1)}$"> has been superseded by the variable
+<IMG WIDTH="68" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img82.gif"
+ ALT="$\bold \lambda = \bold G \bold x^{(1)}$">,which has fewer components than <IMG WIDTH="25" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img80.gif"
+ ALT="$\bold x^{(1)}$">,and where <IMG WIDTH="25" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img79.gif"
+ ALT="$\bold x^{(0)}$"> has simply been replaced by <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img74.gif"
+ ALT="$\bold x$">.The second of the two equations shows that
+the constraints are satisfied.
+But it is not obvious
+from equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node25.html#eqn:conpair">16</A>)
+that (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node25.html#eqn:Qeps">15</A>) is minimized.
+<P><P>
+The great mathematician Lagrange apparently looked at the result,
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node25.html#eqn:conpair">16</A>), and realized that he could arrive at it
+far more simply by extremalizing the following quadratic form:
+<A NAME="eqn:Lagrange">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:Lagrange">&#160;</A><IMG WIDTH="486" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img83.gif"
+ ALT="\begin{displaymath}
+Q_L(\bold x,\bold \lambda) \eq 
+(\bold y-\bold B\bold x)'
+(\...
+ ...old x)'
+\bold \lambda
++
+\bold \lambda'
+(\bold d-\bold G\bold x)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+We can quickly verify that Lagrange was correct
+by setting to zero the derivatives with respect to
+<IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img84.gif"
+ ALT="$\bold x'$"> and <IMG WIDTH="11" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img85.gif"
+ ALT="$\bold \lambda'$">.Naturally, everyone prefers to handle constraints by Lagrange's method.
+Unfortunately, Lagrange failed
+to pass on to the teachers of this world an intuitive reason
+<EM>why</EM>
+extremalizing&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node25.html#eqn:Lagrange">17</A>)
+gives the same result as
+extremalizing&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node25.html#eqn:Qeps">15</A>).
+Lagrange's quadratic form is not even positive definite
+(that is, it cannot be written as something times its adjoint).
+In honor of Lagrange,
+the variables <IMG WIDTH="8" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img86.gif"
+ ALT="$\bold \lambda$"> have come to be known as <B>Lagrange multiplier</B>s.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node26.html">References</A>
+<B> Up:</B> <A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node23.html">TOMOGRAPHY AND OTHER APPLICATIONS</A>
+<B> Previous:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node24.html">Clash in philosophies</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

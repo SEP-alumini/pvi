@@ -1,0 +1,232 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Examples of Jensen inequalities</TITLE>
+<META NAME="description" CONTENT="Examples of Jensen inequalities">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Up:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">THE JENSEN INEQUALITY</A>
+<B> Previous:</B> <A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">THE JENSEN INEQUALITY</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Examples of Jensen inequalities</A>
+</H2>
+<P>
+The most familiar example of a Jensen inequality occurs
+when the weights are all equal to 1/<I>N</I>
+and the convex function is <I>f</I>(<I>x</I>) = <I>x<SUP>2</SUP></I>.
+In this case the Jensen inequality
+gives the familiar result
+that the mean square exceeds the square of the mean:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="335" HEIGHT="56"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img6.gif"
+ ALT="\begin{displaymath}
+Q \eq {1\over N}\sum_{i=1}^N x_i^2\ -\ \left( {1\over N}
+ \sum_{i=1}^N x_i \right)^2 \quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+In the other applications we will consider,
+the population consists of positive members,
+so the function <I>f</I>(<I>p</I>) need have a positive second derivative
+only for positive values of <I>p</I>.
+The function <I>f</I>(<I>p</I>)=1/<I>p</I> yields a Jensen inequality for the
+<B>harmonic mean</B>:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="277" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img7.gif"
+ ALT="\begin{displaymath}
+H \eq \sum {w_i\over p_i}\ -\ {1\over \sum w_i p_i} \quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+A more important case is the
+<B>geometric inequality</B>.
+Here <IMG WIDTH="97" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img8.gif"
+ ALT="$f(p) = - \ln (p)$">, and 
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="340" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img9.gif"
+ ALT="\begin{displaymath}
+G \eq -\sum w_i \ln p_i\ +\ \ln \sum w_i p_i \quad \geq \quad 0\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+The more familiar form of the geometric inequality
+results from exponentiation and a choice of weights equal to 1/N:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="177" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+{1\over N}\sum_{i=1}^N p_i \quad \geq \quad \prod_{i=1}^N p_i^{1/N}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+In other words,
+the product of square roots of two values is smaller
+than half the sum of the values.
+<P>
+A Jensen inequality with an adjustable parameter
+is suggested by <IMG WIDTH="65" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img11.gif"
+ ALT="$f(p)=p^\gamma$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="264" HEIGHT="52"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img12.gif"
+ ALT="\begin{displaymath}
+\Gamma_\gamma \eq \sum_{i=1}^N w_i p_i^\gamma\ -\ 
+ \left( \sum_{i=1}^N w_i p_i \right)^\gamma\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Whether <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img13.gif"
+ ALT="$\Gamma$"> is always positive or always negative
+depends upon the numerical value of <IMG WIDTH="9" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img14.gif"
+ ALT="$\gamma$">.In practice we may see the dimensionless form,
+in which the ratio instead of the difference of the two terms is used.
+<P>
+A most important inequality in information theory and thermodynamics
+is the one based on <IMG WIDTH="79" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img15.gif"
+ ALT="$f(p)=p^{1+\epsilon}$">,where <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img16.gif"
+ ALT="$\epsilon$"> is a small positive number tending to zero.
+I call this the ``weak&quot; inequality.
+With some calculation we will quickly arrive at the limit:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="234" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img17.gif"
+ ALT="\begin{displaymath}
+\sum w_i p_i^{1+\epsilon} \quad \geq \quad \left( \sum
+ w_i p_i \right)^{1+\epsilon}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+Take logarithms
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="280" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img18.gif"
+ ALT="\begin{displaymath}
+\ln \sum w_i p_i^{1+\epsilon} \quad \geq \quad (1+\epsilon)
+ \ln \sum w_i p_i\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+Expand both sides in a Taylor series in powers of <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img16.gif"
+ ALT="$\epsilon$"> using
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="165" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img19.gif"
+ ALT="\begin{displaymath}
+{d\over d\epsilon} a^u \eq {du\over d\epsilon} a^u \ln a\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+The leading term is identical on both sides and can be canceled.
+Divide both sides by <IMG WIDTH="5" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img16.gif"
+ ALT="$\epsilon$"> and go to the limit <IMG WIDTH="34" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img20.gif"
+ ALT="$\epsilon=0$">,obtaining
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="221" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img21.gif"
+ ALT="\begin{displaymath}
+{\sum w_i p_i \ln p_i\over \sum w_i p_i} \quad \geq \quad 
+ \ln \sum w_i p_i\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+We can now define a positive variable <I>S</I>'
+with or without a positive scaling factor <IMG WIDTH="37" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img22.gif"
+ ALT="$\sum w p$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="483" HEIGHT="77" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img23.gif"
+ ALT="\begin{eqnarray}
+S'_{\rm intensive} &=&{\sum w_i p_i \ln p_i\over 
+ \sum w_i p_i...
+ ... w_i p_i\right)\ \ln \left( \sum w_i p_i\right) \quad \geq \quad 0\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Seismograms often contain zeros and gaps.
+Notice that a single zero <I>p</I><SUB><I>i</I></SUB>
+can upset the harmonic <I>H</I> or geometric <I>G</I> inequality,
+but a single zero has no horrible effect on <I>S</I> or <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/img13.gif"
+ ALT="$\Gamma$">.<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node4.html">RELATED CONCEPTS</A>
+<B> Up:</B> <A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">THE JENSEN INEQUALITY</A>
+<B> Previous:</B> <A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/jen/paper_html/node2.html">THE JENSEN INEQUALITY</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

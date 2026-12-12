@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Packing both missing data and filter into a CG vector</TITLE>
+<META NAME="description" CONTENT="Packing both missing data and filter into a CG vector">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">Spectral preference and training</A>
+<B> Up:</B> <A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html">Objections to interpolation error</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Packing both missing data and filter into a CG vector</A>
+</H2>
+Now let us examine the theory and coding behind the above examples.
+Define a roughening filter <I>A</I>(<I>Z</I>) and a data signal <I>P</I>(<I>Z</I>)
+at some stage of interpolation.
+The regression is
+<IMG WIDTH="99" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img16.gif"
+ ALT="$0 \approx A(Z) P(Z)$">where the filter <I>A</I>(<I>Z</I>) has at least one coefficient constrained
+to be nonzero and the data contains both known and missing values.
+Think of perturbations <IMG WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img17.gif"
+ ALT="$\Delta A$"> and <IMG WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img18.gif"
+ ALT="$\Delta P$">.We neglect the nonlinear term <IMG WIDTH="53" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img19.gif"
+ ALT="$\Delta A\,\Delta P$"> as follows:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:nlreg">&#160;</A><A NAME="eqn:nlreg">&#160;</A><A NAME="eqn:nlreg">&#160;</A><IMG WIDTH="358" HEIGHT="68" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img20.gif"
+ ALT="\begin{eqnarray}
+0 &\approx & (A \ +\ \Delta A)( P\ +\ \Delta P) \ 0 &\approx &...
+ ...lta A\, \Delta P \ -A P &\approx & 
+ P\,\Delta A \ +\ A\,\Delta P\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(2)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+To make a program such as <TT>miss1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node6.html#_prog:miss1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+we need to <B>pack</B> both unknowns into a single vector
+<TT>x() =</TT> <IMG WIDTH="64" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img21.gif"
+ ALT="$(\Delta P,\Delta A)$">before calling the conjugate-gradient program.
+Likewise, the resulting filter and data coming out must be unpacked.
+Also, the <B>gradient</B> now has two contributions,
+one from <IMG WIDTH="40" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img22.gif"
+ ALT="$A\,\Delta P$"> and one from <IMG WIDTH="40" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img23.gif"
+ ALT="$P\,\Delta A$">,and these must be combined.
+The program <TT>missif()</TT>, which makes 
+Figures&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html#fig:missif">8</A> through <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html#fig:center">11</A>,
+effectively combines <TT>miss1()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node6.html#_prog:miss1"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+and <TT>iner()</TT> <A HREF="#_prog:iner"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+A new aspect is that, to avoid accumulation of errors
+from the neglect of the <B>nonlinear</B> product <IMG WIDTH="53" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img19.gif"
+ ALT="$\Delta A\,\Delta P$">,the residual is recalculated inside the iteration loop
+instead of only once at the beginning.
+<P><A NAME="_prog:missif">&#160;</A> <FONT COLOR="#800080"><PRE>
+# MISSIF - find MISSing Input data and Filter on 1-axis by min power out.
+#
+subroutine missif( na, lag, aa, np, pp, known, niter)
+integer iter,      na, lag,     np,            niter, nx, ax, px, ip, nr
+real    pp(np)          # input: known data with zeros for missing values.
+                        # output: known plus missing data.
+real    known(np)       # known(ip) vanishes where p(ip) is a missing value.
+real    aa(na)          # input and output: roughening filter
+temporary real  x(np+na), g(np+na), s(np+na)
+temporary real  rr(np+na-1), gg(np+na-1), ss(np+na-1)
+nr= np+na-1;    nx= np+na;      px=1;   ax=1+np;
+call copy( np,  pp, x(px))
+call copy( na,  aa, x(ax))
+if( aa(lag) == 0. )     call erexit('missif: a(lag)== 0.')
+do iter= 0, niter {                     
+        call contran( 0, 0, na,aa, np, pp,    rr)
+        call scaleit  (         -1., nr,        rr)
+        call contran( 1, 0, na,aa, np, g(px), rr)
+        call contran( 1, 0, np,pp, na, g(ax), rr)
+        do ip= 1, np
+                if( known(ip) != 0)     
+                        g( ip) = 0.     
+        g( lag+np) = 0.                 
+        call contran( 0, 0, na,aa, np, g(px), gg)
+        call contran( 0, 1, np,pp, na, g(ax), gg)
+        call cgstep( iter, nx, x, g, s, nr, rr, gg, ss)
+        call copy( np, x(px), pp)
+        call copy( na, x(ax), aa)
+        }
+return; end
+</PRE></FONT>
+<P><P>
+There is a danger that <TT>missif()</TT>
+might converge very slowly or fail if <TT>aa()</TT> and <TT>pp()</TT>
+are much out of scale with each other,
+so be sure you input them with about the same scale.
+I really should revise the code,
+perhaps to scale the ``1'' in the filter
+to the data,
+perhaps to equal the square root of the sum of the data values.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node10.html">Spectral preference and training</A>
+<B> Up:</B> <A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node7.html">MISSING DATA AND UNKNOWN</A>
+<B> Previous:</B> <A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node8.html">Objections to interpolation error</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

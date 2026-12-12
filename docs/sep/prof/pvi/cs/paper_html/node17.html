@@ -1,0 +1,252 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Inverse Z-transform</TITLE>
+<META NAME="description" CONTENT="Inverse Z-transform">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Up:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html223"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node16.html">Complex roots</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+Inverse Z-transform</A>
+</H2>
+Fourier analysis is widely used in mathematics, physics, and engineering
+as a <B>Fourier integral</B> transformation pair:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:ft">&#160;</A><A NAME="eqn:ift">&#160;</A><A NAME="eqn:ft">&#160;</A><A NAME="eqn:ift">&#160;</A><A NAME="eqn:ift">&#160;</A><A NAME="eqn:ft">&#160;</A><IMG WIDTH="230" HEIGHT="86" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img81.gif"
+ ALT="\begin{eqnarray}
+B(\omega)&=&\int^{+\infty}_{-\infty} b(t)\, e^{i\omega t}\, dt
+...
+ ...)&=&
+\int^{+\infty}_{-\infty} B(\omega)\, e^{-i\omega t}\, d\omega\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+These integrals correspond to the sums we are working with here
+except for some minor details.
+Books in electrical engineering redefine
+<IMG WIDTH="22" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img82.gif"
+ ALT="$e^{i\omega t }$">as
+<IMG WIDTH="32" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img83.gif"
+ ALT="$e^{-i\omega t }$">.That is like switching <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img17.gif"
+ ALT="$\omega$"> to <IMG WIDTH="20" HEIGHT="7" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img84.gif"
+ ALT="$-\omega$">.Instead,
+we have chosen the <B>sign convention</B>
+of physics,
+which is better for wave-propagation studies (as explained in IEI).
+The infinite limits on the integrals
+result from expressing the
+<B>Nyquist frequency</B>
+in <B>radian</B>s/second as <IMG WIDTH="37" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img85.gif"
+ ALT="$\pi/\Delta t$">.Thus,
+as <IMG WIDTH="19" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img86.gif"
+ ALT="$\Delta t$"> tends to zero,
+the <B>Fourier sum</B>
+tends to the integral.
+When we reach equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:eight">31</A>) we will see that
+if a scaling divisor of <IMG WIDTH="16" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img38.gif"
+ ALT="$2\pi$"> is introduced
+into either (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:ft">26</A>) or (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:ift">27</A>), then
+<I>b</I>(<I>t</I>) will equal <IMG WIDTH="24" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img87.gif"
+ ALT="$\bar b (t)$">.<P><P>
+The <I>Z</I>-transform is always easy to make,
+but the Fourier integral could be difficult to perform,
+which is paradoxical,
+because the transforms are really the same.
+To make a <I>Z</I>-transform, we merely attach
+powers of <I>Z</I> to successive data points.
+When we have <I>B</I>(<I>Z</I>), we can refer to it either as a time
+function or a frequency function.
+If we graph the polynomial coefficients, then it is a time function.
+It is a frequency function
+if we evaluate and graph the polynomial <IMG WIDTH="78" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img88.gif"
+ ALT="$B(Z = e^{i\omega})$"> for
+various frequencies <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img17.gif"
+ ALT="$\omega$">.<P><P>
+If the <I>Z</I>-transform amounts to attaching powers of <I>Z</I> to successive
+points of a time function,
+then the <B>inverse <I>Z</I>-transform</B> 
+must be merely
+identifying coefficients of various powers of <I>Z</I> with different points in time.
+How can this mere ``identification of coefficients'' be the same as the
+apparently more complicated operation of inverse Fourier integration?
+Let us see.
+The 
+<B>inverse Fourier integral</B>
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:ift">27</A>)
+for integer values of time is
+<A NAME="eqn:dift">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:dift">&#160;</A><IMG WIDTH="238" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img89.gif"
+ ALT="\begin{displaymath}
+b_t \eq {1 \over 2\pi} \int^{+\pi}_{-\pi} B(\omega)\, e^{-i\omega t}\,
+ d\omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+Substituting (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html#eqn:4">21</A>) into (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:dift">28</A>), we get
+<A NAME="eqn:7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7">&#160;</A><IMG WIDTH="449" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img90.gif"
+ ALT="\begin{displaymath}
+b_t \eq {1 \over 2\pi} \int^{\pi}_{-\pi} (\cdots + b_{-1}e^{...
+ ... + b_0
+ + b_1 e^{+i\omega} + \cdots)\, e^{-i\omega t}\, d\omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+Since sinusoids have as much area above the axis as below,
+the integration of 
+<IMG WIDTH="24" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img91.gif"
+ ALT="$e^{in\omega}$">over <IMG WIDTH="95" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img92.gif"
+ ALT="${-}\pi \leq \omega < {+}\pi$">gives zero unless <I>n</I> = 0, that is,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6">&#160;</A><A NAME="eqn:6">&#160;</A><A NAME="eqn:6">&#160;</A><IMG WIDTH="375" HEIGHT="95" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img93.gif"
+ ALT="\begin{eqnarray}
+{1 \over 2\pi} \int^{\pi}_{-\pi} e^{in\omega} \, d\omega &= & {...
+ ...\  0 & \mbox{if $n =$\space non-zero integer}
+ \end{array} \right.\end{eqnarray}"></TD>
+<TD></TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+Of all the terms in the integrand&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:7">29</A>),
+we see from&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:6">30</A>) that only the term
+with <I>b</I><SUB><I>t</I></SUB> will contribute to the integral;
+all the rest oscillate and cancel.
+In other words, it is only the coefficient of <I>Z</I>
+to the zero power that contributes to the integral,
+so (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:7">29</A>) reduces to
+<A NAME="eqn:eight">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:eight">&#160;</A><IMG WIDTH="216" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img94.gif"
+ ALT="\begin{displaymath}
+b_t \eq {1 \over 2\pi} \int^{+\pi}_{-\pi} \ b_t \ e^{-i0} \ d\omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+This shows how inverse Fourier transformation is just like identifying 
+coefficients of powers of <I>Z</I>.
+It also shows why the scale factor in equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node17.html#eqn:dift">28</A>) is <IMG WIDTH="16" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img38.gif"
+ ALT="$2\pi$">.<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Let <I>B</I>(<I>Z</I>) = 1 + <I>Z</I> + <I>Z<SUP>2</SUP></I> + <I>Z<SUP>3</SUP></I> + <I>Z<SUP>4</SUP></I>.
+Graph the coefficients of <I>B</I>(<I>Z</I>) as a function of the powers of <I>Z</I>.
+Graph the coefficients of <IMG WIDTH="50" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img95.gif"
+ ALT="$\left[ B(Z) \right]^2$">.<LI>
+As <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img17.gif"
+ ALT="$\omega$"> moves from zero to positive frequencies,
+where is <I>Z</I> and which way does it rotate around the unit circle,
+clockwise or counterclockwise?
+<LI>
+Identify locations
+on the unit circle
+of the following frequencies:
+(1) the zero frequency,
+(2) the Nyquist frequency,
+(3) negative frequencies,
+and
+(4) a frequency sampled at 10 points per wavelength.
+<LI>
+Given numerical constants <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img75.gif"
+ ALT="$\Re Z_0$"> and <IMG WIDTH="27" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img76.gif"
+ ALT="$\Im Z_0$">,derive <IMG WIDTH="16" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img65.gif"
+ ALT="$\omega_0$"> and <IMG WIDTH="8" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img74.gif"
+ ALT="$\rho$">.<LI>
+Sketch the amplitude spectrum of Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node15.html#fig:ricker">9</A>
+from 0 to <IMG WIDTH="17" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img96.gif"
+ ALT="$4\pi$">.</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Up:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node12.html">FOURIER AND Z-TRANSFORM</A>
+<B> Previous:</B> <A NAME="tex2html223"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node16.html">Complex roots</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

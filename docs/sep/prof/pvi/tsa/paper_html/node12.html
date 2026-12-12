@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Prediction-error filter output is white.</TITLE>
+<META NAME="description" CONTENT="Prediction-error filter output is white.">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">Proof that PE filter</A>
+<B> Up:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html">PE filters on field</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Prediction-error filter output is white.</A>
+</H2>
+<P><P>
+The most important property of a <B>prediction-error filter</B> is that
+its output tends to a white spectrum.
+No matter what the input to this filter,
+its output tends to whiteness as the number of the coefficients
+<IMG WIDTH="49" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img25.gif"
+ ALT="$n \rightarrow \infty$"> tends to infinity.
+Thus, the <B>PE filter</B> adapts itself to the input
+by absorbing all its <B>color</B>.
+If the input is already white,
+the <I>a</I><SUB><I>j</I></SUB> coefficients vanish.
+The PE filter is frustrated
+because with a white input it can predict nothing,
+so the output is the same as the input.
+Thus, if we were to cascade one PE filter after another,
+we would find that only the first filter does anything.
+If the input is a sinusoid,
+it is exactly predictable by a three-term recurrence relation,
+and all the color is absorbed by a three-term PE filter (see exercises).
+The power of a PE filter is that a short filter can often extinguish,
+and thereby represent the information in, a long filter.
+<P><P>
+That the output spectrum of a PE filter is <B>white</B> is very useful.
+Imagine the reverberation of the <B>soil</B> layer,
+highly variable from place to place,
+as the resonance between the surface and deeper consolidated rocks
+varies rapidly with surface location
+as a result of geologically recent fluvial activity.
+The spectral <B>color</B> of this erratic variation on surface-recorded
+seismograms is compensated for by a PE filter.
+Of course, we do not want
+PE-filtered seismograms to be white,
+but once they all have the same spectrum,
+it is easy to postfilter them to any desired spectrum.
+<P><P>
+Because the PE filter has an output spectrum that is white,
+the filter itself has a spectrum that
+is inverse to the input.
+Indeed, an effective mechanism of spectral estimation,
+developed by John P.&nbsp;<B>Burg</B> and described
+in <B>FGDP</B>,
+is to compute a PE filter and look at the inverse of its spectrum.
+<P><P>
+Another interesting property of the PE filter is that it is <B>minimum phase</B>.
+The best proofs of this property are found in FGDP.
+These proofs assume uniform weighting functions.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html169"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node13.html">Proof that PE filter</A>
+<B> Up:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node9.html">THE ERROR FILTER FAMILY</A>
+<B> Previous:</B> <A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node11.html">PE filters on field</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Laurent expansion</TITLE>
+<META NAME="description" CONTENT="Laurent expansion">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node26.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html354"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html352"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html348"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html355"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<B> Up:</B> <A NAME="tex2html353"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node26.html">MINIMUM-PHASE FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html349"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">Mechanical interpretation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00162000000000000000">
+Laurent expansion</A>
+</H2>
+Given an unknown filter <I>B</I>(<I>Z</I>), to understand its inverse,
+we need to
+factor <I>B</I>(<I>Z</I>) into two parts:   
+<I>B</I>(<I>Z</I>) = <I>B</I><SUB><I>out</I></SUB>(<I>Z</I>) <I>B</I><SUB><I>in</I></SUB>(<I>Z</I>), where <I>B</I><SUB><I>out</I></SUB> contains all the
+roots outside the 
+unit circle and <I>B</I><SUB><I>in</I></SUB> contains all the roots inside.
+Then the inverse of <I>B</I><SUB><I>out</I></SUB>
+is expressed as a Taylor series about the origin,
+and the inverse of <I>B</I><SUB><I>in</I></SUB> is expressed as a Taylor series about infinity.
+The final expression for 1/<I>B</I>(<I>Z</I>)
+is called a ``<B>Laurent expansion</B>'' for 1/<I>B</I>(<I>Z</I>),
+and it converges on a ring including the unit circle.
+Cases with zeros exactly on the unit circle present special problems.  
+For example, the differentiation filter (1-<I>Z</I>)
+is the inverse of integration,
+but the converse is not true,
+because of the additive constant of integration.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Find the filter that is inverse to (2 - 5<I>Z</I> + 2<I>Z<SUP>2</SUP></I>).
+You may just
+drop higher-order powers of <I>Z</I>, but an exact expression for the
+coefficients of any power of <I>Z</I> is preferable.
+(Partial fractions is a useful, though not a necessary, technique.)
+Sketch the impulse response.
+<LI>
+Describe a general method for determining <I>A</I>(<I>Z</I>) and <I>B</I>(<I>Z</I>) from a 
+Taylor series of
+<IMG WIDTH="332" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img130.gif"
+ ALT="$B(Z)/A(Z) = C_0 + C_{1}Z + C_{2}Z^2 + \cdots + C_{\infty}Z^\infty$">,where <I>B</I>(<I>Z</I>) and <I>A</I>(<I>Z</I>) are polynomials of unknown degree <I>n</I> and <I>m</I>,
+respectively.
+Work out the case
+<IMG WIDTH="222" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img131.gif"
+ ALT="$C(Z) = {1 \over 2} - {3 \over 4}Z - {3 \over 8}Z^2 - {3 \over 16}Z^3 -$"><IMG WIDTH="69" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/img132.gif"
+ ALT="${3 \over 32}Z^4 - \cdots$">.Do not try this problem unless you are
+familiar with determinants.  
+(<font size=-1><small>HINT</small></font>: identify coefficients of <I>B</I>(<I>Z</I>) = <I>A</I>(<I>Z</I>) <I>C</I>(<I>Z</I>).)
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html354"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html352"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html348"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html355"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node29.html">INTRODUCTION TO ALL-PASS FILTERS</A>
+<B> Up:</B> <A NAME="tex2html353"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node26.html">MINIMUM-PHASE FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html349"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/zp/paper_html/node27.html">Mechanical interpretation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

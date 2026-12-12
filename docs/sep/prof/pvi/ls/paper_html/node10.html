@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Method of random directions and steepest descent</TITLE>
+<META NAME="description" CONTENT="Method of random directions and steepest descent">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html157"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">Conditioning the gradient</A>
+<B> Up:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Previous:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Method of random directions and steepest descent</A>
+</H2>
+<P><P>
+Let us minimize the sum of the squares of the components
+of the <B>residual</B> vector given by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="444" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img95.gif"
+ ALT="\begin{displaymath}
+\ \it\hbox{residual} \eq \ \it\hbox{data space} \ \ -\ \ \ \it\hbox{transform} \ \ \ \ \it\hbox{model space}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+<A NAME="eqn:cg1b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:cg1b">&#160;</A><IMG WIDTH="372" HEIGHT="96"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img96.gif"
+ ALT="\begin{displaymath}
+\left[
+\matrix { \matrix { \cr \cr R \cr \cr \cr } }
+\right]...
+ ...\ \ \ 
+\left[
+ \matrix {
+ \matrix { \cr x \cr \cr }
+ }
+ \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+Fourier-transformed variables are often capitalized.
+Here we capitalize vectors transformed by the  <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img97.gif"
+ ALT="$\bold A$"> matrix.
+A matrix such as <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img97.gif"
+ ALT="$\bold A$"> is denoted by <B>boldface</B> print.
+<P><P>
+A <B>contour</B> plot is based on an altitude function of space.
+The altitude is the dot product  <IMG WIDTH="36" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img98.gif"
+ ALT="$R \cdot R$">.By finding the lowest altitude
+we are driving the residual vector  <I>R</I> as close as we can to zero.
+If the residual vector  <I>R</I> reaches zero, then we have solved
+the simultaneous equations  <IMG WIDTH="56" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img99.gif"
+ ALT="$Y= \bold A x$">.In a two-dimensional world the vector  <I>x</I> has two components,
+(<I>x<SUB>1</SUB></I> , <I>x<SUB>2</SUB></I> ).
+A contour is a curve of constant  <IMG WIDTH="36" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img98.gif"
+ ALT="$R \cdot R$"> in (<I>x<SUB>1</SUB></I> , <I>x<SUB>2</SUB></I> )-space.
+These contours have a statistical interpretation as contours
+of uncertainty in (<I>x<SUB>1</SUB></I> , <I>x<SUB>2</SUB></I> ), given measurement errors in <I>Y</I>.
+<P><P>
+Starting from <IMG WIDTH="88" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img100.gif"
+ ALT="$R=Y-\bold A x$">, let us see how a random search
+direction can be used to try to reduce the residual.
+Let <I>g</I> be an abstract vector with the same number of components as
+the solution <I>x</I>,
+and let <I>g</I> contain arbitrary or random numbers.
+Let us add an unknown quantity <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img81.gif"
+ ALT="$\alpha$"> of vector <I>g</I> to vector <I>x</I>,
+thereby changing <I>x</I> to <IMG WIDTH="46" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img101.gif"
+ ALT="$x+\alpha g$">.The new residual <I>R</I>+<I>dR</I> becomes
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><IMG WIDTH="220" HEIGHT="66" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img102.gif"
+ ALT="\begin{eqnarray}
+R+dR &=& Y-\bold A ( x+\alpha g) \  &=& Y-\bold A x - \alpha \bold A g \  &=& R-\alpha G\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(33)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+We seek to minimize the dot product
+<A NAME="eqn:mindot">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:mindot">&#160;</A><IMG WIDTH="369" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img103.gif"
+ ALT="\begin{displaymath}
+(R+dR)\cdot (R+dR) \eq
+(R- \alpha G) \cdot (R- \alpha G )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+Setting to zero the derivative with respect to  <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img81.gif"
+ ALT="$\alpha$"> gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="125" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img104.gif"
+ ALT="\begin{displaymath}
+\alpha \eq { (R \cdot G ) \over ( G \cdot G ) }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(36)</TD></TR>
+</TABLE>
+Geometrically and algebraically
+the new residual  <IMG WIDTH="97" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img105.gif"
+ ALT="$R_+ = R - \alpha G$"> is
+perpendicular to the ``fitting function'' <I>G</I>.
+(We confirm this by substitution leading to <IMG WIDTH="85" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img106.gif"
+ ALT="$R_+ \cdot G=0.)$"><P><P>
+In practice, random directions are rarely used.
+It is more common to use the <B>gradient</B> vector.
+Notice also that a vector of the size of <I>x</I> is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="101" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img107.gif"
+ ALT="\begin{displaymath}
+g \eq \bold A' R\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(37)</TD></TR>
+</TABLE>
+Notice also that this vector can be found by taking the gradient
+of the size of the residuals:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="469" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img108.gif"
+ ALT="\begin{displaymath}
+{\partial \over \partial x' } \ R \cdot R
+\eq
+{\partial \ove...
+ ...\ x' \, \bold A' ) \,
+( Y \ -\ \bold A \, x )
+\eq
+-\bold A' \ R\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(38)</TD></TR>
+</TABLE>
+Descending by use of the gradient vector is called
+``the method of <B>steepest descent</B>.&quot;
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html157"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html158"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node11.html">Conditioning the gradient</A>
+<B> Up:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<B> Previous:</B> <A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">ITERATIVE METHODS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

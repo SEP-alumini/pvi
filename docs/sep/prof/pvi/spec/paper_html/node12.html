@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Pathological examples</TITLE>
+<META NAME="description" CONTENT="Pathological examples">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">Relation of amplitude to</A>
+<B> Up:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">Why the causal wavelet</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Pathological examples</A>
+</H2>
+<P>
+The <B>spectral-factorization</B> algorithm fails
+when an infinity is encountered.
+This happens when the spectrum becomes zero, so that its logarithm
+becomes minus infinity.
+This can occur in a benign way--for example,
+in the case of the spectrum of the wavelet (1,1),
+where the infinity occurs at the Nyquist frequency.
+We could smooth the spectrum near the Nyquist
+before we take the logarithm.
+On the other hand, the pathology can be more extreme.
+Convolving (1,1) with itself <I>N</I> times, we see that
+the result and its spectrum tend to <B>Gaussian</B>s.
+So, at the Nyquist frequency,
+smoothing would only replace zero by a very tiny number.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node12.html#fig:patho">12</A> shows functions whose spectra contain zeros,
+along with their minimum-phase equivalents.
+When the logarithm of zero arises during the computation,
+it is replaced by the log of 10<SUP>-30</SUP>.
+It is surprising that the triangle suffered so much less
+than the other two functions.
+It seems that minor imperfection
+in specifying the triangle resulted in a spectrum that
+did not have the theoretical zeros of sinc squared.<P><CENTER>
+<A NAME="fig:patho">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/patho.gif">patho</A>
+<BR>
+Figure 12</STRONG> 
+	Functions whose spectra contain zeros,
+	along with their minimum-phase equivalents,
+	as computed by discrete Fourier transform.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/Gif/patho.gif" width=225 ALT = "patho"></TD>
+</TABLE>
+ <A HREF="../Gif/patho_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html179"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node13.html">Relation of amplitude to</A>
+<B> Up:</B> <A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node8.html">SPECTRAL FACTORIZATION</A>
+<B> Previous:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/spec/paper_html/node11.html">Why the causal wavelet</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

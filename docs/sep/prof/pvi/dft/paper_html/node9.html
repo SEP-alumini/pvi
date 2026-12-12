@@ -1,0 +1,289 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Truncation problems</TITLE>
+<META NAME="description" CONTENT="Truncation problems">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">FT by Z-transform</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">INVERTIBLE SLOW FT PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html">The slow FT code</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Truncation problems</A>
+</H2>
+When real signals are transformed to the frequency domain,
+manipulated there,
+and then transformed back to the time domain,
+they will no longer be completely real.
+There will be a tiny noise in the imaginary part due to numerical roundoff.
+The size of the imaginary part, theoretically zero,
+is typically about 10<SUP>-6</SUP> of the real part.
+This is also about the size of the error on the real part
+of a signal after inverse transform.
+It is almost always much smaller than experimental errors
+and is of little consequence.
+As a check, I viewed these near-zero imaginary parts,
+but I do not show them here.
+<P><P>
+A more serious error is a relative one
+of about 1/<I>N</I> on an <I>N</I>-point signal.
+This arises from insufficient care in numerical analysis,
+especially associated with the ends of the time or frequency axis.
+To show <B>end effect</B>s,
+I will print some numbers
+resulting from processing very short signals with <TT>slowft()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#_prog:slowft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Below I show first the result that
+a transform followed by an inverse transform
+gives the original signal.
+I display this for both even and odd lengths of data,
+and for the two Nyquist arrangements as well.
+<P><P>
+<SMALL>
+<PRE>
+Inversion: You should see (2,1,0,0)
+nyq=0   2.00   1.00   0.00   0.00
+nyq=1   2.00   1.00   0.00   0.00
+nyq=0   2.00   1.00   0.00   0.00   0.00
+nyq=1   2.00   1.00   0.00   0.00   0.00
+</PRE>
+</SMALL>
+<P><P>
+Second, I display the result of a test
+of the convolution theorem by convolving (2,1) with (1,-1).
+We see that the scale factor varies with the data size
+because we are using the energy-conserving FT,
+instead of equations&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node2.html#eqn:3-3">3</A>)
+and                  (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node2.html#eqn:3-5">4</A>).
+No problems yet.
+<P><P>
+<SMALL>
+<PRE>
+Convolution theorem: Proportional to (0,2,-1,-1,0,0,0,0)
+nyq=0   0.00   0.89  -0.45  -0.45   0.00
+nyq=1   0.00   0.89  -0.45  -0.45   0.00
+nyq=0   0.00   0.82  -0.41  -0.41   0.00   0.00
+nyq=1   0.00   0.82  -0.41  -0.41   0.00   0.00
+</PRE>
+</SMALL>
+<P><P>
+The third test is <B>delay</B>ing a signal
+by two samples using <TT>ftlagslow()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#_prog:ftlagslow"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Here the interesting question is what will happen at the ends
+of the data sample.
+Sometimes what shifts off one end shifts back in the other end:
+then the signal space is like the perimeter of a circle.
+Surprisingly, another aggravating possibility exists.
+What shifts off one end can return in the other end
+<EM>with opposite <B>polarity</B></EM>.
+When this happens, a figure like <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#fig:delay">4</A> looks
+much rougher because of the discontinuity at the ends.
+Even if there is no physical signal at the ends, the ripple
+we see in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#fig:delay">4</A> reaches the ends and worsens.
+(Recall that <TT>nyq=1</TT> means the Nyquist frequency is included
+in the spectrum, and that <TT>nyq=0</TT> means it is interlaced.)
+<P><P>
+<P><SMALL>
+<PRE>
+Delay tests:
+In               11.0   12.0   13.0   14.0   15.0   16.0   17.0
+Out  n=7 nyq=0   16.0   17.0   11.0   12.0   13.0   14.0   15.0
+Out  n=7 nyq=1  -16.0  -17.0   11.0   12.0   13.0   14.0   15.0
+Out  n=6 nyq=0  -15.0  -16.0   11.0   12.0   13.0   14.0
+Out  n=6 nyq=1   15.0   16.0   11.0   12.0   13.0   14.0
+</PRE>
+</SMALL>
+<P><P>
+The fourth test is to do a time derivative in the frequency domain
+with subroutine <TT>ftderivslow()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#_prog:ftderivslow"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Here we do not have quite so clear an idea of what to expect.
+The natural position for a time derivative is to interlace
+the original data points.
+When we make the time derivative by multiplying 
+in the frequency domain by <IMG WIDTH="25" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/img45.gif"
+ ALT="$-i\omega$">, however,
+the derivative does not interlace the original <B>mesh</B>,
+but is on the same mesh.
+The time derivative of the small pulse we see here
+is the expected doublet
+aligned on the original mesh,
+and it has some unexpected high-frequency ripple
+that drops off slowly.
+The ripple resembles that on a pulse shifted half a mesh point,
+as in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#fig:delay">4</A>.
+It happens that this rippling signal
+is an accurate representation of the derivative
+in many examples where such mesh alignment is needed,
+so (as with time shift) the ripple is worth having.
+Here again, we notice that there is an unfortunate <B>transient</B>
+on the ends of the data on two of the tests.
+But in two of the four tests below,
+the transient is so huge
+that it overwhelms the derivative of the small pulse
+in the middle of the signal.
+<P><P>
+<SMALL>
+<PRE>
+Derivative tests:
+In              10.0  10.0  10.0  10.0  12.0  10.0  10.0  10.0  10.0
+Out  n=9 nyq=0  -0.7   0.8  -1.1   2.0   0.0  -2.0   1.1  -0.8   0.7
+Out  n=9 nyq=1  13.5  -5.1   2.0   0.7   0.0  -0.7  -2.0   5.1 -13.5
+Out  n=8 nyq=0  13.2  -5.7   3.5  -1.9   3.9  -6.6   7.6 -14.8
+Out  n=8 nyq=1   0.0   0.3  -0.8   1.9   0.0  -1.9   0.8  -0.3
+</PRE>
+</SMALL>
+<P><P>
+Examining all the tests, we conclude that if the data
+has an even number of points,
+it is best to include the <B>Nyquist frequency</B> in the
+frequency-domain representation.
+If the data has an odd number of points, it is better to exclude
+the Nyquist frequency by interlacing it.
+A more positive way of summarizing our results
+is that the zero frequency should always be present.
+Given this conclusion, the next question is whether
+we should choose to use an even or an odd number of points.
+<P><P>
+The disadvantage of an even number of data values is that the programs
+that do frequency-domain manipulations will always need to handle
+Nyquist as a special case.
+The value at the Nyquist frequency must be handled as
+if half of it were at plus Nyquist and the other half at minus Nyquist.
+The Nyquist aggravation will get worse in two dimensions,
+where we have corners as well as edges.<P><CENTER>
+<A NAME="fig:circeval">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/circeval.gif">circeval</A>
+<BR>
+Figure 4</STRONG> 
+	Evaluation of various arrangements of frequencies.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/Gif/circeval.gif" width=225 ALT = "circeval"></TD>
+</TABLE>
+ <A HREF="../Gif/circeval_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/circeval_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/circeval_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/circeval_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/circeval_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node9.html#fig:circeval">5</A>
+reproduces the four arrangements in
+Figure&nbsp;<A HREF="#fig:circles">1</A>
+along with a one-word summary of the suitability
+of each arrangement:
+``standard&quot; for the standard arrangement,
+``risky&quot; for arrangements that have end effects
+that are likely to be undesirable, and
+``best&quot; for the arrangement that involves
+no risky end effects and no pesky Nyquist frequency.
+<P><P>
+Later in this chapter we will see the importance
+of using a <EM>fast</EM> FT program--one
+which is orders of magnitude faster than <TT>slowft()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html#_prog:slowft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Unfortunately, among fast FT programs,
+I could not find one for an <B>odd-length transform</B>
+that is suitable for printing here, since
+odd-length FT programs seem to be many pages in length.
+So further applications in this book will use the even-length program.
+As a result,
+we will always need to fuss with the Nyquist frequency,
+making use of
+the frequency arrangement labeled
+``standard&quot; and not that labeled ``best.&quot;
+<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+A discrete Fourier-transform program
+	designed for an <EM>odd</EM> number of points
+	would make applications somewhat simpler.
+	Alas, there seems to be no program
+	for odd-length transforms
+	that is both simple and fast.
+<P></TD>
+</TABLE>
+</P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node10.html">FT by Z-transform</A>
+<B> Up:</B> <A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node7.html">INVERTIBLE SLOW FT PROGRAM</A>
+<B> Previous:</B> <A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/dft/paper_html/node8.html">The slow FT code</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

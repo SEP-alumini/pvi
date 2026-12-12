@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>NMO with linear interpolation</TITLE>
+<META NAME="description" CONTENT="NMO with linear interpolation">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<B> Up:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html">Null space and inconsistency</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00138000000000000000">
+NMO with linear interpolation</A>
+</H2>
+<P>
+NMO with
+<B>linear interpolation</B>
+implies that the matrix  <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img66.gif"
+ ALT="${\bf N}$"> is a two-band matrix.
+Each row has exactly two elements
+that interpolate between two elements on the input.
+I will sketch the appearance of the matrix,
+using the letters <I>a</I> and <I>b</I> for the elements.
+Each <I>a</I> and <I>b</I> is different numerically,
+but on a given row, <I>a</I>+<I>b</I>=1.
+<P><A NAME="eqn:bidiag">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:bidiag">&#160;</A><IMG WIDTH="432" HEIGHT="212"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ y_1 \  
+ y_2 \  y_3 \  y_4 \...
+ ...\  x_6 \  x_7 \  x_8 \  x_9 \  x_{10}
+ \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<P>
+Here the matrix  <IMG WIDTH="35" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img82.gif"
+ ALT="${\bf N'} \, {\bf N}$"> is tridiagonal,
+but I am going to let you work out the details by yourself.
+The original data can be recovered by solving the tridiagonal system.
+This method can be used to program an invertible NMO or
+to program an invertible trace interpolation.
+I do not want to clutter this book with the many details.
+Instead, I present <TT>spot1()</TT>,
+a convenient subroutine for linear interpolation
+that can be used in many applications.
+<A NAME="_prog:spot1">&#160;</A> <FONT COLOR="#800080"><PRE>
+# Nearest neighbor interpolation would do this:    val = vec( 1.5 + (t-t0)/dt)
+# This is the same but with _linear_ interpolation.
+#
+subroutine spot1( adj, add, nt,t0,dt, t, val,    vec    )
+integer it, itc,  adj, add, nt
+real tc, fraction,             t0,dt, t, val,    vec(nt)
+call adjnull(    adj, add,               val, 1, vec,nt)
+tc      = (t-t0) / dt
+itc     =  tc
+it      = 1 + itc;                      fraction = tc - itc
+if( 1 &lt;= it  &amp;&amp;  it &lt; nt)
+        if( adj == 0) {                                 # add value onto vector
+                vec(it  ) = vec(it  ) + (1.-fraction) * val
+                vec(it+1) = vec(it+1) +   fraction    * val
+                }
+        else                                            # take value from vector
+                val = val + (1.-fraction) * vec(it)  +  fraction * vec(it+1)
+return; end
+</PRE></FONT>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html288"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html289"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node22.html">DERIVATIVE AND INTEGRAL</A>
+<B> Up:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node20.html">Null space and inconsistency</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

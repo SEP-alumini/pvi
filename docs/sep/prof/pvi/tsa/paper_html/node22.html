@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>CALCULATING ERROR FILTERS</TITLE>
+<META NAME="description" CONTENT="CALCULATING ERROR FILTERS">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">Stabilizing technique</A>
+<B> Up:</B> <A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">Setting up any weighted</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00160000000000000000">
+CALCULATING ERROR FILTERS</A>
+</H1>
+<P>
+The <EM>error</EM> in prediction (or interpolation) is often more interesting
+than the prediction itself.
+When the predicted component is removed,
+leaving the unpredictable, the residual is the prediction error.
+Let us see how the program <TT>shaper()</TT> can be used
+to find an interpolation-error filter like (<I>f<SUB>-2</SUB></I>,<I>f<SUB>-1</SUB></I>,1,<I>f<SUB>1</SUB></I>,<I>f<SUB>2</SUB></I>).
+The statement of wishes is
+<A NAME="eqn:almost">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:almost">&#160;</A><IMG WIDTH="420" HEIGHT="211"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/img60.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ 0 \  0 \  0 \  0 \  0 \  0 ...
+ ...ay}
+{c}
+ f_{-2} \  f_{-1} \  f_1 \  f_2
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Taking the column vector of <I>x</I><SUB><I>t</I></SUB> to the other side of
+the equation gives the form required by previous CG programs.
+After solving this system for
+(<I>f<SUB>-2</SUB></I>,<I>f<SUB>-1</SUB></I>,<I>f<SUB>1</SUB></I>,<I>f<SUB>2</SUB></I>),
+we insert the ``1'' to make the <B>IE filter</B>
+<P>(<I>f<SUB>-2</SUB></I>,<I>f<SUB>-1</SUB></I>,1,<I>f<SUB>1</SUB></I>,<I>f<SUB>2</SUB></I>), which, applied to the data <I>x</I><SUB><I>t</I></SUB>,
+gives the desired IE output.
+<P><P>
+Notice that the matrix in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html#eqn:almost">22</A>)
+is <EM>almost</EM> <B>convolution</B>.
+It would be convolution if the central column were not absent.
+I propose that you not actually solve the system&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node22.html#eqn:almost">22</A>).
+Instead I will show you a more general solution
+that uses the convolution operator itself.
+That way you will not need to write programs
+for the many ``almost'' convolution operators arising
+from the many PE and IE filters with their various <B>gap</B>s and <B>lag</B>s.
+<P><P>
+The conjugate-gradient program here is a combination
+of earlier CG programs and the weighting methods we must introduce now:
+1
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html#SECTION00161000000000000000">
+Stabilizing technique</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node23.html">Stabilizing technique</A>
+<B> Up:</B> <A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node1.html">Time-series analysis</A>
+<B> Previous:</B> <A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/tsa/paper_html/node21.html">Setting up any weighted</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

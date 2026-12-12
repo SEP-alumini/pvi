@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Spectra of complex-valued signals</TITLE>
+<META NAME="description" CONTENT="Spectra of complex-valued signals">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">Time-domain conjugate</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html">Common signals</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00144000000000000000">
+Spectra of complex-valued signals</A>
+</H2>
+The <B>spectrum</B> of a signal is the magnitude squared 
+of the Fourier transform of the function.
+Consider the real signal that is a delayed impulse.
+Its <I>Z</I>-transform is simply <I>Z</I>; so the real part is
+<IMG WIDTH="32" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img106.gif"
+ ALT="$\cos\omega$">, and the imaginary part is <IMG WIDTH="31" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img107.gif"
+ ALT="$\sin\omega$">.The real part is thus an <B>even function</B>
+of frequency
+and the imaginary part an <B>odd function</B>
+of frequency.
+This is also true of <I>Z<SUP>2</SUP></I> and any sum of powers
+(weighted by real numbers),
+and thus it is true of any time function.
+For any real signal, therefore,
+the Fourier transform has an even real part RE
+and an imaginary odd part IO.
+Taking the squared magnitude gives
+(RE+<I>i</I>IO)(RE-<I>i</I>IO)= (RE)<SUP>2</SUP> + (IO)<SUP>2</SUP>.
+The square of an even function is obviously
+even, and the square of an odd function is
+also even.
+Thus, because the spectrum of a real-time
+function is even, its values at plus 
+frequencies are the same as its values at minus frequencies.
+In other words, no special meaning should be
+attached to negative frequencies.
+This is not so of
+complex-valued signals.
+<P><P>
+Although most signals which arise
+in applications are real signals,
+a discussion of correlation and spectra is not mathematically
+complete without considering
+<B>complex-valued signal</B>s.
+<P>
+Furthermore, complex-valued signals arise in many different contexts.
+In seismology, they
+arise in imaging studies when the space axis is Fourier transformed,
+i.e.,&nbsp;when a two-dimensional function <I>p</I>(<I>t</I>,<I>x</I>)
+is Fourier transformed over space to <I>P</I>(<I>t</I>,<I>k</I><SUB><I>x</I></SUB>).
+More generally,
+complex-valued signals arise where rotation occurs.
+For example, consider two vector-component wind-speed 
+indicators:
+one pointing north, recording <I>n</I><SUB><I>t</I></SUB>, and the
+other pointing west, recording <I>w</I><SUB><I>t</I></SUB>.
+Now, if we make a complex-valued time series <I>v</I><SUB><I>t</I></SUB>=<I>n</I><SUB><I>t</I></SUB>+<I>iw</I><SUB><I>t</I></SUB>,
+the magnitude and phase angle of the complex numbers
+have an obvious physical interpretation:
+<IMG WIDTH="20" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img108.gif"
+ ALT="$+\omega$"> corresponds to rotation
+in one direction (counterclockwise),
+and <IMG WIDTH="32" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img109.gif"
+ ALT="$(-\omega)$"> to rotation in the other direction.
+To see why, suppose <IMG WIDTH="119" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img110.gif"
+ ALT="$n_t= \cos(\omega_0 t + \phi)$">and <IMG WIDTH="134" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img111.gif"
+ ALT="$w_t= -\sin (\omega_0 t +\phi)$">.Then <IMG WIDTH="99" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img112.gif"
+ ALT="$v_t = e^{-i(\omega_0 t +\phi)}$">.The Fourier transform is 
+<A NAME="eqn:1-5-1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-1">&#160;</A><IMG WIDTH="256" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img113.gif"
+ ALT="\begin{displaymath}
+V(\omega) \eq \int_{-\infty}^{+\infty} 
+ e^{-i(\omega_0 t + \phi)} e^{i\omega t} dt \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+The integrand oscillates and averages out to zero, except
+for the frequency <IMG WIDTH="48" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img114.gif"
+ ALT="$\omega=\omega_0$">.So the frequency function is a pulse at <IMG WIDTH="48" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img114.gif"
+ ALT="$\omega=\omega_0$">:<A NAME="eqn:1-5-2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1-5-2">&#160;</A><IMG WIDTH="200" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img115.gif"
+ ALT="\begin{displaymath}
+V(\omega) \eq \delta (\omega - \omega _0) e^{-i\phi}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(44)</TD></TR>
+</TABLE>
+Conversely, if <I>w</I><SUB><I>t</I></SUB> were <IMG WIDTH="82" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img116.gif"
+ ALT="$\sin (\omega_0 t + \phi)$">,then the frequency function would be a pulse at <IMG WIDTH="27" HEIGHT="9" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/img67.gif"
+ ALT="$-\omega_0$">,meaning that the wind velocity vector is rotating the other way.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node23.html">Time-domain conjugate</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node18.html">CORRELATION AND SPECTRA</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/cs/paper_html/node21.html">Common signals</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

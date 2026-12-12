@@ -1,0 +1,491 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>MULTIVARIATE LEAST SQUARES</TITLE>
+<META NAME="description" CONTENT="MULTIVARIATE LEAST SQUARES">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html">Inverse filter example</A>
+<B> Up:</B> <A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+MULTIVARIATE LEAST SQUARES</A>
+</H1>
+As described at the beginning of chapter <A HREF="#uni_paper:uni"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+signals and images will be specified here
+by numbers packed into abstract vectors.
+We consider first a hypothetical application
+with one data vector <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img1.gif"
+ ALT="${\bf d}$"> and two
+fitting vectors <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img2.gif"
+ ALT="$\bold b_1$"> and <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img3.gif"
+ ALT="$\bold b_2$">.Each fitting vector is also known as a ``<B>regressor</B>.&quot;
+Our first task is to try to approximate the data vector <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img1.gif"
+ ALT="${\bf d}$">by a scaled combination of the two regressor vectors.
+The scale factors <I>x<SUB>1</SUB></I> and <I>x<SUB>2</SUB></I>
+should be chosen so that the model matches the data, i.e.,
+<A NAME="eqn:wish1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:wish1">&#160;</A><IMG WIDTH="161" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img4.gif"
+ ALT="\begin{displaymath}
+{\bf d}\quad \approx \quad \bold b_1 x_1 + \bold b_2 x_2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+For example,
+if I print the characters ``<IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img5.gif"
+ ALT="$\bold P$">'' and ``<IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img6.gif"
+ ALT="$\bold b$">''
+on top of each other,
+I get ``<IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img7.gif"
+ ALT="$\bold P \!\!\!\! \bold b$">,'' which looks something like
+an image of the letter ``<IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img8.gif"
+ ALT="$\bold B$">.''
+This is analogous to <IMG WIDTH="83" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img9.gif"
+ ALT="$ \bold d \approx \bold b_1+\bold b_2 $">.More realistically, <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img10.gif"
+ ALT="$\bold d$"> could contain a sawtooth function of time,
+and <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img2.gif"
+ ALT="$\bold b_1$">and <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img3.gif"
+ ALT="$\bold b_2$">could be sinusoids.
+Still more realistically,
+<IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img10.gif"
+ ALT="$\bold d$"> could be an observed 2-D wave field, and
+<IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img2.gif"
+ ALT="$\bold b_1$"> and
+<IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img3.gif"
+ ALT="$\bold b_2$">could be theoretical data in two parts,
+where the contribution of each part is to be learned by fitting.
+(One part could be primary reflections and the other multiple reflections.)
+<P><P>
+Notice that we could take the partial derivative
+of the data in (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish1">1</A>) with respect to an unknown,
+say <I>x<SUB>1</SUB></I>,
+and the result is the regressor <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img2.gif"
+ ALT="$\bold b_1$">.<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+<P>
+The <B>partial derivative</B> of <EM>all</EM> data
+	with respect to <EM>any</EM> model parameter
+	gives a <B>regressor</B>.
+	A <B>regressor</B> is a column in the partial-derivative matrix.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish1">1</A>) is often expressed in the more compact
+mathematical matrix notation <IMG WIDTH="52" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img11.gif"
+ ALT="${\bf d}\approx \bf B \bf x $">,but in our derivation here
+we will keep track of each component explicitly
+and use mathematical matrix notation to summarize the final result.
+Fitting the data <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img10.gif"
+ ALT="$\bold d$"> to its two theoretical components
+can be expressed as
+minimizing the length of the residual vector <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img12.gif"
+ ALT="$\bold r$">, where
+<A NAME="eqn:resdef">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:resdef">&#160;</A><IMG WIDTH="191" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img13.gif"
+ ALT="\begin{displaymath}
+\bold r \eq {\bf d}- \bold b_1 x_1 - \bold b_2 x_2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+So we construct a sum of squares (also called a ``<B>quadratic form</B>&quot;)
+of the components of the residual vector by using a dot product:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="407" HEIGHT="45" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img14.gif"
+ ALT="\begin{eqnarray}
+Q(x_1,x_2) &=& \bold r \cdot \bold r \  &=&({\bf d}- {\bf b}_1 x_1 - {\bf b}_2 x_2) \cdot ({\bf d}- {\bf b}_1 x_1 - {\bf b}_2 x_2) \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+The gradient of <I>Q</I>(<I>x<SUB>1</SUB></I>,<I>x<SUB>2</SUB></I>)/2 is defined by its two components:
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="452" HEIGHT="84" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img15.gif"
+ ALT="\begin{eqnarray}
+{\partial Q \over \partial x_1} &= &
+ - {\bf b}_1 \cdot ({\bf d...
+ ... x_2) 
+ - ({\bf d}- {\bf b}_1 x_1 - {\bf b}_2 x_2) \cdot {\bf b}_2\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Setting these derivatives to zero and using
+<IMG WIDTH="134" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img16.gif"
+ ALT="$({\bf b}_1 \cdot {\bf b}_2)=({\bf b}_2 \cdot {\bf b}_1)$"> etc.,
+we get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="282" HEIGHT="45" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img17.gif"
+ ALT="\begin{eqnarray}
+({\bf b}_1 \cdot {\bf d}) &= & ({\bf b}_1 \cdot {\bf b}_1) x_1 ...
+ ... ({\bf b}_2 \cdot {\bf b}_1) x_1 + ({\bf b}_2 \cdot {\bf b}_2) x_2\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+which two equations we can use to solve for
+the two unknowns <I>x<SUB>1</SUB></I> and <I>x<SUB>2</SUB></I>.
+Writing this expression in matrix notation, we have
+<A NAME="eqn:2by2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2by2">&#160;</A><IMG WIDTH="377" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img18.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{c}
+ ({\bf b}_1 \cdot {\bf d}) \  
+ (...
+ ...\; \left[ 
+\begin{array}
+{c}
+ x_1 \  
+ x_2 \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+It is customary to use matrix notation without dot products.
+For this we need some additional definitions.
+To clarify these definitions, I choose the
+number of components in the vectors <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img19.gif"
+ ALT="${\bf b}_1$">, <IMG WIDTH="16" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img20.gif"
+ ALT="${\bf b}_2$">, and <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img1.gif"
+ ALT="${\bf d}$"> to be three.
+Thus I can explicitly write a matrix <B>bold</B>B in full as
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="288" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img21.gif"
+ ALT="\begin{displaymath}
+\bold B \eq [ {\bf b}_1 \quad {\bf b}_2 ] \eq 
+\left[ 
+\begi...
+ ...2} \  b_{21} & b_{22} \  b_{31} & b_{32} \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+Likewise, the <EM>transposed</EM> matrix <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img22.gif"
+ ALT="$\bold B'$"> is defined by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="205" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img23.gif"
+ ALT="\begin{displaymath}
+\bold B' \eq
+\left[ 
+\begin{array}
+{ccc}
+ b_{11} & b_{21} & b_{31} \  b_{12} & b_{22} & b_{32} \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+The matrix in equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:2by2">9</A>)
+contains dot products.
+Matrix multiplication is an abstract way of representing the dot products:
+<A NAME="eqn:covmat">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:covmat">&#160;</A><IMG WIDTH="460" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img24.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{ccc}
+ ({\bf b}_1 \cdot {\bf b}_1) & (...
+ ...12} \  b_{21} & b_{22} \  b_{31} & b_{32} \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+Thus, equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:2by2">9</A>) without dot products is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="531" HEIGHT="66"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img25.gif"
+ ALT="\begin{displaymath}
+\left[ 
+\begin{array}
+{ccc}
+ b_{11} & b_{21} & b_{31} \  b_...
+ ... 
+\left[ 
+\begin{array}
+{ccc}
+ x_1 \  x_2 \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+which has the matrix abbreviation
+<A NAME="eqn:analytic">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:analytic">&#160;</A><IMG WIDTH="150" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img26.gif"
+ ALT="\begin{displaymath}
+\bf B' {\bf d}\eq ( \bf B' \; \bf B ) \bf x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>)
+is the classic result of least-squares
+fitting of data to a collection of regressors.
+Obviously, the same matrix form applies when there are more than
+two regressors and each vector has more than three components.
+Equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>)
+leads to an analytic solution for <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img27.gif"
+ ALT="$\bf x$">using an inverse matrix.
+To solve formally for the unknown <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img28.gif"
+ ALT="$\bold x$">,we premultiply by the inverse matrix <IMG WIDTH="62" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img29.gif"
+ ALT="$( \bf B' \; \bf B )^{-1}$">:<P><P>
+<P>
+<TABLE BORDER>
+<TD>
+<P><A NAME="eqn:sln">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:sln">&#160;</A><IMG WIDTH="175" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img30.gif"
+ ALT="\begin{displaymath}
+\bf x \eq
+( \bf B' \; \bf B )^{-1} \;
+\bf B' {\bf d}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:sln">15</A>) is the central result of
+<B>least-squares</B>
+analysis.
+We see it everywhere.
+<P></TD>
+</TABLE>
+</P>
+<P><P>
+Equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:covmat">12</A>) is an example
+of what is called a ``<B>covariance matrix</B>.''
+Such matrices usually need to be inverted,
+and in equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:sln">15</A>)
+you already see an example of the occurrence
+of an inverse covariance matrix.
+Any description of an application of least-squares fitting
+will generally include some discussion of the covariance matrix--how
+it will be computed, assumed, or estimated,
+and how its inverse will be found or approximated.
+In chapter <A HREF="#uni_paper:uni"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> we found the need to weight residuals
+by the inverse of their scale.
+That was our first example of the occurrence
+of an inverse covariance matrix--although
+in that case the matrix size was only <IMG WIDTH="33" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img31.gif"
+ ALT="$1\times 1$">.<P><P>
+In our first manipulation of matrix algebra,
+we move around some parentheses in 
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>):
+<A NAME="eqn:comp">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:comp">&#160;</A><IMG WIDTH="149" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img32.gif"
+ ALT="\begin{displaymath}
+\bf B' {\bf d}\eq \bf B' \; (\bf B \bf x )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Moving the parentheses implies a regrouping of terms
+or a reordering of a computation.
+You can verify the validity of moving the parentheses by
+writing (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:comp">16</A>)
+in full as the set of two equations it represents.
+Equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>)
+led to the ``analytic'' solution (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:sln">15</A>).
+In a later section on conjugate gradients,
+we will see that equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:comp">16</A>)
+expresses better than
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:sln">15</A>)
+the philosophy of computation.
+<P><P>
+Notice how equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:comp">16</A>)
+invites us to cancel the matrix
+<IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img33.gif"
+ ALT="$\bf B'$">from each side.
+We cannot do that of course, because
+<IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img33.gif"
+ ALT="$\bf B'$">is not a number, nor is it a square matrix with an inverse.
+If you really want to cancel the matrix <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img33.gif"
+ ALT="$\bf B'$">, you may,
+but the equation is then only an approximation
+that restates our original goal (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish1">1</A>):
+<A NAME="eqn:wish2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:wish2">&#160;</A><IMG WIDTH="93" HEIGHT="12"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+{\bf d}\quad \approx \quad \bf B \bf x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+<P><P>
+A speedy problem solver might
+ignore the mathematics covering the previous page,
+study his or her application until he or she
+is able to write the statement of wishes
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish2">17</A>) = (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:wish1">1</A>),
+premultiply by <IMG WIDTH="16" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img33.gif"
+ ALT="$\bf B'$">,replace <IMG WIDTH="11" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img35.gif"
+ ALT="$\approx$"> by =,
+getting&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>),
+and take
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node2.html#eqn:analytic">14</A>)
+to a simultaneous equation-solving program to get <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img28.gif"
+ ALT="$\bold x$">.<P><P>
+The formal literature does not speak of 
+``statement of wishes'' but of ``<B>regression</B>,&quot; which is the same concept.
+In a regression, there is an abstract vector called the residual
+<IMG WIDTH="80" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img36.gif"
+ ALT="$\bold r = \bold d - \bold B \bold x $">whose components should all be small.
+Formally this is often written as:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="118" HEIGHT="23"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+\min_{\bold x} \ \ \vert\vert \bold d - \bold B \bold x \vert\vert \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+The notation above with two pairs of vertical lines
+looks like double absolute value,
+but we can understand it as a reminder to square and sum all the components.
+This notation is more explicit about what is being minimized,
+but I often find myself sketching out applications
+in the form of a ``statement of wishes,''
+which I call a ``<B>regression</B>.''
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html#SECTION00111000000000000000">
+Inverse filter example</A>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node4.html#SECTION00112000000000000000">
+Normal equations</A>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node5.html#SECTION00113000000000000000">
+Differentiation by a complex vector</A>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node6.html#SECTION00114000000000000000">
+Time domain versus frequency domain</A>
+<UL>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node7.html#SECTION00114100000000000000">
+Unknown filter</A>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node8.html#SECTION00114200000000000000">
+Unknown input: deconvolution with a known filter</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node3.html">Inverse filter example</A>
+<B> Up:</B> <A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<B> Previous:</B> <A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/ls/paper_html/node1.html">Model fitting by least</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

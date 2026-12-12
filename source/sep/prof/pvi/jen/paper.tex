@@ -1,0 +1,398 @@
+% copyright (c) 1991 Jon Claerbout
+
+\chapter{Entropy and Jensen inequality}
+
+%\setcounter{chapter}{\JEN}
+\label{paper:jen}
+%\def\cn{jen}
+
+Jensen inequality is my favorite
+theory-that-never-quite-made-it-into-practice,
+but there is still hope!
+\todo{This chapter has hardly been evaluated.}
+
+\par
+In this book we have solved many problems by minimizing
+a weighted sum of squares.
+We understand vaguely that the weights should somehow
+be the inverse to the expected value of the object they weight.
+We really cannot justify the {\em  square}, however,
+except to say that
+it makes residuals positive,
+and positive residuals lead to ready methods of analysis.
+Here we will think about a more general approach,
+more clumsy in computation,
+but potentially more powerful in principle.
+As we begin with some mathematical abstractions,
+you should think of applications where
+populations such as envelopes, spectra, or magnitudes of residuals
+are adjustable by adjusting model parameters.
+What you will see here is a wide variety of ways
+that equilibrium can be defined.
+
+%\par
+%Time variable scales,
+%such as $e^{\alpha t}$ or $t^\gamma$ are often applied to seismograms.
+%The choice of the constant
+%$\alpha$ or $\gamma$ may be made from the data itself.
+%After scaling,
+%the data population should be more uniform sized.
+%Given a uniformity criterion,
+%many values of $\alpha$ or $\gamma$ can be tested and compared.
+%This paper reviews a family of uniformity criteria based on Jensen inequalities.
+%\par
+%The applications extend beyond gain control.
+%Deconvolution amounts to spectral scaling.
+%Going from one dimension to two,
+%seismic data can be scaled in many more ways,
+%not only by offset but also by radial parameter,
+%$r = x/t$,
+%or dip $p = dt/dx$,
+%or in various other spaces.
+%More generally,
+%we are seeking to model all the time and space variable envelopes
+%as well as envelopes in the various spectral domains.
+%The transform to uniformity
+%plays a role in both data display and in gathering statistics.
+
+\section{THE JENSEN INEQUALITY}
+
+Let $f$ be a function with a positive second derivative.
+Such a function is called
+``convex" and satisfies the \bx{inequality}
+\begin{equation}
+{f(a)\ +\ f(b)\over 2}\ -\ f\left( {a + b\over 2}\right)\quad \geq \quad 0
+\label{eqn:jensen2}
+\end{equation}
+Equation~(\ref{eqn:jensen2}) relates a function of an average to
+an average of the function.
+The average can be weighted, for example,
+\begin{equation}
+{ \frac{1}{3} \, f(a)\ +\ 
+  \frac{2}{3} \, f(b)}\ -\ f\left( {
+  \frac{1}{3} a +
+  \frac{2}{3} b}\right)
+\quad \geq \quad 0
+\label{eqn:jensen23}
+\end{equation}
+Figure~\ref{fig:jen} is a graphical interpretation
+of equation~(\ref{eqn:jensen23})
+for the function $f=x^2$.%
+%\activesideplot{jen}{width=3in}{NR}{
+\activesideplot{jen}{width=3in}{NR}{
+Sketch of $y=x^2$ for interpreting
+equation~(\protect(\ref{eqn:jensen23})).
+}
+There is nothing special about $f=x^2$,
+except that it is convex.
+Given three numbers $a$, $b$, and $c$,
+the inequality~(\ref{eqn:jensen23}) can first be applied to $a$ and $b$,
+and then to $c$ and the average of $a$ and $b$.
+Thus, recursively,
+an inequality like (\ref{eqn:jensen23})
+can be built for a weighted average of three or more numbers.
+Define weights $w_j \geq 0$ that are normalized
+($\textstyle {\sum_j} w_j = 1$).
+The general result is
+\begin{equation}
+S(p_j) \eq \sum_{j=1}^N w_j f(p_j)\ -\ f\left(
+  \sum_{j=1}^N w_j p_j \right) \quad \geq \quad 0
+\label{eqn:jensenWN}
+\end{equation}
+If all the $p_j$ are the same,
+then both of the two terms in $S$ are the same,
+and $S$ vanishes.
+Hence, minimizing $S$ is like urging all the $p_j$ to be identical.
+Equilibrium is when $S$ is reduced
+to the smallest possible value
+which satisfies any constraints that may be applicable.
+The function $S$ defined by (\ref{eqn:jensenWN})
+is like the
+\bx{entropy}
+defined in
+\bx{thermodynamics}.
+
+\subsection{Examples of Jensen inequalities}
+
+The most familiar example of a Jensen inequality occurs
+when the weights are all equal to $1/N$
+and the convex function is $f(x) = x^2$.
+In this case the Jensen inequality
+gives the familiar result
+that the mean square exceeds the square of the mean:
+\begin{equation}
+Q \eq {1\over N}\sum_{i=1}^N x_i^2\ -\ \left( {1\over N}
+        \sum_{i=1}^N x_i \right)^2 \quad \geq \quad 0
+\end{equation}
+In the other applications we will consider,
+the population consists of positive members,
+so the function $f(p)$ need have a positive second derivative
+only for positive values of $p$.
+The function $f(p)=1/p$ yields a Jensen inequality for the
+\bx{harmonic mean}:
+\begin{equation}
+H \eq \sum {w_i\over p_i}\ -\ {1\over \sum w_i p_i} \quad \geq \quad 0
+\end{equation}
+A more important case is the
+\bx{geometric inequality}.
+Here $f(p) = - \ln (p)$, and 
+\begin{equation}
+G \eq -\sum w_i \ln p_i\ +\ \ln \sum w_i p_i \quad \geq \quad 0
+\end{equation}
+The more familiar form of the geometric inequality
+results from exponentiation and a choice of weights equal to 1/N:
+\begin{equation}
+{1\over N}\sum_{i=1}^N p_i \quad \geq \quad \prod_{i=1}^N p_i^{1/N}
+\end{equation}
+In other words,
+the product of square roots of two values is smaller
+than half the sum of the values.
+
+A Jensen inequality with an adjustable parameter
+is suggested by $f(p)=p^\gamma$:
+\begin{equation}
+\Gamma_\gamma \eq  \sum_{i=1}^N w_i p_i^\gamma\ -\ 
+         \left( \sum_{i=1}^N w_i p_i \right)^\gamma
+\end{equation}
+Whether $\Gamma$ is always positive or always negative
+depends upon the numerical value of $\gamma$.
+In practice we may see the dimensionless form,
+in which the ratio instead of the difference of the two terms is used.
+
+A most important inequality in information theory and thermodynamics
+is the one based on $f(p)=p^{1+\epsilon}$,
+where $\epsilon$ is a small positive number tending to zero.
+I call this the ``weak" inequality.
+With some calculation we will quickly arrive at the limit:
+\begin{equation}
+\sum w_i p_i^{1+\epsilon} \quad \geq \quad \left( \sum
+       w_i p_i \right)^{1+\epsilon}
+\end{equation}
+Take logarithms
+\begin{equation}
+\ln \sum w_i p_i^{1+\epsilon} \quad \geq \quad (1+\epsilon)
+  \ln \sum w_i p_i
+\end{equation}
+Expand both sides in a Taylor series in powers of $\epsilon$ using
+\begin{equation}
+{d\over d\epsilon} a^u \eq {du\over d\epsilon} a^u \ln a
+\end{equation}
+The leading term is identical on both sides and can be canceled.
+Divide both sides by $\epsilon$ and go to the limit $\epsilon=0$,
+obtaining
+\begin{equation}
+{\sum w_i p_i \ln p_i\over \sum w_i p_i} \quad \geq \quad 
+   \ln \sum w_i p_i
+\end{equation}
+We can now define a positive variable $S'$
+with or without a positive scaling factor $\sum w p$:
+\begin{eqnarray}
+S'_{\rm intensive} &=&{\sum w_i p_i \ln p_i\over 
+     \sum w_i p_i}\ -\ \ln \sum w_i p_i \quad \geq \quad 0 \\
+S'_{\rm extensive} &=&\sum w_i p_i \ln p_i\ -\ \left(
+  \sum w_i p_i\right)\ \ln \left( \sum w_i p_i\right) \quad \geq \quad 0
+\end{eqnarray}
+Seismograms often contain zeros and gaps.
+Notice that a single zero $p_i$
+can upset the harmonic $H$ or geometric $G$ inequality,
+but a single zero has no horrible effect on $S$ or $\Gamma$.
+
+\section{RELATED CONCEPTS}
+In practice we may wonder which Jensen inequality to use.
+
+\subsection{Prior and posterior distributions}
+
+Random variables have a \bx{prior distribution} and a
+\bx{posterior distribution}.
+Denote the prior by $b_i$ (for ``before")
+and posterior by $a_i$ (for ``after").
+Define $p_i=a_i/b_i$,
+and insert $p_i$ in any of the inequalities above.
+Now suppose we have an adjustable model parameter
+upon which the $a_i$ all depend.
+Suppose we adjust that model parameter to try to make
+some Jensen inequality into an equality.
+Thus we will be adjusting it
+to get all the $p_i$ equal to each other, that is,
+to make all the posteriors
+equal to their priors.
+It is nice to have so many ways to do this,
+one for each Jensen inequality.
+The next question is,
+which Jensen inequality should we use?
+I cannot answer this directly,
+but we can learn more about the various inequalities.
+
+\subsection{Jensen average}
+
+\bxbx{Physicists}{physics}
+speak of maximizing \bx{entropy},
+which, if we change the polarity, is like minimizing
+the various Jensen inequalities.
+As we minimize a Jensen inequality,
+the small values tend to get larger
+while the large values tend to get smaller.
+For each population of values there is an average value,
+i.e.,~a value that tends to get neither larger nor smaller.
+The average depends not only on the population,
+but also on the definition of entropy.
+
+Commonly,
+the $p_j$ are positive and $\sum w_j p_j$ is an energy.
+Typically the total energy, which will be fixed,
+can be included as a constraint,
+or we can find some other function to minimize.
+For example,
+divide both terms in (\ref{eqn:jensenWN}) by the second term
+and get an expression which is scale invariant;
+i.e.,
+scaling $p$ leaves (\ref{eqn:jensenscale}) unchanged:
+\begin{equation}
+{\sum_{j=1}^N w_j f(p_j)\over f\left( 
+   \sum_{j=1}^N w_j p_j\right) } \quad \geq \quad 1
+\label{eqn:jensenscale}
+\end{equation}
+Because the expression exceeds unity,
+we are tempted to take a logarithm and make a new function
+for minimization:
+\begin{equation}
+J \eq \ln \left( \sum_j  w_j f(p_j)\right)\ -\ 
+    \ln \left[ f \left( \sum_j w_j p_j\right)
+          \right] \quad \geq \quad 0
+\label{eqn:jensenJ}
+\end{equation}
+
+Given a population $p_j$ of positive variants,
+and an inequality like (\ref{eqn:jensenJ}),
+I am now prepared to define
+the ``\bx{Jensen average}'' $\overline{p}$.
+Suppose there is one element,
+say $p_J$,
+of the population $p_j$
+that can be given a first-order perturbation,
+and only a second-order perturbation in $J$ will result.
+Such an element is in
+equilibrium and is the Jensen average $\overline{p}$:
+\begin{equation}
+0 \eq \left.
+{\partial J\over\partial p_J}
+      \right] _{p_J = \overline{p}}
+\label{eqn:jensenav}
+\end{equation}
+Let $f_p$ denote the derivative of $f$ with respect to its argument.
+Inserting (\ref{eqn:jensenJ}) into (\ref{eqn:jensenav}) gives
+\begin{equation}
+0 \eq {\partial J\over\partial p_J} \eq 
+  {w_J\ f_p(p_J) \over \sum w_j\ f(p_j)}\ -\ 
+  {f_p(\sum_{j=1}^N w_j p_j) w_J\over 
+   f\left( \sum w_j p_j \right) }
+\end{equation}
+Solving,
+\begin{equation}
+\overline{p} \eq p_J \eq f_p^{-1} \left( e^J
+  f_p(\sum_{j=1}^N w_j p_j) \right) 
+\end{equation}
+
+But where do we get the function $f$,
+and what do we say about the equilibrium value?
+Maybe we can somehow derive $f$ from the population.
+If we cannot work out a general theory,
+perhaps we can at least find the constant $\gamma$,
+assuming the functional form to be $f=p^\gamma$.
+
+\subsection{Additivity of envelope entropy to spectral entropy}
+
+In some of my efforts to fill in missing data with \bx{entropy} criteria,
+I have often based the entropy on the \bx{spectrum}
+and then found that the \bx{envelope} would misbehave.
+I have come to believe that the definition of entropy
+should involve both the spectrum and the envelope.
+To get started,
+let us assume that the power of a seismic signal is the product
+of an envelope function times a spectral function,
+say
+\begin{equation}
+u(\omega, t) \eq p(\omega) e(t)
+\label{eqn:jensenprod}
+\end{equation}
+Notice that this separability assumption resembles the
+\bx{stationarity} concept.
+I am not defending the assumption (\ref{eqn:jensenprod}),
+only suggesting that it is an improvement over
+% considering?
+each term separately.
+Let us examine some of the algebraic consequences.
+First evaluate the intensive entropy:
+
+\begin{eqnarray}
+ S'_{\rm intensive}\ 
+&=&\ {\sum_t \sum_\omega u \ln u
+        \over \sum_t \sum_\omega u}\ -\ 
+      \ln{1\over N^2} \sum_t \sum_\omega u\ \geq\ 0 
+ \\
+&=&\ {\sum \sum p e(\ln p + \ln e)\over (\sum p)(\sum e)}
+   \  -\ \ln \left( {1\over N}\sum_\omega p \ 
+                    {1\over N}\sum_t      e \right) 
+ \\
+&=&\ {\sum e \sum p \ln p\ +\ \sum p \sum e \ln e \over
+     (\sum p) (\sum e)}\ -\ \ln {1\over N}\sum p\ -\ 
+     \ln {1\over N}\sum e  
+ \\
+&=&\ \left( {\sum p \ln p \over \sum p}\ -\ 
+    \ln {1\over N} \sum p \right)\ +\ \left( {\sum e \ln e
+    \over \sum e}\ -\ \ln {1\over N} \sum e \right) 
+ \\
+&=&\ S(p)\ +\ S(e) \geq\ 0
+\end{eqnarray}
+
+It is remarkable that all the cross terms have disappeared
+and that the resulting entropy is the sum of the two parts.
+
+Now we will tackle the same calculation with the geometric inequality:
+
+\begin{eqnarray}
+G 
+&=&\ \ln {1\over N^2}\sum\sum u\ -\ 
+	{1\over N^2}\sum\sum \ln u   \\
+&=&\ \ln \left[ \left( {1\over N}\sum_t e \right) 
+              \left( {1\over N}\sum_\omega p \right) \right]
+  \ -\ {1\over N^2}\sum_t \sum_\omega (\ln p_\omega\ +\ 
+                                       \ln e_t)   \\
+&=&\ \ln\overline{e}\ +\ \ln\overline{p}\ -\ 
+    {1\over N^2}\sum_t 1_t \sum_\omega \ln p_\omega\ -\ 
+    {1\over N^2}\sum_\omega 1_\omega \sum_t \ln e_t   \\
+&=&\ \ln\overline{e}\ +\ \ln\overline{p}\ -\ 
+  {1\over N}\sum_\omega \ln p\ -\ {1\over N} \sum_t \ln e   \\
+&=&\ G(t)\ +\ G(\omega)
+\end{eqnarray}
+
+Again all the cross terms disappear,
+and the resulting entropy is the sum of the two parts.
+I wonder if this result applies for the other Jensen inequalities.
+
+\par
+In conclusion,
+although this book is dominated by model building using
+the method of least squares,
+Jensen inequalities suggest many interesting alternatives.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

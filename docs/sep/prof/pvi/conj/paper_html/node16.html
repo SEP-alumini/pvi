@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Formal inversion</TITLE>
+<META NAME="description" CONTENT="Formal inversion">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">Nearest-neighbor NMO</A>
+<B> Up:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node15.html">Looping over output space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Formal inversion</A>
+</H2>
+We have thought of equation&nbsp;(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node13.html#eqn:interp1">10</A>)
+as a formula for finding <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$"> from <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$">.Now consider the opposite problem, finding <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> from <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$">.Begin by multiplying equation (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node13.html#eqn:interp2">11</A>)
+by the <B>transpose matrix</B>
+to define a new quantity <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img50.gif"
+ ALT="$\tilde\bold x$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="333" HEIGHT="125"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img51.gif"
+ ALT="\begin{displaymath}
+\left[ 
+ \begin{array}
+{c}
+ \tilde x_1 \  
+ \tilde x_2 \  ...
+ ...\  
+ y_2 \  y_3 \  y_4 \  y_5 \  y_6
+ \end{array} \right] \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+Obviously, <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img50.gif"
+ ALT="$\tilde\bold x$"> is not the same as <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$">,but at least these two vectors have the same dimensionality.
+This turns out to be the first step in the process of finding <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$">from <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$">.Formally, the problem is
+<A NAME="eqn:formalproblem">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:formalproblem">&#160;</A><IMG WIDTH="97" HEIGHT="15"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img47.gif"
+ ALT="\begin{displaymath}
+\bold y \eq \bold B \, \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+And the formal solution to the problem is
+<A NAME="eqn:interpinv">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:interpinv">&#160;</A><IMG WIDTH="173" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+\bold x \eq ({\bf B'\, B})^{-1} \, {\bf B'} \, \bold y\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Formally, we verify this solution by substituting
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#eqn:formalproblem">13</A>) into
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#eqn:interpinv">14</A>).
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="348" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img53.gif"
+ ALT="\begin{displaymath}
+\bold x \eq ( {\bf B' \, B} )^{-1} \, ({\bf B'} \, \bold B) \,\bold x
+ \eq \bold I \bold x \eq \bold x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+In applications,
+the possible nonexistance of an inverse for the matrix <IMG WIDTH="42" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img54.gif"
+ ALT="$( {\bf B' \, B} )$">is always a topic for discussion.
+For now we simply examine this matrix for the interpolation problem.
+We see that it is diagonal:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="569" HEIGHT="124"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+\bold B' \, \bold B
+\eq
+ \left[ 
+ \begin{array}
+{ccccccc}
+ 1...
+ ...& 0 \  0 & 0 & 1 & 0 \  0 & 0 & 0 & 2
+ \end{array} \right] \;\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+So, <IMG WIDTH="54" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img56.gif"
+ ALT="${\bf \tilde x}_1 = \bold x_1$">; but
+    <IMG WIDTH="62" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img57.gif"
+ ALT="${\bf \tilde x}_2 = 2 \bold x_2$">.To recover the original data,
+we need to divide <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img58.gif"
+ ALT="${\bf \tilde x}$"> by the diagonal matrix <IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img59.gif"
+ ALT="$\bold B'\,\bold B$">.Thus, matrix inversion is easy here.
+<P><P>
+Equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#eqn:interpinv">14</A>)
+has an illustrious reputation, which
+arises in the context of ``least squares.''
+<B>Least squares</B>
+is a general method for solving sets of equations
+that have more equations than unknowns.
+<P><P>
+Recovering <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img6.gif"
+ ALT="$\bold x$"> from <IMG WIDTH="10" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img16.gif"
+ ALT="$\bold y$"> using equation
+(<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node16.html#eqn:interpinv">14</A>)
+presumes the existence of the inverse of
+<IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img59.gif"
+ ALT="$\bold B'\,\bold B$">.As you might expect, this matrix is nonsingular when <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img60.gif"
+ ALT="${\bf B}$"><EM>stretches</EM> the data,
+because then a few data values are distributed
+among a greater number of locations.
+Where the transformation <EM>squeezes</EM> the data,
+<IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img59.gif"
+ ALT="$\bold B'\,\bold B$">must become singular,
+since returning
+uniquely to the uncompressed condition is impossible.
+<P><P>
+We can now understand why an adjoint operator is often an
+approximate inverse.
+This equivalency happens in proportion to the nearness of the matrix
+<IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img59.gif"
+ ALT="$\bold B'\,\bold B$">to an identity matrix.
+The interpolation example we have just examined is one in which
+<IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/img59.gif"
+ ALT="$\bold B'\,\bold B$">differs from an identity matrix merely by a scaling.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node17.html">Nearest-neighbor NMO</A>
+<B> Up:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node11.html">NORMAL MOVEOUT AND OTHER</A>
+<B> Previous:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/conj/paper_html/node15.html">Looping over output space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

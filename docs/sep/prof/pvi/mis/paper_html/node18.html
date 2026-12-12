@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Zapping the null space with envelope scaling</TITLE>
+<META NAME="description" CONTENT="Zapping the null space with envelope scaling">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">Narrow-band data</A>
+<B> Up:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">2-D INTERPOLATION BEYOND ALIASING</A>
+<B> Previous:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html">The regression codes</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00145000000000000000">
+Zapping the null space with envelope scaling</A>
+</H2>
+Here we will see how to remove the small noise we are seeing in the
+interpolated outputs.
+The filter (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#eqn:simple">10</A>)
+obviously destroys the <EM>input</EM> in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html#fig:lace2">14</A>.
+On the <EM>output</EM> interpolated data,
+the filter-output residuals (not shown)
+were all zeros despite the small noises.
+The filter totally extinguishes the small noise on the outputs
+because the noise has the same stepout (slope) as the signals.
+The noise is absent from the original traces, which are interlaced.
+How can dipping noises exist on the interpolated traces
+but be absent from the interlaced data?
+The reason is that one dip can interfere
+with another to cancel on the known, noise-free traces.
+The filter (<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node16.html#eqn:simple">10</A>) destroys perfect output data
+as well as the noisy data in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html#fig:lace2">14</A>.
+Thus, there is more than one solution to the problem.
+This is the case in linear equation solving whenever
+there is a null space.
+Since we manufactured many more data points than we originally had,
+we should not be surprised by the appearance of a <B>null space</B>.
+When only a single <B>dip</B> is present,
+the null space should vanish
+because the dip vanishes on the known traces, having 
+no other dips to interfere with it there.
+Confirm this by looking back at Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node15.html#fig:lace1">17</A>,
+which contains no null-space noise.
+This is good news, because in real life,
+in any small window of seismic data,
+a single-dip model is often a good model.
+<P><P>
+If we are to eliminate the null-space noises,
+we will need some criterion in addition to stepout.
+One such criterion is <EM>amplitude</EM>:
+the noise events are the small ones.
+Before using a <B>nonlinear</B> method,
+we should be sure, however, that
+we have exploited the full power of linear methods.
+Information in the data is carried by the envelope functions,
+and these envelopes have not been included in the analysis so far.
+The <B>envelope</B>s can be used to make <B>weighting function</B>s.
+These weights are not weights on <EM>residuals</EM>, as
+in the routine <TT>iner()</TT> <A HREF="#_prog:iner"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+These are weights on the <EM>solution</EM>.
+The <IMG WIDTH="15" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img26.gif"
+ ALT="$\lambda \bold I$"> stabilization
+in routine
+<TT>pe2()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html#_prog:pe2"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>
+applied uniform weights using
+the subroutine
+<TT>ident()</TT> <A HREF="#_prog:ident"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>,
+as has been explained.
+Here we simply apply variable weights <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img55.gif"
+ ALT="$\bold \Lambda$"> using
+the subroutine <TT>diag()</TT> <A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html#_prog:diag"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+The weights themselves are the inverse of the envelope of input data
+(or the output of a previous iteration).
+Where the envelope is small lies a familiar problem, which
+I approached in a familiar way--by adding a small constant.
+The result is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node18.html#fig:wlace3">19</A>.
+<P><P><CENTER>
+<A NAME="fig:wlace3">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/wlace3.gif" width=450 height=506 ALT = "wlace3"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/Gif/wlace3.gif">wlace3</A>
+<BR>
+Figure 19</STRONG> 
+	Top left is input.
+	Top right is the interpolation with uniform weights.
+	In the middle row are
+	the envelope based on <EM>input</EM> data
+	and the corresponding interpolated data.
+	For the bottom row, the middle-row solution was used
+	to design weights from which a near-perfect solution
+	was derived.
+<P>
+<BR>
+ <A HREF="../Gif/wlace3_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/wlace3_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/wlace3_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/wlace3_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/wlace3_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+The top row is the same as Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html#fig:lace3">13</A>.
+The middle row shows the improvement that can be expected
+from weighting functions based on the inputs.
+So the middle row is the solution to a linear interpolation problem.
+Examining the envelope function on the middle left,
+we can see that it is a poor approximation
+to the envelope of the <EM>output</EM> data,
+but that is to be expected because
+it was estimated by smoothing the absolute values
+of the <EM>input</EM> data (with zeros on the unknown traces).
+The bottom row is a second stage of the process just described,
+where the new weighting function is based on the result
+in the middle row.
+Thus the bottom row is a <B>nonlinear</B> operation on the data.
+<P><P>
+When interpolating data, the number of unknowns is large.
+Here each row of data is 75 points,
+and there are 20 rows of missing data.
+So, theoretically, 1500 iterations might be required.
+I was getting good results with 15 conjugate-gradient iterations
+until I introduced weighting functions;
+then the required number of iterations jumped to about a hundred.
+The calculation takes seconds
+(unless the silly computer starts to underflow;
+then it takes me 20 times longer.)
+<P><P>
+I believe the size of the dynamic range in the weighting function
+has a controlling influence on the number of iterations.
+Before I made
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node18.html#fig:wlace3">19</A>,
+I got effectively the same result, and more quickly,
+using another method, which I abandoned because its philosophical
+foundation was crude.
+I describe this other method here only
+to keep alive the prospect of exploring the issue of the speed
+of convergence.
+First I moved the ``<TT>do iter</TT>'' line above the already indented
+lines to allow for the nonlinearity of the method.
+After running some iterations with <IMG WIDTH="41" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img56.gif"
+ ALT="$\bold \Lambda= 0$">to ensure the emergence of some big interpolated values,
+I turned on <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/img55.gif"
+ ALT="$\bold \Lambda$"> at values below a threshold.
+In the problem at hand, convergence speed is not important economically
+but is of interest because we have so little guidance as to
+how we can alter problem formulation in general
+to increase the speed of convergence.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node19.html">Narrow-band data</A>
+<B> Up:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node13.html">2-D INTERPOLATION BEYOND ALIASING</A>
+<B> Previous:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/pvi/sep/prof/pvi/mis/paper_html/node17.html">The regression codes</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/21/1998
+</ADDRESS>
+</BODY>
+</HTML>
